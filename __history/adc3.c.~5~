@@ -1,0 +1,43 @@
+#include <16f877a.h>
+#device adc=8 
+
+#FUSES XT, NOWDT
+#use delay(clock=4000000)
+#use rs232(baud=9600, xmit=PIN_C6, rcv=PIN_C7) 
+
+#include <LCD.C>
+
+void main() {
+    int8 adc_ky013, adc_sensor2;  
+    float voltaje_ky013, temp_celsius; 
+    float voltaje_sensor2, hertz_sensor2;
+
+    set_tris_a(255);  // Configura todos los pines del puerto A como entrada
+    setup_adc_ports(AN0_TO_AN1);  // Habilita AN0 y AN1 como entradas analógicas
+    setup_adc(ADC_CLOCK_INTERNAL);
+
+    lcd_init();  
+
+    while (true) {
+        set_adc_channel(0);
+        delay_us(20); 
+        adc_ky013 = read_adc();  
+        voltaje_ky013 = 5.0 * adc_ky013 / 255.0;  
+        temp_celsius = (voltaje_ky013 - 0.5) * 100.0; 
+
+        set_adc_channel(1);
+        delay_us(20);
+        adc_sensor2 = read_adc();
+        voltaje_sensor2 = 5.0 * adc_sensor2 / 255.0;
+        hertz_sensor2 = voltaje_sensor2 * 50 * 1 / 0.00001 / 1000; 
+
+        lcd_putc("\f");  
+        printf(lcd_putc, "Temp: %2.1fC", temp_celsius);
+        printf(lcd_putc, "\nADC2: %3u HZ: %01.2f", adc_sensor2, hertz_sensor2);
+
+        printf("%3u %3u %.1f\n", adc_ky013, adc_sensor2, temp_celsius); 
+
+        delay_ms(100);
+    }
+}
+

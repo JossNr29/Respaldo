@@ -1,0 +1,38 @@
+#include <16F877A.h>
+#fuses hs, NOWDT
+#USE DELAY(CLOCK=4M)
+
+#define Led1 PIN_B7
+#define Led2 PIN_B6
+#define Led3 PIN_B5
+#define Led4 PIN_B3
+#define Led5 PIN_B4
+
+
+void main(){
+while (True){
+    output_high(Led1);
+    output_high(Led4);
+    delay_ms(600);
+    output_low(Led1);
+    output_low(Led4);
+    delay_ms(600);
+    
+        output_high(Led2);
+    output_high(Led3);
+    delay_ms(600);
+    output_low(Led2);
+    output_low(Led3);
+    delay_ms(600);
+    
+        output_high(Led4);
+    delay_ms(600);
+    output_low(Led4);
+    delay_ms(600);
+    
+    output_high(Led5);
+    delay_ms(600);
+    output_low(Led5);
+    delay_ms(600);
+}
+}

@@ -1,0 +1,5061 @@
+CCS PCM C Compiler, Version 5.015, 5967               07-feb.-25 09:35
+
+               Filename:   C:\Users\Joss\Desktop\nose\adc4.lst
+
+               ROM used:   2286 words (28%)
+                           Largest free fragment is 2048
+               RAM used:   24 (7%) at main() level
+                           63 (17%) worst case
+               Stack used: 5 locations
+               Stack size: 8
+
+*
+0000:  MOVLW  08
+0001:  MOVWF  0A
+0002:  GOTO   000
+0003:  NOP
+.................... #include <16F877A.h> 
+.................... //////////// Standard Header file for the PIC16F877A device //////////////// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996, 2013 Custom Computer Services          //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... #device PIC16F877A 
+0004:  DATA 8C,20
+0005:  DATA C4,21
+0006:  DATA A0,1E
+0007:  DATA A0,12
+0008:  DATA B3,3A
+0009:  DATA 00,00
+000A:  DATA 0A,2A
+000B:  DATA E5,36
+000C:  DATA 70,10
+000D:  DATA 3D,10
+000E:  DATA 25,18
+000F:  DATA 31,17
+0010:  DATA 32,33
+0011:  DATA 43,00
+*
+00B7:  MOVLW  8E
+00B8:  MOVWF  77
+00B9:  MOVF   2F,W
+00BA:  MOVWF  78
+00BB:  MOVF   2E,W
+00BC:  MOVWF  79
+00BD:  CLRF   7A
+00BE:  MOVF   78,F
+00BF:  BTFSS  03.2
+00C0:  GOTO   0CB
+00C1:  MOVF   79,W
+00C2:  MOVWF  78
+00C3:  CLRF   79
+00C4:  MOVLW  08
+00C5:  SUBWF  77,F
+00C6:  MOVF   78,F
+00C7:  BTFSS  03.2
+00C8:  GOTO   0CB
+00C9:  CLRF   77
+00CA:  GOTO   0D3
+00CB:  BCF    03.0
+00CC:  BTFSC  78.7
+00CD:  GOTO   0D2
+00CE:  RLF    79,F
+00CF:  RLF    78,F
+00D0:  DECF   77,F
+00D1:  GOTO   0CB
+00D2:  BCF    78.7
+00D3:  BSF    0A.3
+00D4:  BCF    0A.4
+00D5:  GOTO   034 (RETURN)
+00D6:  MOVF   47,W
+00D7:  BTFSC  03.2
+00D8:  GOTO   146
+00D9:  MOVWF  4F
+00DA:  MOVF   4B,W
+00DB:  BTFSC  03.2
+00DC:  GOTO   146
+00DD:  ADDWF  4F,F
+00DE:  BTFSC  03.0
+00DF:  GOTO   0E7
+00E0:  MOVLW  7F
+00E1:  SUBWF  4F,F
+00E2:  BTFSS  03.0
+00E3:  GOTO   146
+00E4:  BTFSC  03.2
+00E5:  GOTO   146
+00E6:  GOTO   0EB
+00E7:  MOVLW  81
+00E8:  ADDWF  4F,F
+00E9:  BTFSC  03.0
+00EA:  GOTO   146
+00EB:  MOVF   4F,W
+00EC:  MOVWF  77
+00ED:  CLRF   78
+00EE:  CLRF   79
+00EF:  CLRF   7A
+00F0:  MOVF   48,W
+00F1:  MOVWF  53
+00F2:  BSF    53.7
+00F3:  MOVF   49,W
+00F4:  MOVWF  52
+00F5:  MOVF   4A,W
+00F6:  MOVWF  51
+00F7:  MOVLW  18
+00F8:  MOVWF  4F
+00F9:  CLRF   50
+00FA:  BTFSS  51.0
+00FB:  GOTO   114
+00FC:  MOVF   4E,W
+00FD:  ADDWF  7A,F
+00FE:  BTFSS  03.0
+00FF:  GOTO   106
+0100:  INCF   79,F
+0101:  BTFSS  03.2
+0102:  GOTO   106
+0103:  INCF   78,F
+0104:  BTFSC  03.2
+0105:  BSF    50.7
+0106:  MOVF   4D,W
+0107:  ADDWF  79,F
+0108:  BTFSS  03.0
+0109:  GOTO   10D
+010A:  INCF   78,F
+010B:  BTFSC  03.2
+010C:  BSF    50.7
+010D:  MOVF   4C,W
+010E:  MOVWF  49
+010F:  BSF    49.7
+0110:  MOVF   49,W
+0111:  ADDWF  78,F
+0112:  BTFSC  03.0
+0113:  BSF    50.7
+0114:  RLF    50,F
+0115:  RRF    78,F
+0116:  RRF    79,F
+0117:  RRF    7A,F
+0118:  RRF    53,F
+0119:  RRF    52,F
+011A:  RRF    51,F
+011B:  BCF    03.0
+011C:  DECFSZ 4F,F
+011D:  GOTO   0F9
+011E:  MOVLW  01
+011F:  ADDWF  77,F
+0120:  BTFSC  03.0
+0121:  GOTO   146
+0122:  BTFSC  78.7
+0123:  GOTO   12B
+0124:  RLF    53,F
+0125:  RLF    7A,F
+0126:  RLF    79,F
+0127:  RLF    78,F
+0128:  DECF   77,F
+0129:  BTFSC  03.2
+012A:  GOTO   146
+012B:  BTFSS  53.7
+012C:  GOTO   13C
+012D:  INCF   7A,F
+012E:  BTFSS  03.2
+012F:  GOTO   13C
+0130:  INCF   79,F
+0131:  BTFSS  03.2
+0132:  GOTO   13C
+0133:  INCF   78,F
+0134:  BTFSS  03.2
+0135:  GOTO   13C
+0136:  RRF    78,F
+0137:  RRF    79,F
+0138:  RRF    7A,F
+0139:  INCF   77,F
+013A:  BTFSC  03.2
+013B:  GOTO   146
+013C:  MOVF   48,W
+013D:  MOVWF  50
+013E:  MOVF   4C,W
+013F:  XORWF  50,F
+0140:  BTFSS  50.7
+0141:  GOTO   144
+0142:  BSF    78.7
+0143:  GOTO   14A
+0144:  BCF    78.7
+0145:  GOTO   14A
+0146:  CLRF   77
+0147:  CLRF   78
+0148:  CLRF   79
+0149:  CLRF   7A
+014A:  RETURN
+014B:  MOVF   4B,W
+014C:  BTFSC  03.2
+014D:  GOTO   210
+014E:  MOVWF  57
+014F:  MOVF   4F,W
+0150:  BTFSC  03.2
+0151:  GOTO   210
+0152:  SUBWF  57,F
+0153:  BTFSS  03.0
+0154:  GOTO   15A
+0155:  MOVLW  7F
+0156:  ADDWF  57,F
+0157:  BTFSC  03.0
+0158:  GOTO   210
+0159:  GOTO   160
+015A:  MOVLW  81
+015B:  SUBWF  57,F
+015C:  BTFSS  03.0
+015D:  GOTO   210
+015E:  BTFSC  03.2
+015F:  GOTO   210
+0160:  MOVF   57,W
+0161:  MOVWF  77
+0162:  CLRF   78
+0163:  CLRF   79
+0164:  CLRF   7A
+0165:  CLRF   56
+0166:  MOVF   4C,W
+0167:  MOVWF  55
+0168:  BSF    55.7
+0169:  MOVF   4D,W
+016A:  MOVWF  54
+016B:  MOVF   4E,W
+016C:  MOVWF  53
+016D:  MOVLW  19
+016E:  MOVWF  57
+016F:  MOVF   52,W
+0170:  SUBWF  53,F
+0171:  BTFSC  03.0
+0172:  GOTO   183
+0173:  MOVLW  01
+0174:  SUBWF  54,F
+0175:  BTFSC  03.0
+0176:  GOTO   183
+0177:  SUBWF  55,F
+0178:  BTFSC  03.0
+0179:  GOTO   183
+017A:  SUBWF  56,F
+017B:  BTFSC  03.0
+017C:  GOTO   183
+017D:  INCF   56,F
+017E:  INCF   55,F
+017F:  INCF   54,F
+0180:  MOVF   52,W
+0181:  ADDWF  53,F
+0182:  GOTO   1B5
+0183:  MOVF   51,W
+0184:  SUBWF  54,F
+0185:  BTFSC  03.0
+0186:  GOTO   19E
+0187:  MOVLW  01
+0188:  SUBWF  55,F
+0189:  BTFSC  03.0
+018A:  GOTO   19E
+018B:  SUBWF  56,F
+018C:  BTFSC  03.0
+018D:  GOTO   19E
+018E:  INCF   56,F
+018F:  INCF   55,F
+0190:  MOVF   51,W
+0191:  ADDWF  54,F
+0192:  MOVF   52,W
+0193:  ADDWF  53,F
+0194:  BTFSS  03.0
+0195:  GOTO   1B5
+0196:  INCF   54,F
+0197:  BTFSS  03.2
+0198:  GOTO   1B5
+0199:  INCF   55,F
+019A:  BTFSS  03.2
+019B:  GOTO   1B5
+019C:  INCF   56,F
+019D:  GOTO   1B5
+019E:  MOVF   50,W
+019F:  IORLW  80
+01A0:  SUBWF  55,F
+01A1:  BTFSC  03.0
+01A2:  GOTO   1B4
+01A3:  MOVLW  01
+01A4:  SUBWF  56,F
+01A5:  BTFSC  03.0
+01A6:  GOTO   1B4
+01A7:  INCF   56,F
+01A8:  MOVF   50,W
+01A9:  IORLW  80
+01AA:  ADDWF  55,F
+01AB:  MOVF   51,W
+01AC:  ADDWF  54,F
+01AD:  BTFSS  03.0
+01AE:  GOTO   192
+01AF:  INCF   55,F
+01B0:  BTFSS  03.2
+01B1:  GOTO   192
+01B2:  INCF   56,F
+01B3:  GOTO   192
+01B4:  BSF    7A.0
+01B5:  DECFSZ 57,F
+01B6:  GOTO   1B8
+01B7:  GOTO   1C3
+01B8:  BCF    03.0
+01B9:  RLF    53,F
+01BA:  RLF    54,F
+01BB:  RLF    55,F
+01BC:  RLF    56,F
+01BD:  BCF    03.0
+01BE:  RLF    7A,F
+01BF:  RLF    79,F
+01C0:  RLF    78,F
+01C1:  RLF    58,F
+01C2:  GOTO   16F
+01C3:  BTFSS  58.0
+01C4:  GOTO   1CB
+01C5:  BCF    03.0
+01C6:  RRF    78,F
+01C7:  RRF    79,F
+01C8:  RRF    7A,F
+01C9:  RRF    58,F
+01CA:  GOTO   1CE
+01CB:  DECF   77,F
+01CC:  BTFSC  03.2
+01CD:  GOTO   210
+01CE:  BTFSC  58.7
+01CF:  GOTO   1F7
+01D0:  BCF    03.0
+01D1:  RLF    53,F
+01D2:  RLF    54,F
+01D3:  RLF    55,F
+01D4:  RLF    56,F
+01D5:  MOVF   52,W
+01D6:  SUBWF  53,F
+01D7:  BTFSC  03.0
+01D8:  GOTO   1E3
+01D9:  MOVLW  01
+01DA:  SUBWF  54,F
+01DB:  BTFSC  03.0
+01DC:  GOTO   1E3
+01DD:  SUBWF  55,F
+01DE:  BTFSC  03.0
+01DF:  GOTO   1E3
+01E0:  SUBWF  56,F
+01E1:  BTFSS  03.0
+01E2:  GOTO   206
+01E3:  MOVF   51,W
+01E4:  SUBWF  54,F
+01E5:  BTFSC  03.0
+01E6:  GOTO   1EE
+01E7:  MOVLW  01
+01E8:  SUBWF  55,F
+01E9:  BTFSC  03.0
+01EA:  GOTO   1EE
+01EB:  SUBWF  56,F
+01EC:  BTFSS  03.0
+01ED:  GOTO   206
+01EE:  MOVF   50,W
+01EF:  IORLW  80
+01F0:  SUBWF  55,F
+01F1:  BTFSC  03.0
+01F2:  GOTO   1F7
+01F3:  MOVLW  01
+01F4:  SUBWF  56,F
+01F5:  BTFSS  03.0
+01F6:  GOTO   206
+01F7:  INCF   7A,F
+01F8:  BTFSS  03.2
+01F9:  GOTO   206
+01FA:  INCF   79,F
+01FB:  BTFSS  03.2
+01FC:  GOTO   206
+01FD:  INCF   78,F
+01FE:  BTFSS  03.2
+01FF:  GOTO   206
+0200:  INCF   77,F
+0201:  BTFSC  03.2
+0202:  GOTO   210
+0203:  RRF    78,F
+0204:  RRF    79,F
+0205:  RRF    7A,F
+0206:  MOVF   4C,W
+0207:  MOVWF  57
+0208:  MOVF   50,W
+0209:  XORWF  57,F
+020A:  BTFSS  57.7
+020B:  GOTO   20E
+020C:  BSF    78.7
+020D:  GOTO   214
+020E:  BCF    78.7
+020F:  GOTO   214
+0210:  CLRF   77
+0211:  CLRF   78
+0212:  CLRF   79
+0213:  CLRF   7A
+0214:  RETURN
+0215:  MOVLW  80
+0216:  BTFSC  03.1
+0217:  XORWF  50,F
+0218:  CLRF   55
+0219:  CLRF   56
+021A:  MOVF   4C,W
+021B:  MOVWF  54
+021C:  MOVF   50,W
+021D:  XORWF  54,F
+021E:  MOVF   4B,W
+021F:  BTFSC  03.2
+0220:  GOTO   305
+0221:  MOVWF  53
+0222:  MOVWF  77
+0223:  MOVF   4F,W
+0224:  BTFSC  03.2
+0225:  GOTO   30E
+0226:  SUBWF  53,F
+0227:  BTFSC  03.2
+0228:  GOTO   2AA
+0229:  BTFSS  03.0
+022A:  GOTO   268
+022B:  MOVF   50,W
+022C:  MOVWF  59
+022D:  BSF    59.7
+022E:  MOVF   51,W
+022F:  MOVWF  58
+0230:  MOVF   52,W
+0231:  MOVWF  57
+0232:  CLRF   56
+0233:  BCF    03.0
+0234:  RRF    59,F
+0235:  RRF    58,F
+0236:  RRF    57,F
+0237:  RRF    56,F
+0238:  DECFSZ 53,F
+0239:  GOTO   232
+023A:  BTFSS  54.7
+023B:  GOTO   23F
+023C:  BSF    55.0
+023D:  GOTO   322
+023E:  BCF    55.0
+023F:  BCF    53.0
+0240:  BSF    55.4
+0241:  MOVLW  4E
+0242:  MOVWF  04
+0243:  BCF    03.7
+0244:  GOTO   337
+0245:  BCF    55.4
+0246:  BTFSC  54.7
+0247:  GOTO   252
+0248:  BTFSS  53.0
+0249:  GOTO   25D
+024A:  RRF    59,F
+024B:  RRF    58,F
+024C:  RRF    57,F
+024D:  RRF    56,F
+024E:  INCF   77,F
+024F:  BTFSC  03.2
+0250:  GOTO   31D
+0251:  GOTO   25D
+0252:  BTFSC  59.7
+0253:  GOTO   260
+0254:  BCF    03.0
+0255:  RLF    56,F
+0256:  RLF    57,F
+0257:  RLF    58,F
+0258:  RLF    59,F
+0259:  DECF   77,F
+025A:  BTFSC  03.2
+025B:  GOTO   31D
+025C:  GOTO   252
+025D:  BSF    55.6
+025E:  GOTO   2CA
+025F:  BCF    55.6
+0260:  MOVF   4C,W
+0261:  MOVWF  54
+0262:  BTFSS  54.7
+0263:  GOTO   266
+0264:  BSF    59.7
+0265:  GOTO   316
+0266:  BCF    59.7
+0267:  GOTO   316
+0268:  MOVF   4F,W
+0269:  MOVWF  53
+026A:  MOVWF  77
+026B:  MOVF   4B,W
+026C:  SUBWF  53,F
+026D:  MOVF   4C,W
+026E:  MOVWF  59
+026F:  BSF    59.7
+0270:  MOVF   4D,W
+0271:  MOVWF  58
+0272:  MOVF   4E,W
+0273:  MOVWF  57
+0274:  CLRF   56
+0275:  BCF    03.0
+0276:  RRF    59,F
+0277:  RRF    58,F
+0278:  RRF    57,F
+0279:  RRF    56,F
+027A:  DECFSZ 53,F
+027B:  GOTO   274
+027C:  BTFSS  54.7
+027D:  GOTO   281
+027E:  BSF    55.1
+027F:  GOTO   322
+0280:  BCF    55.1
+0281:  BCF    53.0
+0282:  BSF    55.5
+0283:  MOVLW  52
+0284:  MOVWF  04
+0285:  BCF    03.7
+0286:  GOTO   337
+0287:  BCF    55.5
+0288:  BTFSC  54.7
+0289:  GOTO   294
+028A:  BTFSS  53.0
+028B:  GOTO   29F
+028C:  RRF    59,F
+028D:  RRF    58,F
+028E:  RRF    57,F
+028F:  RRF    56,F
+0290:  INCF   77,F
+0291:  BTFSC  03.2
+0292:  GOTO   31D
+0293:  GOTO   29F
+0294:  BTFSC  59.7
+0295:  GOTO   2A2
+0296:  BCF    03.0
+0297:  RLF    56,F
+0298:  RLF    57,F
+0299:  RLF    58,F
+029A:  RLF    59,F
+029B:  DECF   77,F
+029C:  BTFSC  03.2
+029D:  GOTO   31D
+029E:  GOTO   294
+029F:  BSF    55.7
+02A0:  GOTO   2CA
+02A1:  BCF    55.7
+02A2:  MOVF   50,W
+02A3:  MOVWF  54
+02A4:  BTFSS  54.7
+02A5:  GOTO   2A8
+02A6:  BSF    59.7
+02A7:  GOTO   316
+02A8:  BCF    59.7
+02A9:  GOTO   316
+02AA:  MOVF   50,W
+02AB:  MOVWF  59
+02AC:  BSF    59.7
+02AD:  MOVF   51,W
+02AE:  MOVWF  58
+02AF:  MOVF   52,W
+02B0:  MOVWF  57
+02B1:  BTFSS  54.7
+02B2:  GOTO   2B7
+02B3:  BCF    59.7
+02B4:  BSF    55.2
+02B5:  GOTO   322
+02B6:  BCF    55.2
+02B7:  CLRF   56
+02B8:  BCF    53.0
+02B9:  MOVLW  4E
+02BA:  MOVWF  04
+02BB:  BCF    03.7
+02BC:  GOTO   337
+02BD:  BTFSC  54.7
+02BE:  GOTO   2E0
+02BF:  MOVF   4C,W
+02C0:  MOVWF  54
+02C1:  BTFSS  53.0
+02C2:  GOTO   2CA
+02C3:  RRF    59,F
+02C4:  RRF    58,F
+02C5:  RRF    57,F
+02C6:  RRF    56,F
+02C7:  INCF   77,F
+02C8:  BTFSC  03.2
+02C9:  GOTO   31D
+02CA:  BTFSS  56.7
+02CB:  GOTO   2DB
+02CC:  INCF   57,F
+02CD:  BTFSS  03.2
+02CE:  GOTO   2DB
+02CF:  INCF   58,F
+02D0:  BTFSS  03.2
+02D1:  GOTO   2DB
+02D2:  INCF   59,F
+02D3:  BTFSS  03.2
+02D4:  GOTO   2DB
+02D5:  RRF    59,F
+02D6:  RRF    58,F
+02D7:  RRF    57,F
+02D8:  INCF   77,F
+02D9:  BTFSC  03.2
+02DA:  GOTO   31D
+02DB:  BTFSC  55.6
+02DC:  GOTO   25F
+02DD:  BTFSC  55.7
+02DE:  GOTO   2A1
+02DF:  GOTO   2FF
+02E0:  MOVLW  80
+02E1:  XORWF  59,F
+02E2:  BTFSS  59.7
+02E3:  GOTO   2E8
+02E4:  GOTO   322
+02E5:  MOVF   50,W
+02E6:  MOVWF  54
+02E7:  GOTO   2F5
+02E8:  MOVF   4C,W
+02E9:  MOVWF  54
+02EA:  MOVF   59,F
+02EB:  BTFSS  03.2
+02EC:  GOTO   2F5
+02ED:  MOVF   58,F
+02EE:  BTFSS  03.2
+02EF:  GOTO   2F5
+02F0:  MOVF   57,F
+02F1:  BTFSS  03.2
+02F2:  GOTO   2F5
+02F3:  CLRF   77
+02F4:  GOTO   316
+02F5:  BTFSC  59.7
+02F6:  GOTO   2FF
+02F7:  BCF    03.0
+02F8:  RLF    56,F
+02F9:  RLF    57,F
+02FA:  RLF    58,F
+02FB:  RLF    59,F
+02FC:  DECFSZ 77,F
+02FD:  GOTO   2F5
+02FE:  GOTO   31D
+02FF:  BTFSS  54.7
+0300:  GOTO   303
+0301:  BSF    59.7
+0302:  GOTO   316
+0303:  BCF    59.7
+0304:  GOTO   316
+0305:  MOVF   4F,W
+0306:  MOVWF  77
+0307:  MOVF   50,W
+0308:  MOVWF  59
+0309:  MOVF   51,W
+030A:  MOVWF  58
+030B:  MOVF   52,W
+030C:  MOVWF  57
+030D:  GOTO   316
+030E:  MOVF   4B,W
+030F:  MOVWF  77
+0310:  MOVF   4C,W
+0311:  MOVWF  59
+0312:  MOVF   4D,W
+0313:  MOVWF  58
+0314:  MOVF   4E,W
+0315:  MOVWF  57
+0316:  MOVF   59,W
+0317:  MOVWF  78
+0318:  MOVF   58,W
+0319:  MOVWF  79
+031A:  MOVF   57,W
+031B:  MOVWF  7A
+031C:  GOTO   355
+031D:  CLRF   77
+031E:  CLRF   78
+031F:  CLRF   79
+0320:  CLRF   7A
+0321:  GOTO   355
+0322:  CLRF   56
+0323:  COMF   57,F
+0324:  COMF   58,F
+0325:  COMF   59,F
+0326:  COMF   56,F
+0327:  INCF   56,F
+0328:  BTFSS  03.2
+0329:  GOTO   330
+032A:  INCF   57,F
+032B:  BTFSS  03.2
+032C:  GOTO   330
+032D:  INCF   58,F
+032E:  BTFSC  03.2
+032F:  INCF   59,F
+0330:  BTFSC  55.0
+0331:  GOTO   23E
+0332:  BTFSC  55.1
+0333:  GOTO   280
+0334:  BTFSC  55.2
+0335:  GOTO   2B6
+0336:  GOTO   2E5
+0337:  MOVF   00,W
+0338:  ADDWF  57,F
+0339:  BTFSS  03.0
+033A:  GOTO   341
+033B:  INCF   58,F
+033C:  BTFSS  03.2
+033D:  GOTO   341
+033E:  INCF   59,F
+033F:  BTFSC  03.2
+0340:  BSF    53.0
+0341:  DECF   04,F
+0342:  MOVF   00,W
+0343:  ADDWF  58,F
+0344:  BTFSS  03.0
+0345:  GOTO   349
+0346:  INCF   59,F
+0347:  BTFSC  03.2
+0348:  BSF    53.0
+0349:  DECF   04,F
+034A:  MOVF   00,W
+034B:  BTFSS  00.7
+034C:  XORLW  80
+034D:  ADDWF  59,F
+034E:  BTFSC  03.0
+034F:  BSF    53.0
+0350:  BTFSC  55.4
+0351:  GOTO   245
+0352:  BTFSC  55.5
+0353:  GOTO   287
+0354:  GOTO   2BD
+0355:  RETURN
+0356:  MOVLW  8E
+0357:  MOVWF  77
+0358:  MOVF   48,W
+0359:  MOVWF  78
+035A:  MOVF   47,W
+035B:  MOVWF  79
+035C:  CLRF   7A
+035D:  BTFSS  48.7
+035E:  GOTO   364
+035F:  COMF   78,F
+0360:  COMF   79,F
+0361:  INCF   79,F
+0362:  BTFSC  03.2
+0363:  INCF   78,F
+0364:  MOVF   78,F
+0365:  BTFSS  03.2
+0366:  GOTO   371
+0367:  MOVF   79,W
+0368:  MOVWF  78
+0369:  CLRF   79
+036A:  MOVLW  08
+036B:  SUBWF  77,F
+036C:  MOVF   78,F
+036D:  BTFSS  03.2
+036E:  GOTO   371
+036F:  CLRF   77
+0370:  GOTO   37A
+0371:  BCF    03.0
+0372:  BTFSC  78.7
+0373:  GOTO   378
+0374:  RLF    79,F
+0375:  RLF    78,F
+0376:  DECF   77,F
+0377:  GOTO   371
+0378:  BTFSS  48.7
+0379:  BCF    78.7
+037A:  RETURN
+*
+0390:  MOVF   48,W
+0391:  MOVWF  4F
+0392:  MOVF   4C,W
+0393:  XORWF  4F,F
+0394:  BTFSS  4F.7
+0395:  GOTO   39B
+0396:  BCF    03.2
+0397:  BCF    03.0
+0398:  BTFSC  48.7
+0399:  BSF    03.0
+039A:  GOTO   3CE
+039B:  MOVF   48,W
+039C:  MOVWF  4F
+039D:  MOVF   4B,W
+039E:  MOVWF  50
+039F:  MOVF   47,W
+03A0:  SUBWF  50,F
+03A1:  BTFSC  03.2
+03A2:  GOTO   3A9
+03A3:  BTFSS  4F.7
+03A4:  GOTO   3CE
+03A5:  MOVF   03,W
+03A6:  XORLW  01
+03A7:  MOVWF  03
+03A8:  GOTO   3CE
+03A9:  MOVF   4C,W
+03AA:  MOVWF  50
+03AB:  MOVF   48,W
+03AC:  SUBWF  50,F
+03AD:  BTFSC  03.2
+03AE:  GOTO   3B5
+03AF:  BTFSS  4F.7
+03B0:  GOTO   3CE
+03B1:  MOVF   03,W
+03B2:  XORLW  01
+03B3:  MOVWF  03
+03B4:  GOTO   3CE
+03B5:  MOVF   4D,W
+03B6:  MOVWF  50
+03B7:  MOVF   49,W
+03B8:  SUBWF  50,F
+03B9:  BTFSC  03.2
+03BA:  GOTO   3C1
+03BB:  BTFSS  4F.7
+03BC:  GOTO   3CE
+03BD:  MOVF   03,W
+03BE:  XORLW  01
+03BF:  MOVWF  03
+03C0:  GOTO   3CE
+03C1:  MOVF   4E,W
+03C2:  MOVWF  50
+03C3:  MOVF   4A,W
+03C4:  SUBWF  50,F
+03C5:  BTFSC  03.2
+03C6:  GOTO   3CD
+03C7:  BTFSS  4F.7
+03C8:  GOTO   3CE
+03C9:  MOVF   03,W
+03CA:  XORLW  01
+03CB:  MOVWF  03
+03CC:  GOTO   3CE
+03CD:  BCF    03.0
+*
+059C:  MOVF   0B,W
+059D:  MOVWF  2F
+059E:  BCF    0B.7
+059F:  BSF    03.5
+05A0:  BSF    03.6
+05A1:  BSF    0C.7
+05A2:  BSF    0C.0
+05A3:  NOP
+05A4:  NOP
+05A5:  BCF    03.5
+05A6:  BCF    03.6
+05A7:  BTFSC  2F.7
+05A8:  BSF    0B.7
+05A9:  BTFSC  03.0
+05AA:  GOTO   5D3
+05AB:  BSF    03.6
+05AC:  MOVF   0C,W
+05AD:  ANDLW  7F
+05AE:  BCF    03.6
+05AF:  MOVWF  2F
+05B0:  BSF    03.6
+05B1:  MOVF   0D,W
+05B2:  BCF    03.6
+05B3:  MOVWF  30
+05B4:  BSF    03.6
+05B5:  MOVF   0F,W
+05B6:  BCF    03.6
+05B7:  MOVWF  31
+05B8:  MOVF   2F,W
+05B9:  MOVWF  3B
+05BA:  CALL   570
+05BB:  MOVF   30,W
+05BC:  BSF    03.6
+05BD:  MOVWF  0D
+05BE:  BCF    03.6
+05BF:  MOVF   31,W
+05C0:  BSF    03.6
+05C1:  MOVWF  0F
+05C2:  BCF    03.6
+05C3:  MOVF   0B,W
+05C4:  MOVWF  32
+05C5:  BCF    0B.7
+05C6:  BSF    03.5
+05C7:  BSF    03.6
+05C8:  BSF    0C.7
+05C9:  BSF    0C.0
+05CA:  NOP
+05CB:  NOP
+05CC:  BCF    03.5
+05CD:  BCF    03.6
+05CE:  BTFSC  32.7
+05CF:  BSF    0B.7
+05D0:  DECFSZ 2E,F
+05D1:  GOTO   5D3
+05D2:  GOTO   5F2
+05D3:  BSF    03.6
+05D4:  RLF    0C,W
+05D5:  RLF    0E,W
+05D6:  ANDLW  7F
+05D7:  BCF    03.6
+05D8:  MOVWF  2F
+05D9:  BSF    03.6
+05DA:  MOVF   0D,W
+05DB:  BCF    03.6
+05DC:  MOVWF  30
+05DD:  BSF    03.6
+05DE:  MOVF   0F,W
+05DF:  BCF    03.6
+05E0:  MOVWF  31
+05E1:  MOVF   2F,W
+05E2:  MOVWF  3B
+05E3:  CALL   570
+05E4:  MOVF   30,W
+05E5:  BSF    03.6
+05E6:  MOVWF  0D
+05E7:  BCF    03.6
+05E8:  MOVF   31,W
+05E9:  BSF    03.6
+05EA:  MOVWF  0F
+05EB:  INCF   0D,F
+05EC:  BTFSC  03.2
+05ED:  INCF   0F,F
+05EE:  BCF    03.0
+05EF:  BCF    03.6
+05F0:  DECFSZ 2E,F
+05F1:  GOTO   59C
+05F2:  RETURN
+05F3:  MOVF   31,W
+05F4:  CLRF   78
+05F5:  SUBWF  30,W
+05F6:  BTFSC  03.0
+05F7:  GOTO   5FB
+05F8:  MOVF   30,W
+05F9:  MOVWF  77
+05FA:  GOTO   607
+05FB:  CLRF   77
+05FC:  MOVLW  08
+05FD:  MOVWF  32
+05FE:  RLF    30,F
+05FF:  RLF    77,F
+0600:  MOVF   31,W
+0601:  SUBWF  77,W
+0602:  BTFSC  03.0
+0603:  MOVWF  77
+0604:  RLF    78,F
+0605:  DECFSZ 32,F
+0606:  GOTO   5FE
+0607:  RETURN
+0608:  MOVF   78,W
+0609:  MOVF   2E,W
+060A:  MOVWF  30
+060B:  MOVLW  64
+060C:  MOVWF  31
+060D:  CALL   5F3
+060E:  MOVF   77,W
+060F:  MOVWF  2E
+0610:  MOVF   78,W
+0611:  MOVLW  30
+0612:  BTFSS  03.2
+0613:  GOTO   61B
+0614:  BTFSS  2F.1
+0615:  GOTO   622
+0616:  BTFSC  2F.3
+0617:  GOTO   622
+0618:  BTFSC  2F.4
+0619:  MOVLW  20
+061A:  GOTO   61E
+061B:  BCF    2F.3
+061C:  BCF    2F.4
+061D:  BSF    2F.0
+061E:  ADDWF  78,F
+061F:  MOVF   78,W
+0620:  MOVWF  3B
+0621:  CALL   570
+0622:  MOVF   2E,W
+0623:  MOVWF  30
+0624:  MOVLW  0A
+0625:  MOVWF  31
+0626:  CALL   5F3
+0627:  MOVF   77,W
+0628:  MOVWF  2E
+0629:  MOVF   78,W
+062A:  MOVLW  30
+062B:  BTFSS  03.2
+062C:  GOTO   633
+062D:  BTFSC  2F.3
+062E:  GOTO   637
+062F:  BTFSS  2F.0
+0630:  GOTO   637
+0631:  BTFSC  2F.4
+0632:  MOVLW  20
+0633:  ADDWF  78,F
+0634:  MOVF   78,W
+0635:  MOVWF  3B
+0636:  CALL   570
+0637:  MOVLW  30
+0638:  ADDWF  2E,F
+0639:  MOVF   2E,W
+063A:  MOVWF  3B
+063B:  CALL   570
+063C:  BSF    0A.3
+063D:  BCF    0A.4
+063E:  GOTO   152 (RETURN)
+063F:  BTFSC  03.1
+0640:  GOTO   644
+0641:  MOVLW  43
+0642:  MOVWF  04
+0643:  BCF    03.7
+0644:  CLRF   77
+0645:  CLRF   78
+0646:  CLRF   79
+0647:  CLRF   7A
+0648:  CLRF   43
+0649:  CLRF   44
+064A:  CLRF   45
+064B:  CLRF   46
+064C:  MOVF   42,W
+064D:  IORWF  41,W
+064E:  IORWF  40,W
+064F:  IORWF  3F,W
+0650:  BTFSC  03.2
+0651:  GOTO   682
+0652:  MOVLW  20
+0653:  MOVWF  47
+0654:  BCF    03.0
+0655:  RLF    3B,F
+0656:  RLF    3C,F
+0657:  RLF    3D,F
+0658:  RLF    3E,F
+0659:  RLF    43,F
+065A:  RLF    44,F
+065B:  RLF    45,F
+065C:  RLF    46,F
+065D:  MOVF   42,W
+065E:  SUBWF  46,W
+065F:  BTFSS  03.2
+0660:  GOTO   66B
+0661:  MOVF   41,W
+0662:  SUBWF  45,W
+0663:  BTFSS  03.2
+0664:  GOTO   66B
+0665:  MOVF   40,W
+0666:  SUBWF  44,W
+0667:  BTFSS  03.2
+0668:  GOTO   66B
+0669:  MOVF   3F,W
+066A:  SUBWF  43,W
+066B:  BTFSS  03.0
+066C:  GOTO   67C
+066D:  MOVF   3F,W
+066E:  SUBWF  43,F
+066F:  MOVF   40,W
+0670:  BTFSS  03.0
+0671:  INCFSZ 40,W
+0672:  SUBWF  44,F
+0673:  MOVF   41,W
+0674:  BTFSS  03.0
+0675:  INCFSZ 41,W
+0676:  SUBWF  45,F
+0677:  MOVF   42,W
+0678:  BTFSS  03.0
+0679:  INCFSZ 42,W
+067A:  SUBWF  46,F
+067B:  BSF    03.0
+067C:  RLF    77,F
+067D:  RLF    78,F
+067E:  RLF    79,F
+067F:  RLF    7A,F
+0680:  DECFSZ 47,F
+0681:  GOTO   654
+0682:  MOVF   43,W
+0683:  MOVWF  00
+0684:  INCF   04,F
+0685:  MOVF   44,W
+0686:  MOVWF  00
+0687:  INCF   04,F
+0688:  MOVF   45,W
+0689:  MOVWF  00
+068A:  INCF   04,F
+068B:  MOVF   46,W
+068C:  MOVWF  00
+068D:  RETURN
+068E:  MOVF   04,W
+068F:  MOVWF  33
+0690:  MOVF   32,W
+0691:  MOVWF  35
+0692:  BTFSC  03.2
+0693:  GOTO   6AD
+0694:  MOVF   31,W
+0695:  MOVWF  4A
+0696:  MOVF   30,W
+0697:  MOVWF  49
+0698:  MOVF   2F,W
+0699:  MOVWF  48
+069A:  MOVF   2E,W
+069B:  MOVWF  47
+069C:  CLRF   4E
+069D:  CLRF   4D
+069E:  MOVLW  20
+069F:  MOVWF  4C
+06A0:  MOVLW  82
+06A1:  MOVWF  4B
+06A2:  CALL   0D6
+06A3:  MOVF   7A,W
+06A4:  MOVWF  31
+06A5:  MOVF   79,W
+06A6:  MOVWF  30
+06A7:  MOVF   78,W
+06A8:  MOVWF  2F
+06A9:  MOVF   77,W
+06AA:  MOVWF  2E
+06AB:  DECFSZ 35,F
+06AC:  GOTO   694
+06AD:  MOVF   31,W
+06AE:  MOVWF  3E
+06AF:  MOVF   30,W
+06B0:  MOVWF  3D
+06B1:  MOVF   2F,W
+06B2:  MOVWF  3C
+06B3:  MOVF   2E,W
+06B4:  MOVWF  3B
+06B5:  MOVF   3B,W
+06B6:  SUBLW  B6
+06B7:  MOVWF  3B
+06B8:  CLRF   7A
+06B9:  MOVF   3C,W
+06BA:  MOVWF  3F
+06BB:  BSF    3C.7
+06BC:  BCF    03.0
+06BD:  RRF    3C,F
+06BE:  RRF    3D,F
+06BF:  RRF    3E,F
+06C0:  RRF    7A,F
+06C1:  RRF    79,F
+06C2:  RRF    78,F
+06C3:  RRF    77,F
+06C4:  DECFSZ 3B,F
+06C5:  GOTO   6BC
+06C6:  BTFSS  3F.7
+06C7:  GOTO   6D3
+06C8:  COMF   77,F
+06C9:  COMF   78,F
+06CA:  COMF   79,F
+06CB:  COMF   7A,F
+06CC:  INCF   77,F
+06CD:  BTFSC  03.2
+06CE:  INCF   78,F
+06CF:  BTFSC  03.2
+06D0:  INCF   79,F
+06D1:  BTFSC  03.2
+06D2:  INCF   7A,F
+06D3:  MOVF   7A,W
+06D4:  MOVWF  31
+06D5:  MOVF   79,W
+06D6:  MOVWF  30
+06D7:  MOVF   78,W
+06D8:  MOVWF  2F
+06D9:  MOVF   77,W
+06DA:  MOVWF  2E
+06DB:  BTFSS  31.7
+06DC:  GOTO   6EA
+06DD:  DECF   33,F
+06DE:  BSF    33.5
+06DF:  COMF   2E,F
+06E0:  COMF   2F,F
+06E1:  COMF   30,F
+06E2:  COMF   31,F
+06E3:  INCF   2E,F
+06E4:  BTFSC  03.2
+06E5:  INCF   2F,F
+06E6:  BTFSC  03.2
+06E7:  INCF   30,F
+06E8:  BTFSC  03.2
+06E9:  INCF   31,F
+06EA:  MOVLW  3B
+06EB:  MOVWF  3A
+06EC:  MOVLW  9A
+06ED:  MOVWF  39
+06EE:  MOVLW  CA
+06EF:  MOVWF  38
+06F0:  CLRF   37
+06F1:  MOVLW  0A
+06F2:  MOVWF  35
+06F3:  MOVF   32,W
+06F4:  BTFSC  03.2
+06F5:  INCF   33,F
+06F6:  BSF    03.1
+06F7:  MOVLW  2E
+06F8:  MOVWF  04
+06F9:  BCF    03.7
+06FA:  MOVF   31,W
+06FB:  MOVWF  3E
+06FC:  MOVF   30,W
+06FD:  MOVWF  3D
+06FE:  MOVF   2F,W
+06FF:  MOVWF  3C
+0700:  MOVF   2E,W
+0701:  MOVWF  3B
+0702:  MOVF   3A,W
+0703:  MOVWF  42
+0704:  MOVF   39,W
+0705:  MOVWF  41
+0706:  MOVF   38,W
+0707:  MOVWF  40
+0708:  MOVF   37,W
+0709:  MOVWF  3F
+070A:  CALL   63F
+070B:  MOVF   78,W
+070C:  MOVF   77,F
+070D:  BTFSS  03.2
+070E:  GOTO   722
+070F:  INCF   32,W
+0710:  SUBWF  35,W
+0711:  BTFSC  03.2
+0712:  GOTO   722
+0713:  MOVF   33,W
+0714:  BTFSC  03.2
+0715:  GOTO   724
+0716:  ANDLW  0F
+0717:  SUBWF  35,W
+0718:  BTFSC  03.2
+0719:  GOTO   71C
+071A:  BTFSC  03.0
+071B:  GOTO   754
+071C:  BTFSC  33.7
+071D:  GOTO   754
+071E:  BTFSC  33.6
+071F:  GOTO   724
+0720:  MOVLW  20
+0721:  GOTO   750
+0722:  MOVLW  20
+0723:  ANDWF  33,F
+0724:  BTFSS  33.5
+0725:  GOTO   732
+0726:  BCF    33.5
+0727:  MOVF   32,W
+0728:  BTFSS  03.2
+0729:  DECF   33,F
+072A:  MOVF   77,W
+072B:  MOVWF  33
+072C:  MOVLW  2D
+072D:  MOVWF  3B
+072E:  CALL   570
+072F:  MOVF   33,W
+0730:  MOVWF  77
+0731:  CLRF   33
+0732:  MOVF   32,W
+0733:  SUBWF  35,W
+0734:  BTFSS  03.2
+0735:  GOTO   740
+0736:  MOVF   77,W
+0737:  MOVWF  33
+0738:  MOVLW  2E
+0739:  MOVWF  3B
+073A:  CALL   570
+073B:  MOVF   33,W
+073C:  MOVWF  77
+073D:  MOVLW  20
+073E:  ANDWF  33,F
+073F:  MOVLW  00
+0740:  MOVLW  30
+0741:  BTFSS  33.5
+0742:  GOTO   750
+0743:  BCF    33.5
+0744:  MOVF   32,W
+0745:  BTFSS  03.2
+0746:  DECF   33,F
+0747:  MOVF   77,W
+0748:  MOVWF  33
+0749:  MOVLW  2D
+074A:  MOVWF  3B
+074B:  CALL   570
+074C:  MOVF   33,W
+074D:  MOVWF  77
+074E:  CLRF   33
+074F:  MOVLW  30
+0750:  ADDWF  77,F
+0751:  MOVF   77,W
+0752:  MOVWF  3B
+0753:  CALL   570
+0754:  BCF    03.1
+0755:  MOVF   3A,W
+0756:  MOVWF  3E
+0757:  MOVF   39,W
+0758:  MOVWF  3D
+0759:  MOVF   38,W
+075A:  MOVWF  3C
+075B:  MOVF   37,W
+075C:  MOVWF  3B
+075D:  CLRF   42
+075E:  CLRF   41
+075F:  CLRF   40
+0760:  MOVLW  0A
+0761:  MOVWF  3F
+0762:  CALL   63F
+0763:  MOVF   7A,W
+0764:  MOVWF  3A
+0765:  MOVF   79,W
+0766:  MOVWF  39
+0767:  MOVF   78,W
+0768:  MOVWF  38
+0769:  MOVF   77,W
+076A:  MOVWF  37
+076B:  DECFSZ 35,F
+076C:  GOTO   6F6
+076D:  BSF    0A.3
+076E:  BCF    0A.4
+076F:  GOTO   16D (RETURN)
+....................  
+.................... #list 
+....................  
+.................... #device adc=8 
+.................... #fuses XT, NOWDT, NOPROTECT, NOLVP 
+.................... #use delay(clock=4M) 
+*
+0012:  MOVLW  3C
+0013:  MOVWF  04
+0014:  BCF    03.7
+0015:  MOVF   00,W
+0016:  BTFSC  03.2
+0017:  GOTO   026
+0018:  MOVLW  01
+0019:  MOVWF  78
+001A:  CLRF   77
+001B:  DECFSZ 77,F
+001C:  GOTO   01B
+001D:  DECFSZ 78,F
+001E:  GOTO   01A
+001F:  MOVLW  4A
+0020:  MOVWF  77
+0021:  DECFSZ 77,F
+0022:  GOTO   021
+0023:  GOTO   024
+0024:  DECFSZ 00,F
+0025:  GOTO   018
+0026:  RETURN
+.................... #include <lcd.c> 
+.................... /////////////////////////////////////////////////////////////////////////////// 
+.................... ////                             LCD.C                                     //// 
+.................... ////                 Driver for common LCD modules                         //// 
+.................... ////                                                                       //// 
+.................... ////  lcd_init()   Must be called before any other function.               //// 
+.................... ////                                                                       //// 
+.................... ////  lcd_putc(c)  Will display c on the next position of the LCD.         //// 
+.................... ////                 \a  Set cursor position to upper left                 //// 
+.................... ////                 \f  Clear display, set cursor to upper left           //// 
+.................... ////                 \n  Go to start of second line                        //// 
+.................... ////                 \b  Move back one position                            //// 
+.................... ////              If LCD_EXTENDED_NEWLINE is defined, the \n character     //// 
+.................... ////              will erase all remanining characters on the current      //// 
+.................... ////              line, and move the cursor to the beginning of the next   //// 
+.................... ////              line.                                                    //// 
+.................... ////              If LCD_EXTENDED_NEWLINE is defined, the \r character     //// 
+.................... ////              will move the cursor to the start of the current         //// 
+.................... ////              line.                                                    //// 
+.................... ////                                                                       //// 
+.................... ////  lcd_gotoxy(x,y) Set write position on LCD (upper left is 1,1)        //// 
+.................... ////                                                                       //// 
+.................... ////  lcd_getc(x,y)   Returns character at position x,y on LCD             //// 
+.................... ////                                                                       //// 
+.................... ////  lcd_cursor_on(int1 on)   Turn the cursor on (on=TRUE) or off         //// 
+.................... ////              (on=FALSE).                                              //// 
+.................... ////                                                                       //// 
+.................... ////  lcd_set_cgram_char(w, *p)   Write a custom character to the CGRAM.   //// 
+.................... ////                                                                       //// 
+.................... ////                                                                       //// 
+.................... ////  CONFIGURATION                                                        //// 
+.................... ////  The LCD can be configured in one of two ways: a.) port access or     //// 
+.................... ////  b.) pin access.  Port access requires the entire 7 bit interface     //// 
+.................... ////  connected to one GPIO port, and the data bits (D4:D7 of the LCD)     //// 
+.................... ////  connected to sequential pins on the GPIO.  Pin access                //// 
+.................... ////  has no requirements, all 7 bits of the control interface can         //// 
+.................... ////  can be connected to any GPIO using several ports.                    //// 
+.................... ////                                                                       //// 
+.................... ////  To use port access, #define LCD_DATA_PORT to the SFR location of     //// 
+.................... ////  of the GPIO port that holds the interface, -AND- edit LCD_PIN_MAP    //// 
+.................... ////  of this file to configure the pin order.  If you are using a         //// 
+.................... ////  baseline PIC (PCB), then LCD_OUTPUT_MAP and LCD_INPUT_MAP also must  //// 
+.................... ////  be defined.                                                          //// 
+.................... ////                                                                       //// 
+.................... ////  Example of port access:                                              //// 
+.................... ////     #define LCD_DATA_PORT getenv("SFR:PORTD")                         //// 
+.................... ////                                                                       //// 
+.................... ////  To use pin access, the following pins must be defined:               //// 
+.................... ////     LCD_ENABLE_PIN                                                    //// 
+.................... ////     LCD_RS_PIN                                                        //// 
+.................... ////     LCD_RW_PIN                                                        //// 
+.................... ////     LCD_DATA4                                                         //// 
+.................... ////     LCD_DATA5                                                         //// 
+.................... ////     LCD_DATA6                                                         //// 
+.................... ////     LCD_DATA7                                                         //// 
+.................... ////                                                                       //// 
+.................... ////  Example of pin access:                                               //// 
+.................... ////     #define LCD_ENABLE_PIN  PIN_E0                                    //// 
+.................... ////     #define LCD_RS_PIN      PIN_E1                                    //// 
+.................... ////     #define LCD_RW_PIN      PIN_E2                                    //// 
+.................... ////     #define LCD_DATA4       PIN_D4                                    //// 
+.................... ////     #define LCD_DATA5       PIN_D5                                    //// 
+.................... ////     #define LCD_DATA6       PIN_D6                                    //// 
+.................... ////     #define LCD_DATA7       PIN_D7                                    //// 
+.................... ////                                                                       //// 
+.................... /////////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2010 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #ifndef __LCD_C__ 
+.................... #define __LCD_C__ 
+....................  
+.................... // define the pinout. 
+.................... // only required if port access is being used. 
+.................... typedef struct   
+.................... {                            // This structure is overlayed 
+....................    int1 enable;           // on to an I/O port to gain 
+....................    int1 rs;               // access to the LCD pins. 
+....................    int1 rw;               // The bits are allocated from 
+....................    int1 unused;           // low order up.  ENABLE will 
+....................    unsigned int     data : 4;         // be LSB pin of that port. 
+....................   #if defined(__PCD__)       // The port used will be LCD_DATA_PORT. 
+....................    unsigned int    reserved: 8; 
+....................   #endif 
+.................... } LCD_PIN_MAP; 
+....................  
+.................... // this is to improve compatability with previous LCD drivers that accepted 
+.................... // a define labeled 'use_portb_lcd' that configured the LCD onto port B. 
+.................... #if ((defined(use_portb_lcd)) && (use_portb_lcd==TRUE)) 
+....................  #define LCD_DATA_PORT getenv("SFR:PORTB") 
+.................... #endif 
+....................  
+.................... #if defined(__PCB__) 
+....................    // these definitions only need to be modified for baseline PICs. 
+....................    // all other PICs use LCD_PIN_MAP or individual LCD_xxx pin definitions. 
+.................... /*                                    EN, RS,   RW,   UNUSED,  DATA  */ 
+....................  const LCD_PIN_MAP LCD_OUTPUT_MAP =  {0,  0,    0,    0,       0}; 
+....................  const LCD_PIN_MAP LCD_INPUT_MAP =   {0,  0,    0,    0,       0xF}; 
+.................... #endif 
+....................  
+.................... ////////////////////// END CONFIGURATION /////////////////////////////////// 
+....................  
+.................... #ifndef LCD_ENABLE_PIN 
+....................    #define lcd_output_enable(x) lcdlat.enable=x 
+....................    #define lcd_enable_tris()   lcdtris.enable=0 
+.................... #else 
+....................    #define lcd_output_enable(x) output_bit(LCD_ENABLE_PIN, x) 
+....................    #define lcd_enable_tris()  output_drive(LCD_ENABLE_PIN) 
+.................... #endif 
+....................  
+.................... #ifndef LCD_RS_PIN 
+....................    #define lcd_output_rs(x) lcdlat.rs=x 
+....................    #define lcd_rs_tris()   lcdtris.rs=0 
+.................... #else 
+....................    #define lcd_output_rs(x) output_bit(LCD_RS_PIN, x) 
+....................    #define lcd_rs_tris()  output_drive(LCD_RS_PIN) 
+.................... #endif 
+....................  
+.................... #ifndef LCD_RW_PIN 
+....................    #define lcd_output_rw(x) lcdlat.rw=x 
+....................    #define lcd_rw_tris()   lcdtris.rw=0 
+.................... #else 
+....................    #define lcd_output_rw(x) output_bit(LCD_RW_PIN, x) 
+....................    #define lcd_rw_tris()  output_drive(LCD_RW_PIN) 
+.................... #endif 
+....................  
+.................... // original version of this library incorrectly labeled LCD_DATA0 as LCD_DATA4, 
+.................... // LCD_DATA1 as LCD_DATA5, and so on.  this block of code makes the driver 
+.................... // compatible with any code written for the original library 
+.................... #if (defined(LCD_DATA0) && defined(LCD_DATA1) && defined(LCD_DATA2) && defined(LCD_DATA3) && !defined(LCD_DATA4) && !defined(LCD_DATA5) && !defined(LCD_DATA6) && !defined(LCD_DATA7)) 
+....................    #define  LCD_DATA4    LCD_DATA0 
+....................    #define  LCD_DATA5    LCD_DATA1 
+....................    #define  LCD_DATA6    LCD_DATA2 
+....................    #define  LCD_DATA7    LCD_DATA3 
+.................... #endif 
+....................  
+.................... #ifndef LCD_DATA4 
+.................... #ifndef LCD_DATA_PORT 
+....................    #if defined(__PCB__) 
+....................       #define LCD_DATA_PORT      0x06     //portb 
+....................       #define set_tris_lcd(x)   set_tris_b(x) 
+....................    #else 
+....................      #if defined(PIN_D0) 
+....................       #define LCD_DATA_PORT      getenv("SFR:PORTD")     //portd 
+....................      #else 
+....................       #define LCD_DATA_PORT      getenv("SFR:PORTB")     //portb 
+....................      #endif 
+....................    #endif    
+.................... #endif 
+....................  
+.................... #if defined(__PCB__) 
+....................    LCD_PIN_MAP lcd, lcdlat; 
+....................    #byte lcd = LCD_DATA_PORT 
+....................    #byte lcdlat = LCD_DATA_PORT 
+.................... #elif defined(__PCM__) 
+....................    LCD_PIN_MAP lcd, lcdlat, lcdtris; 
+....................    #byte lcd = LCD_DATA_PORT 
+....................    #byte lcdlat = LCD_DATA_PORT 
+....................    #byte lcdtris = LCD_DATA_PORT+0x80 
+.................... #elif defined(__PCH__) 
+....................    LCD_PIN_MAP lcd, lcdlat, lcdtris; 
+....................    #byte lcd = LCD_DATA_PORT 
+....................    #byte lcdlat = LCD_DATA_PORT+9 
+....................    #byte lcdtris = LCD_DATA_PORT+0x12 
+.................... #elif defined(__PCD__) 
+....................    LCD_PIN_MAP lcd, lcdlat, lcdtris; 
+....................    #word lcd = LCD_DATA_PORT 
+....................    #word lcdlat = LCD_DATA_PORT+2 
+....................    #word lcdtris = LCD_DATA_PORT-0x02 
+.................... #endif 
+.................... #endif   //LCD_DATA4 not defined 
+....................  
+.................... #ifndef LCD_TYPE 
+....................    #define LCD_TYPE 2           // 0=5x7, 1=5x10, 2=2 lines 
+.................... #endif 
+....................  
+.................... #ifndef LCD_LINE_TWO 
+....................    #define LCD_LINE_TWO 0x40    // LCD RAM address for the second line 
+.................... #endif 
+....................  
+.................... #ifndef LCD_LINE_LENGTH 
+....................    #define LCD_LINE_LENGTH 20 
+.................... #endif 
+....................  
+.................... unsigned int8 lcd_read_nibble(void); 
+....................  
+.................... unsigned int8 lcd_read_byte(void) 
+.................... { 
+....................    unsigned int8 low,high; 
+....................  
+....................  #if defined(__PCB__) 
+....................    set_tris_lcd(LCD_INPUT_MAP); 
+....................  #else 
+....................   #if (defined(LCD_DATA4) && defined(LCD_DATA5) && defined(LCD_DATA6) && defined(LCD_DATA7)) 
+....................    output_float(LCD_DATA4); 
+....................    output_float(LCD_DATA5); 
+....................    output_float(LCD_DATA6); 
+....................    output_float(LCD_DATA7); 
+....................   #else 
+....................    lcdtris.data = 0xF; 
+*
+003F:  MOVLW  0F
+0040:  BSF    03.5
+0041:  ANDWF  08,W
+0042:  IORLW  F0
+0043:  MOVWF  08
+....................   #endif 
+....................  #endif 
+....................          
+....................    lcd_output_rw(1); 
+0044:  BCF    03.5
+0045:  BSF    08.2
+....................    delay_cycles(1); 
+0046:  NOP
+....................    lcd_output_enable(1); 
+0047:  BSF    08.0
+....................    delay_cycles(1); 
+0048:  NOP
+....................    high = lcd_read_nibble(); 
+0049:  CALL   033
+004A:  MOVF   78,W
+004B:  MOVWF  43
+....................        
+....................    lcd_output_enable(0); 
+004C:  BCF    08.0
+....................    delay_cycles(1); 
+004D:  NOP
+....................    lcd_output_enable(1); 
+004E:  BSF    08.0
+....................    delay_us(1); 
+004F:  NOP
+....................    low = lcd_read_nibble(); 
+0050:  CALL   033
+0051:  MOVF   78,W
+0052:  MOVWF  42
+....................        
+....................    lcd_output_enable(0); 
+0053:  BCF    08.0
+....................  
+....................  #if defined(__PCB__) 
+....................    set_tris_lcd(LCD_OUTPUT_MAP); 
+....................  #else 
+....................   #if (defined(LCD_DATA4) && defined(LCD_DATA5) && defined(LCD_DATA6) && defined(LCD_DATA7)) 
+....................    output_drive(LCD_DATA4); 
+....................    output_drive(LCD_DATA5); 
+....................    output_drive(LCD_DATA6); 
+....................    output_drive(LCD_DATA7); 
+....................   #else 
+....................    lcdtris.data = 0x0; 
+0054:  MOVLW  0F
+0055:  BSF    03.5
+0056:  ANDWF  08,W
+0057:  MOVWF  08
+....................   #endif 
+....................  #endif 
+....................  
+....................    return( (high<<4) | low); 
+0058:  BCF    03.5
+0059:  SWAPF  43,W
+005A:  MOVWF  77
+005B:  MOVLW  F0
+005C:  ANDWF  77,F
+005D:  MOVF   77,W
+005E:  IORWF  42,W
+005F:  MOVWF  78
+.................... } 
+....................  
+.................... unsigned int8 lcd_read_nibble(void) 
+.................... { 
+....................   #if (defined(LCD_DATA4) && defined(LCD_DATA5) && defined(LCD_DATA6) && defined(LCD_DATA7)) 
+....................    unsigned int8 n = 0x00; 
+....................  
+....................    /* Read the data port */ 
+....................    n |= input(LCD_DATA4); 
+....................    n |= input(LCD_DATA5) << 1; 
+....................    n |= input(LCD_DATA6) << 2; 
+....................    n |= input(LCD_DATA7) << 3; 
+....................     
+....................    return(n); 
+....................   #else 
+....................    return(lcd.data); 
+*
+0033:  MOVF   08,W
+0034:  MOVWF  77
+0035:  SWAPF  08,W
+0036:  ANDLW  0F
+0037:  MOVWF  78
+....................   #endif 
+0038:  RETURN
+.................... } 
+....................  
+.................... void lcd_send_nibble(unsigned int8 n) 
+.................... { 
+....................   #if (defined(LCD_DATA4) && defined(LCD_DATA5) && defined(LCD_DATA6) && defined(LCD_DATA7)) 
+....................    /* Write to the data port */ 
+....................    output_bit(LCD_DATA4, bit_test(n, 0)); 
+....................    output_bit(LCD_DATA5, bit_test(n, 1)); 
+....................    output_bit(LCD_DATA6, bit_test(n, 2)); 
+....................    output_bit(LCD_DATA7, bit_test(n, 3)); 
+....................   #else       
+....................    lcdlat.data = n; 
+*
+0027:  SWAPF  43,W
+0028:  ANDLW  F0
+0029:  MOVWF  77
+002A:  MOVLW  0F
+002B:  ANDWF  08,W
+002C:  IORWF  77,W
+002D:  MOVWF  08
+....................   #endif 
+....................        
+....................    delay_cycles(1); 
+002E:  NOP
+....................    lcd_output_enable(1); 
+002F:  BSF    08.0
+....................    delay_us(2); 
+0030:  GOTO   031
+....................    lcd_output_enable(0); 
+0031:  BCF    08.0
+0032:  RETURN
+.................... } 
+....................  
+.................... void lcd_send_byte(unsigned int8 address, unsigned int8 n) 
+.................... { 
+....................   #if defined(__PCB__) 
+....................    set_tris_lcd(LCD_OUTPUT_MAP); 
+....................   #else 
+....................    lcd_enable_tris(); 
+*
+0039:  BSF    03.5
+003A:  BCF    08.0
+....................    lcd_rs_tris(); 
+003B:  BCF    08.1
+....................    lcd_rw_tris(); 
+003C:  BCF    08.2
+....................   #endif 
+....................  
+....................    lcd_output_rs(0); 
+003D:  BCF    03.5
+003E:  BCF    08.1
+....................    while ( bit_test(lcd_read_byte(),7) ) ; 
+*
+0060:  MOVF   78,W
+0061:  MOVWF  42
+0062:  BTFSC  42.7
+0063:  GOTO   03F
+....................    lcd_output_rs(address); 
+0064:  BTFSS  40.0
+0065:  BCF    08.1
+0066:  BTFSC  40.0
+0067:  BSF    08.1
+....................    delay_cycles(1); 
+0068:  NOP
+....................    lcd_output_rw(0); 
+0069:  BCF    08.2
+....................    delay_cycles(1); 
+006A:  NOP
+....................    lcd_output_enable(0); 
+006B:  BCF    08.0
+....................    lcd_send_nibble(n >> 4); 
+006C:  SWAPF  41,W
+006D:  MOVWF  42
+006E:  MOVLW  0F
+006F:  ANDWF  42,F
+0070:  MOVF   42,W
+0071:  MOVWF  43
+0072:  CALL   027
+....................    lcd_send_nibble(n & 0xf); 
+0073:  MOVF   41,W
+0074:  ANDLW  0F
+0075:  MOVWF  42
+0076:  MOVWF  43
+0077:  CALL   027
+0078:  RETURN
+.................... } 
+....................  
+.................... #if defined(LCD_EXTENDED_NEWLINE) 
+.................... unsigned int8 g_LcdX, g_LcdY; 
+.................... #endif 
+....................  
+.................... void lcd_init(void)  
+.................... { 
+....................    unsigned int8 i; 
+....................    unsigned int8 LCD_INIT_STRING[4] = {0x20 | (LCD_TYPE << 2), 0xc, 1, 6}; 
+0079:  MOVLW  28
+007A:  MOVWF  2F
+007B:  MOVLW  0C
+007C:  MOVWF  30
+007D:  MOVLW  01
+007E:  MOVWF  31
+007F:  MOVLW  06
+0080:  MOVWF  32
+....................                              // These bytes need to be sent to the LCD 
+....................                              // to start it up. 
+....................     
+....................  
+....................    lcd_output_enable(0); 
+0081:  BCF    08.0
+....................    lcd_output_rs(0); 
+0082:  BCF    08.1
+....................    lcd_output_rw(0); 
+0083:  BCF    08.2
+....................  
+....................  #if defined(__PCB__) 
+....................    set_tris_lcd(LCD_OUTPUT_MAP); 
+....................  #else 
+....................   #if (defined(LCD_DATA4) && defined(LCD_DATA5) && defined(LCD_DATA6) && defined(LCD_DATA7)) 
+....................    output_drive(LCD_DATA4); 
+....................    output_drive(LCD_DATA5); 
+....................    output_drive(LCD_DATA6); 
+....................    output_drive(LCD_DATA7); 
+....................   #else 
+....................    lcdtris.data = 0x0; 
+0084:  MOVLW  0F
+0085:  BSF    03.5
+0086:  ANDWF  08,W
+0087:  MOVWF  08
+....................   #endif 
+....................    lcd_enable_tris(); 
+0088:  BCF    08.0
+....................    lcd_rs_tris(); 
+0089:  BCF    08.1
+....................    lcd_rw_tris(); 
+008A:  BCF    08.2
+....................  #endif 
+....................      
+....................    delay_ms(15); 
+008B:  MOVLW  0F
+008C:  BCF    03.5
+008D:  MOVWF  3C
+008E:  CALL   012
+....................    for(i=1;i<=3;++i) 
+008F:  MOVLW  01
+0090:  MOVWF  2E
+0091:  MOVF   2E,W
+0092:  SUBLW  03
+0093:  BTFSS  03.0
+0094:  GOTO   09D
+....................    { 
+....................        lcd_send_nibble(3); 
+0095:  MOVLW  03
+0096:  MOVWF  43
+0097:  CALL   027
+....................        delay_ms(5); 
+0098:  MOVLW  05
+0099:  MOVWF  3C
+009A:  CALL   012
+009B:  INCF   2E,F
+009C:  GOTO   091
+....................    } 
+....................     
+....................    lcd_send_nibble(2); 
+009D:  MOVLW  02
+009E:  MOVWF  43
+009F:  CALL   027
+....................    delay_ms(5); 
+00A0:  MOVLW  05
+00A1:  MOVWF  3C
+00A2:  CALL   012
+....................    for(i=0;i<=3;++i) 
+00A3:  CLRF   2E
+00A4:  MOVF   2E,W
+00A5:  SUBLW  03
+00A6:  BTFSS  03.0
+00A7:  GOTO   0B4
+....................       lcd_send_byte(0,LCD_INIT_STRING[i]); 
+00A8:  MOVLW  2F
+00A9:  ADDWF  2E,W
+00AA:  MOVWF  04
+00AB:  BCF    03.7
+00AC:  MOVF   00,W
+00AD:  MOVWF  33
+00AE:  CLRF   40
+00AF:  MOVF   33,W
+00B0:  MOVWF  41
+00B1:  CALL   039
+....................  
+....................   #if defined(LCD_EXTENDED_NEWLINE) 
+00B2:  INCF   2E,F
+00B3:  GOTO   0A4
+00B4:  BSF    0A.3
+00B5:  BCF    0A.4
+00B6:  GOTO   019 (RETURN)
+....................    g_LcdX = 0; 
+....................    g_LcdY = 0; 
+....................   #endif 
+.................... } 
+....................  
+.................... void lcd_gotoxy(unsigned int8 x, unsigned int8 y) 
+.................... { 
+....................    unsigned int8 address; 
+....................     
+....................    if(y!=1) 
+*
+055E:  DECFSZ 3D,W
+055F:  GOTO   561
+0560:  GOTO   564
+....................       address=LCD_LINE_TWO; 
+0561:  MOVLW  40
+0562:  MOVWF  3E
+0563:  GOTO   565
+....................    else 
+....................       address=0; 
+0564:  CLRF   3E
+....................       
+....................    address+=x-1; 
+0565:  MOVLW  01
+0566:  SUBWF  3C,W
+0567:  ADDWF  3E,F
+....................    lcd_send_byte(0,0x80|address); 
+0568:  MOVF   3E,W
+0569:  IORLW  80
+056A:  MOVWF  3F
+056B:  CLRF   40
+056C:  MOVF   3F,W
+056D:  MOVWF  41
+056E:  CALL   039
+....................  
+....................   #if defined(LCD_EXTENDED_NEWLINE) 
+056F:  RETURN
+....................    g_LcdX = x - 1; 
+....................    g_LcdY = y - 1; 
+....................   #endif 
+.................... } 
+....................  
+.................... void lcd_putc(char c) 
+.................... { 
+....................    switch (c) 
+0570:  MOVF   3B,W
+0571:  XORLW  07
+0572:  BTFSC  03.2
+0573:  GOTO   57E
+0574:  XORLW  0B
+0575:  BTFSC  03.2
+0576:  GOTO   583
+0577:  XORLW  06
+0578:  BTFSC  03.2
+0579:  GOTO   58B
+057A:  XORLW  02
+057B:  BTFSC  03.2
+057C:  GOTO   591
+057D:  GOTO   596
+....................    { 
+....................       case '\a'   :  lcd_gotoxy(1,1);     break; 
+057E:  MOVLW  01
+057F:  MOVWF  3C
+0580:  MOVWF  3D
+0581:  CALL   55E
+0582:  GOTO   59B
+....................  
+....................       case '\f'   :  lcd_send_byte(0,1); 
+0583:  CLRF   40
+0584:  MOVLW  01
+0585:  MOVWF  41
+0586:  CALL   039
+....................                      delay_ms(2); 
+0587:  MOVLW  02
+0588:  MOVWF  3C
+0589:  CALL   012
+....................                     #if defined(LCD_EXTENDED_NEWLINE) 
+....................                      g_LcdX = 0; 
+....................                      g_LcdY = 0; 
+....................                     #endif 
+....................                      break; 
+058A:  GOTO   59B
+....................  
+....................      #if defined(LCD_EXTENDED_NEWLINE) 
+....................       case '\r'   :  lcd_gotoxy(1, g_LcdY+1);   break; 
+....................       case '\n'   : 
+....................          while (g_LcdX++ < LCD_LINE_LENGTH) 
+....................          { 
+....................             lcd_send_byte(1, ' '); 
+....................          } 
+....................          lcd_gotoxy(1, g_LcdY+2); 
+....................          break; 
+....................      #else 
+....................       case '\n'   : lcd_gotoxy(1,2);        break; 
+058B:  MOVLW  01
+058C:  MOVWF  3C
+058D:  MOVLW  02
+058E:  MOVWF  3D
+058F:  CALL   55E
+0590:  GOTO   59B
+....................      #endif 
+....................       
+....................       case '\b'   : lcd_send_byte(0,0x10);  break; 
+0591:  CLRF   40
+0592:  MOVLW  10
+0593:  MOVWF  41
+0594:  CALL   039
+0595:  GOTO   59B
+....................       
+....................      #if defined(LCD_EXTENDED_NEWLINE) 
+....................       default     :  
+....................          if (g_LcdX < LCD_LINE_LENGTH) 
+....................          { 
+....................             lcd_send_byte(1, c); 
+....................             g_LcdX++; 
+....................          } 
+....................          break; 
+....................      #else 
+....................       default     : lcd_send_byte(1,c);     break; 
+0596:  MOVLW  01
+0597:  MOVWF  40
+0598:  MOVF   3B,W
+0599:  MOVWF  41
+059A:  CALL   039
+....................      #endif 
+....................    } 
+059B:  RETURN
+.................... } 
+....................   
+.................... char lcd_getc(unsigned int8 x, unsigned int8 y) 
+.................... { 
+....................    char value; 
+....................  
+....................    lcd_gotoxy(x,y); 
+....................    while ( bit_test(lcd_read_byte(),7) ); // wait until busy flag is low 
+....................    lcd_output_rs(1); 
+....................    value = lcd_read_byte(); 
+....................    lcd_output_rs(0); 
+....................     
+....................    return(value); 
+.................... } 
+....................  
+.................... // write a custom character to the ram 
+.................... // which is 0-7 and specifies which character array we are modifying. 
+.................... // ptr points to an array of 8 bytes, where each byte is the next row of 
+.................... //    pixels.  only bits 0-4 are used.  the last row is the cursor row, and 
+.................... //    usually you will want to leave this byte 0x00. 
+.................... void lcd_set_cgram_char(unsigned int8 which, unsigned int8 *ptr) 
+.................... { 
+....................    unsigned int i; 
+....................  
+....................    which <<= 3; 
+....................    which &= 0x38; 
+....................  
+....................    lcd_send_byte(0, 0x40 | which);  //set cgram address 
+....................  
+....................    for(i=0; i<8; i++) 
+....................    { 
+....................       lcd_send_byte(1, *ptr++); 
+....................    } 
+....................    
+....................    #if defined(LCD_EXTENDED_NEWLINE) 
+....................     lcd_gotoxy(g_LcdX+1, g_LcdY+1);  //set ddram address 
+....................    #endif 
+.................... } 
+....................  
+.................... void lcd_cursor_on(int1 on) 
+.................... { 
+....................    if (on) 
+....................    { 
+....................       lcd_send_byte(0,0x0F);           //turn LCD cursor ON 
+....................    } 
+....................    else 
+....................    { 
+....................       lcd_send_byte(0,0x0C);           //turn LCD cursor OFF 
+....................    } 
+.................... } 
+....................  
+.................... #endif 
+....................  
+.................... #include <math.h>  // Se requiere para log() 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2011 Custom Computer Services            //// 
+.................... //// This source code may only be used by licensed users of the CCS C   //// 
+.................... //// compiler.  This source code may only be distributed to other       //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction  //// 
+.................... //// or distribution is permitted without written permission.           //// 
+.................... //// Derivative programs created using this software in object code     //// 
+.................... //// form are not restricted in any way.                                //// 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... ////                                                                    //// 
+.................... //// History:                                                           //// 
+.................... ////  * 9/20/2001 :  Improvments are made to sin/cos code.              //// 
+.................... ////                 The code now is small, much faster,                //// 
+.................... ////                 and more accurate.                                 //// 
+.................... ////  * 2/21/2007 :  Compiler handles & operator differently and does   //// 
+.................... ////                 not return generic (int8 *) so type cast is done   //// 
+.................... ////  * 6/19/2010 :  Divisions by constants converted to multiplication //// 
+.................... ////                 by its inverse to improve computation speed        //// 
+.................... ////  * 1/21/2011 :  Constants used for double precision math updated   //// 
+.................... ////                 Updated routines include 64 bit versions of cos,   //// 
+.................... ////                 asin,atan,exp,log and dependant functions          //// 
+.................... ////  * 1/31/2011 :  Optimized current 32-bit float routines for cos    //// 
+.................... ////                 and log function                                   //// 
+.................... ////  * 6/13/2011 :  Fixed PCD overload CEIL_FLOOR functions for values //// 
+.................... ////                 greater then 10000000 and less then -10000000      //// 
+.................... ////                                                                    //// 
+.................... //////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #ifndef MATH_H 
+.................... #define MATH_H 
+....................  
+.................... #ifdef PI 
+.................... #undef  PI 
+.................... #endif 
+.................... #define PI     3.1415926535897932 
+....................  
+....................  
+.................... #define SQRT2  1.4142135623730950 
+....................  
+.................... //float const ps[4] = {5.9304945, 21.125224, 8.9403076, 0.29730279}; 
+.................... //float const qs[4] = {1.0000000, 15.035723, 17.764134, 2.4934718}; 
+....................  
+.................... ///////////////////////////// Round Functions ////////////////////////////// 
+....................  
+.................... float32 CEIL_FLOOR(float32 x, unsigned int8 n) 
+.................... { 
+....................    float32 y, res; 
+....................    unsigned int16 l; 
+....................    int1 s; 
+....................  
+....................    s = 0; 
+....................    y = x; 
+....................  
+....................    if (x < 0) 
+....................    { 
+....................       s = 1; 
+....................       y = -y; 
+....................    } 
+....................  
+....................    if (y <= 32768.0) 
+....................       res = (float32)(unsigned int16)y; 
+....................  
+....................  else if (y < 10000000.0) 
+....................    {  
+....................       l = (unsigned int16)(y*0.000030517578125); 
+....................       y = 32768.0*(y*0.000030517578125 - (float32)l); 
+....................       res = 32768.0*(float32)l; 
+....................       res += (float32)(unsigned int16)y; 
+....................    } 
+....................  
+....................  else 
+....................   res = y; 
+....................  
+....................  y = y - (float32)(unsigned int16)y; 
+....................  
+....................  if (s) 
+....................   res = -res; 
+....................  
+....................  if (y != 0) 
+....................  { 
+....................   if (s == 1 && n == 0) 
+....................    res -= 1.0; 
+....................  
+....................   if (s == 0 && n == 1) 
+....................    res += 1.0; 
+....................  } 
+....................  if (x == 0) 
+....................     res = 0; 
+....................  
+....................  return (res); 
+.................... } 
+....................  
+.................... // Overloaded Functions to take care for new Data types in PCD 
+.................... // Overloaded function CEIL_FLOOR() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 CEIL_FLOOR(float48 x, unsigned int8 n) 
+.................... { 
+....................    float48 y, res; 
+....................    unsigned int32 l; 
+....................    int1 s; 
+....................  
+....................    s = 0; 
+....................    y = x; 
+....................  
+....................    if (x < 0) 
+....................    { 
+....................       s = 1; 
+....................       y = -y; 
+....................    } 
+....................  
+....................    if (y <= 32768.0) 
+....................       res = (float48)(unsigned int16)y; 
+....................  
+....................    else if (y < 549755813888.0) 
+....................    { 
+....................       l = (unsigned int32)(y*0.000030517578125); 
+....................       y = 32768.0*(y*0.000030517578125 - (float48)l); 
+....................       res = 32768.0*(float48)l; 
+....................       res += (float48)(unsigned int16)y; 
+....................    } 
+....................    else 
+....................    {   
+....................       res = y; 
+....................       y = 0.0; 
+....................    } 
+....................     
+....................    if(y != 0) 
+....................       y = y - (float48)(unsigned int16)y; 
+....................  
+....................    if (s) 
+....................       res = -res; 
+....................  
+....................    if (y != 0) 
+....................    { 
+....................       if (s == 1 && n == 0) 
+....................          res -= 1.0; 
+....................  
+....................       if (s == 0 && n == 1) 
+....................          res += 1.0; 
+....................    } 
+....................    if (x == 0) 
+....................       res = 0; 
+....................  
+....................    return (res); 
+.................... } 
+....................  
+....................  
+.................... // Overloaded function CEIL_FLOOR() for data type - Float64 
+.................... float64 CEIL_FLOOR(float64 x, unsigned int8 n) 
+.................... { 
+....................    float64 y, res; 
+....................    int64 l; 
+....................    int1 s; 
+....................  
+....................    s = 0; 
+....................    y = x; 
+....................  
+....................    if (x < 0) 
+....................    { 
+....................       s = 1; 
+....................       y = -y; 
+....................    } 
+....................  
+....................    if (y <= 32768.0) 
+....................       res = (float64)(unsigned int16)y; 
+....................    else if (y < 4503599627370496.0) 
+....................    { 
+....................       l = (int64)(y*0.000030517578125); 
+....................       y = 32768.0*(y*0.000030517578125 - (float64)l); 
+....................       res = 32768.0*(float64)l; 
+....................       res += (float64)(unsigned int16)y; 
+....................    } 
+....................    else 
+....................    { 
+....................       res = y; 
+....................       y = 0.0; 
+....................    } 
+....................     
+....................    if(y != 0) 
+....................       y = y - (float64)(unsigned int16)y; 
+....................  
+....................    if (s) 
+....................       res = -res; 
+....................  
+....................    if (y != 0) 
+....................    { 
+....................       if (s == 1 && n == 0) 
+....................          res -= 1.0; 
+....................  
+....................       if (s == 0 && n == 1) 
+....................          res += 1.0; 
+....................    } 
+....................     
+....................    if (x == 0) 
+....................       res = 0; 
+....................  
+....................    return (res); 
+.................... } 
+.................... #endif 
+....................  
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... //   float floor(float x) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description : rounds down the number x. 
+.................... // Date : N/A 
+.................... // 
+.................... float32 floor(float32 x) 
+.................... { 
+....................    return CEIL_FLOOR(x,0); 
+.................... } 
+.................... // Following 2 functions are overloaded functions of floor() for PCD 
+.................... // Overloaded function floor() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 floor(float48 x) 
+.................... { 
+....................    return CEIL_FLOOR(x, 0); 
+.................... } 
+....................  
+.................... // Overloaded function floor() for data type - Float64 
+.................... float64 floor(float64 x) 
+.................... { 
+....................    return CEIL_FLOOR(x, 0); 
+.................... } 
+.................... #endif 
+....................  
+....................  
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... //   float ceil(float x) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description : rounds up the number x. 
+.................... // Date : N/A 
+.................... // 
+.................... float32 ceil(float32 x) 
+.................... { 
+....................    return CEIL_FLOOR(x, 1); 
+.................... } 
+.................... // Following 2 functions are overloaded functions of ceil() for PCD 
+.................... // Overloaded function ceil() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 ceil(float48 x) 
+.................... { 
+....................    return CEIL_FLOOR(x, 1); 
+.................... } 
+....................  
+.................... // Overloaded function ceil() for data type - Float64 
+.................... float64 ceil(float64 x) 
+.................... { 
+....................    return CEIL_FLOOR(x, 1); 
+.................... } 
+.................... #endif 
+....................  
+....................  //////////////////////////////////////////////////////////////////////////// 
+.................... //   float fabs(float x) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description : Computes the absolute value of floating point number x 
+.................... // Returns : returns the absolute value of x 
+.................... // Date : N/A 
+.................... // 
+.................... #define fabs abs 
+....................  
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... //   float fmod(float x) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description : Computes the floating point remainder of x/y 
+.................... // Returns : returns the value of x= i*y, for some integer i such that, if y 
+.................... // is non zero, the result has the same isgn of x na dmagnitude less than the 
+.................... // magnitude of y. If y is zero then a domain error occurs. 
+.................... // Date : N/A 
+.................... // 
+....................  
+.................... float fmod(float32 x,float32 y) 
+.................... { 
+....................    float32 i; 
+....................    if (y!=0.0) 
+....................    { 
+....................       i=(x/y < 0.0)? ceil(x/y): floor(x/y); 
+....................       return(x-(i*y)); 
+....................    } 
+....................    else 
+....................    { 
+....................    #ifdef _ERRNO 
+....................    { 
+....................       errno=EDOM; 
+....................    } 
+....................    #endif 
+....................    } 
+.................... } 
+.................... //Overloaded function for fmod() for PCD 
+.................... // Overloaded function fmod() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 fmod(float48 x,float48 y) 
+.................... { 
+....................    float48 i; 
+....................    if (y!=0.0) 
+....................    { 
+....................       i=(x/y < 0.0)? ceil(x/y): floor(x/y); 
+....................       return(x-(i*y)); 
+....................    } 
+....................    else 
+....................    { 
+....................    #ifdef _ERRNO 
+....................    { 
+....................       errno=EDOM; 
+....................    } 
+....................    #endif 
+....................    } 
+.................... } 
+.................... // Overloaded function fmod() for data type - Float64 
+.................... float64 fmod(float64 x,float64 y) 
+.................... { 
+....................    float64 i; 
+....................    if (y!=0.0) 
+....................    { 
+....................       i=(x/y < 0.0)? ceil(x/y): floor(x/y); 
+....................       return(x-(i*y)); 
+....................    } 
+....................    else 
+....................    { 
+....................    #ifdef _ERRNO 
+....................    { 
+....................       errno=EDOM; 
+....................    } 
+....................    #endif 
+....................    } 
+.................... } 
+.................... #endif 
+.................... //////////////////// Exponential and logarithmic functions //////////////////// 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... //   float exp(float x) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description : returns the value (e^x) 
+.................... // Date : N/A 
+.................... // 
+.................... #define LN2 0.6931471805599453 
+.................... #define LN2_INV 1.4426950408889634073 
+....................  
+.................... float const pe[6] = {0.000207455774, 0.00127100575, 0.00965065093, 
+....................                      0.0554965651,  0.240227138,  0.693147172}; 
+....................  
+....................  
+.................... float32 exp(float32 x) 
+.................... { 
+....................    float32 y, res, r; 
+....................    #if defined(__PCD__) 
+....................    int8 data1; 
+....................    #endif 
+....................    signed int8 n; 
+....................    int1 s; 
+....................    #ifdef _ERRNO 
+....................    if(x > 88.722838) 
+....................    { 
+....................       errno=ERANGE; 
+....................       return(0); 
+....................    } 
+....................    #endif 
+....................    n = (signed int16)(x*LN2_INV); 
+....................    s = 0; 
+....................    y = x; 
+....................  
+....................    if (x < 0) 
+....................    { 
+....................       s = 1; 
+....................       n = -n; 
+....................       y = -y; 
+....................    } 
+....................  
+....................    res = 0.0; 
+.................... #if !defined(__PCD__) 
+....................    *((unsigned int8 *)(&res)) = n + 0x7F; 
+.................... #endif 
+....................  
+.................... #if defined(__PCD__)  // Takes care of IEEE format for PCD 
+....................    data1 = n+0x7F; 
+....................    if(bit_test(data1,0)) 
+....................    bit_set(*(((unsigned int8 *)(&res)+2)),7); 
+....................    rotate_right(&data1,1); 
+....................    bit_clear(data1,7); 
+....................    *(((unsigned int8 *)(&res)+3)) = data1; 
+.................... #endif 
+....................  
+....................    y = y*LN2_INV - (float32)n; 
+....................  
+....................    r = pe[0]*y + pe[1]; 
+....................    r = r*y + pe[2]; 
+....................    r = r*y + pe[3]; 
+....................    r = r*y + pe[4]; 
+....................    r = r*y + pe[5]; 
+....................  
+....................    res = res*(1.0 + y*r); 
+....................  
+....................    if (s) 
+....................       res = 1.0/res; 
+....................    return(res); 
+.................... } 
+....................  
+....................  
+.................... //Overloaded function for exp() for PCD 
+.................... // Overloaded function exp() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 exp(float48 x) 
+.................... { 
+....................    float48 y, res, r; 
+....................    int8 data1; 
+....................    signed int8 n; 
+....................    int1 s; 
+....................    #ifdef _ERRNO 
+....................    if(x > 88.722838) 
+....................    { 
+....................       errno=ERANGE; 
+....................       return(0); 
+....................    } 
+....................    #endif 
+....................    n = (signed int16)(x*LN2_INV); 
+....................    s = 0; 
+....................    y = x; 
+....................  
+....................    if (x < 0) 
+....................    { 
+....................       s = 1; 
+....................       n = -n; 
+....................       y = -y; 
+....................    } 
+....................  
+....................    res = 0.0; 
+....................  
+....................    data1 = n+0x7F; 
+....................    if(bit_test(data1,0)) 
+....................    bit_set(*(((unsigned int8 *)(&res)+4)),7); 
+....................    rotate_right(&data1,1); 
+....................    bit_clear(data1,7); 
+....................    *(((unsigned int8 *)(&res)+5)) = data1; 
+....................  
+....................    y = y*LN2_INV - (float48)n; 
+....................  
+....................    r = pe[0]*y + pe[1]; 
+....................    r = r*y + pe[2]; 
+....................    r = r*y + pe[3]; 
+....................    r = r*y + pe[4]; 
+....................    r = r*y + pe[5]; 
+....................  
+....................    res = res*(1.0 + y*r); 
+....................  
+....................    if (s) 
+....................       res = 1.0/res; 
+....................    return(res); 
+.................... } 
+....................  
+.................... // Overloaded function exp() for data type - Float64 
+.................... float64 const pe_64[12] ={9.30741400474913e-011,-4.28655416283316e-011, 
+....................                           8.71486547014137e-009,9.84458531538385e-008, 
+....................                           1.32588296983536e-006,1.52489283823016e-005, 
+....................                           0.000154037598423921,0.00133335487036216, 
+....................                           0.00961812936407326,0.0555041086222122, 
+....................                           0.240226506962827,0.693147180559823}; 
+....................  
+.................... float64 exp(float64 x) 
+.................... { 
+....................    float64 y, res, r; 
+....................    unsigned int16 data1, data2; 
+....................    unsigned int16 *p; 
+....................    signed int16 n; 
+....................    int1 s; 
+....................    #ifdef _ERRNO 
+....................    if(x > 709.7827128) 
+....................    { 
+....................       errno=ERANGE; 
+....................       return(0); 
+....................    } 
+....................    #endif 
+....................    y = x*LN2_INV; 
+....................    n = (signed int16)y; 
+....................    s = 0; 
+....................    y = x; 
+....................  
+....................    if (x < 0) 
+....................    { 
+....................       s = 1; 
+....................       n = -n; 
+....................       y = -y; 
+....................    } 
+....................  
+....................    res = 0.0; 
+....................  
+.................... #if !defined(__PCD__) 
+....................    *((unsigned int16 *)(&res)) = n + 0x7F; 
+.................... #endif 
+....................    p= (((unsigned int16 *)(&res))+3); 
+....................    data1 = *p; 
+....................    data2 = *p;    
+....................    data1 = n + 0x3FF; 
+....................    data1 = data1 <<4; 
+....................    if(bit_test(data2,15)) 
+....................    bit_set(data1,15); 
+....................    data2 = data2 & 0x000F; 
+....................    data1 ^= data2; 
+....................  
+....................    *(((unsigned int16 *)(&res)+3)) = data1; 
+....................  
+....................  
+....................    y = y*LN2_INV - (float64)n; 
+....................  
+....................    r = pe_64[0]*y + pe_64[1]; 
+....................    r = r*y + pe_64[2]; 
+....................    r = r*y + pe_64[3]; 
+....................    r = r*y + pe_64[4]; 
+....................    r = r*y + pe_64[5]; 
+....................    r = r*y + pe_64[6]; 
+....................    r = r*y + pe_64[7]; 
+....................    r = r*y + pe_64[8]; 
+....................    r = r*y + pe_64[9]; 
+....................    r = r*y + pe_64[10]; 
+....................    r = r*y + pe_64[11]; 
+....................     
+....................    res = res*(1.0 + y*r); 
+....................  
+....................    if (s) 
+....................       res = 1.0/res; 
+....................    return(res); 
+.................... } 
+.................... #ENDIF 
+....................  
+....................  
+.................... /************************************************************/ 
+....................  
+.................... float32 const pl[4] = {-1.080310025160955, 1.999999947089217}; 
+.................... float32 const ql[4] = {0.091284365719509, -0.873491916557671}; 
+....................  
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... //   float log(float x) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description : returns the the natural log of x 
+.................... // Date : N/A 
+.................... // 
+.................... float32 log(float32 x) 
+.................... { 
+....................    float32 y, res, r, y2; 
+....................    #if defined(__PCD__) 
+....................    unsigned int8  data1,data2; 
+....................    #endif 
+....................    signed int8 n; 
+....................    #ifdef _ERRNO 
+....................    if(x <0) 
+....................    { 
+....................       errno=EDOM; 
+....................    } 
+....................    if(x ==0) 
+....................    { 
+....................       errno=ERANGE; 
+....................       return(0); 
+....................    } 
+....................    #endif 
+....................    y = x; 
+*
+037B:  MOVF   35,W
+037C:  MOVWF  39
+037D:  MOVF   34,W
+037E:  MOVWF  38
+037F:  MOVF   33,W
+0380:  MOVWF  37
+0381:  MOVF   32,W
+0382:  MOVWF  36
+....................  
+....................    if (y != 1.0) 
+0383:  MOVF   39,W
+0384:  MOVWF  4A
+0385:  MOVF   38,W
+0386:  MOVWF  49
+0387:  MOVF   37,W
+0388:  MOVWF  48
+0389:  MOVF   36,W
+038A:  MOVWF  47
+038B:  CLRF   4E
+038C:  CLRF   4D
+038D:  CLRF   4C
+038E:  MOVLW  7F
+038F:  MOVWF  4B
+*
+03CE:  BTFSC  03.2
+03CF:  GOTO   54F
+....................    { 
+.................... #if !defined(__PCD__) 
+....................     *((unsigned int8 *)(&y)) = 0x7E;  
+03D0:  CLRF   48
+03D1:  MOVLW  36
+03D2:  MOVWF  47
+03D3:  MOVF   47,W
+03D4:  MOVWF  04
+03D5:  BCF    03.7
+03D6:  BTFSC  48.0
+03D7:  BSF    03.7
+03D8:  MOVLW  7E
+03D9:  MOVWF  00
+.................... #endif 
+....................  
+.................... #if defined(__PCD__) // Takes care of IEEE format 
+....................    data2 = *(((unsigned int8 *)(&y))+3); 
+....................    *(((unsigned int8 *)(&y))+3) = 0x3F; 
+....................    data1 = *(((unsigned int8 *)(&y))+2); 
+....................    bit_clear(data1,7); 
+....................    *(((unsigned int8 *)(&y))+2) = data1; 
+....................    if(bit_test(data2,7)) 
+....................      bit_set(*(((unsigned int8 *)(&y))+3),7); 
+.................... #endif 
+....................  
+....................       y = (y - 1.0)/(y + 1.0); 
+03DA:  BSF    03.1
+03DB:  MOVF   39,W
+03DC:  MOVWF  4E
+03DD:  MOVF   38,W
+03DE:  MOVWF  4D
+03DF:  MOVF   37,W
+03E0:  MOVWF  4C
+03E1:  MOVF   36,W
+03E2:  MOVWF  4B
+03E3:  CLRF   52
+03E4:  CLRF   51
+03E5:  CLRF   50
+03E6:  MOVLW  7F
+03E7:  MOVWF  4F
+03E8:  CALL   215
+03E9:  MOVF   7A,W
+03EA:  MOVWF  4A
+03EB:  MOVF   79,W
+03EC:  MOVWF  49
+03ED:  MOVF   78,W
+03EE:  MOVWF  48
+03EF:  MOVF   77,W
+03F0:  MOVWF  47
+03F1:  BCF    03.1
+03F2:  MOVF   39,W
+03F3:  MOVWF  4E
+03F4:  MOVF   38,W
+03F5:  MOVWF  4D
+03F6:  MOVF   37,W
+03F7:  MOVWF  4C
+03F8:  MOVF   36,W
+03F9:  MOVWF  4B
+03FA:  CLRF   52
+03FB:  CLRF   51
+03FC:  CLRF   50
+03FD:  MOVLW  7F
+03FE:  MOVWF  4F
+03FF:  CALL   215
+0400:  MOVF   4A,W
+0401:  MOVWF  4E
+0402:  MOVF   49,W
+0403:  MOVWF  4D
+0404:  MOVF   48,W
+0405:  MOVWF  4C
+0406:  MOVF   47,W
+0407:  MOVWF  4B
+0408:  MOVF   7A,W
+0409:  MOVWF  52
+040A:  MOVF   79,W
+040B:  MOVWF  51
+040C:  MOVF   78,W
+040D:  MOVWF  50
+040E:  MOVF   77,W
+040F:  MOVWF  4F
+0410:  CALL   14B
+0411:  MOVF   7A,W
+0412:  MOVWF  39
+0413:  MOVF   79,W
+0414:  MOVWF  38
+0415:  MOVF   78,W
+0416:  MOVWF  37
+0417:  MOVF   77,W
+0418:  MOVWF  36
+....................  
+....................       y2=y*y; 
+0419:  MOVF   39,W
+041A:  MOVWF  4A
+041B:  MOVF   38,W
+041C:  MOVWF  49
+041D:  MOVF   37,W
+041E:  MOVWF  48
+041F:  MOVF   36,W
+0420:  MOVWF  47
+0421:  MOVF   39,W
+0422:  MOVWF  4E
+0423:  MOVF   38,W
+0424:  MOVWF  4D
+0425:  MOVF   37,W
+0426:  MOVWF  4C
+0427:  MOVF   36,W
+0428:  MOVWF  4B
+0429:  CALL   0D6
+042A:  MOVF   7A,W
+042B:  MOVWF  45
+042C:  MOVF   79,W
+042D:  MOVWF  44
+042E:  MOVF   78,W
+042F:  MOVWF  43
+0430:  MOVF   77,W
+0431:  MOVWF  42
+....................  
+....................       res = pl[0]*y2 + pl[1]; 
+0432:  MOVLW  99
+0433:  MOVWF  4A
+0434:  MOVLW  47
+0435:  MOVWF  49
+0436:  MOVLW  8A
+0437:  MOVWF  48
+0438:  MOVLW  7F
+0439:  MOVWF  47
+043A:  MOVF   45,W
+043B:  MOVWF  4E
+043C:  MOVF   44,W
+043D:  MOVWF  4D
+043E:  MOVF   43,W
+043F:  MOVWF  4C
+0440:  MOVF   42,W
+0441:  MOVWF  4B
+0442:  CALL   0D6
+0443:  MOVF   7A,W
+0444:  MOVWF  4A
+0445:  MOVF   79,W
+0446:  MOVWF  49
+0447:  MOVF   78,W
+0448:  MOVWF  48
+0449:  MOVF   77,W
+044A:  MOVWF  47
+044B:  BCF    03.1
+044C:  MOVF   7A,W
+044D:  MOVWF  4E
+044E:  MOVF   79,W
+044F:  MOVWF  4D
+0450:  MOVF   78,W
+0451:  MOVWF  4C
+0452:  MOVF   77,W
+0453:  MOVWF  4B
+0454:  CLRF   52
+0455:  CLRF   51
+0456:  CLRF   50
+0457:  MOVLW  80
+0458:  MOVWF  4F
+0459:  CALL   215
+045A:  MOVF   7A,W
+045B:  MOVWF  3D
+045C:  MOVF   79,W
+045D:  MOVWF  3C
+045E:  MOVF   78,W
+045F:  MOVWF  3B
+0460:  MOVF   77,W
+0461:  MOVWF  3A
+....................  
+....................       r = ql[0]*y2 + ql[1]; 
+0462:  MOVLW  4C
+0463:  MOVWF  4A
+0464:  MOVLW  F3
+0465:  MOVWF  49
+0466:  MOVLW  3A
+0467:  MOVWF  48
+0468:  MOVLW  7B
+0469:  MOVWF  47
+046A:  MOVF   45,W
+046B:  MOVWF  4E
+046C:  MOVF   44,W
+046D:  MOVWF  4D
+046E:  MOVF   43,W
+046F:  MOVWF  4C
+0470:  MOVF   42,W
+0471:  MOVWF  4B
+0472:  CALL   0D6
+0473:  MOVF   7A,W
+0474:  MOVWF  4A
+0475:  MOVF   79,W
+0476:  MOVWF  49
+0477:  MOVF   78,W
+0478:  MOVWF  48
+0479:  MOVF   77,W
+047A:  MOVWF  47
+047B:  BCF    03.1
+047C:  MOVF   7A,W
+047D:  MOVWF  4E
+047E:  MOVF   79,W
+047F:  MOVWF  4D
+0480:  MOVF   78,W
+0481:  MOVWF  4C
+0482:  MOVF   77,W
+0483:  MOVWF  4B
+0484:  MOVLW  2B
+0485:  MOVWF  52
+0486:  MOVLW  9D
+0487:  MOVWF  51
+0488:  MOVLW  DF
+0489:  MOVWF  50
+048A:  MOVLW  7E
+048B:  MOVWF  4F
+048C:  CALL   215
+048D:  MOVF   7A,W
+048E:  MOVWF  41
+048F:  MOVF   79,W
+0490:  MOVWF  40
+0491:  MOVF   78,W
+0492:  MOVWF  3F
+0493:  MOVF   77,W
+0494:  MOVWF  3E
+....................       r = r*y2 + 1.0; 
+0495:  MOVF   41,W
+0496:  MOVWF  4A
+0497:  MOVF   40,W
+0498:  MOVWF  49
+0499:  MOVF   3F,W
+049A:  MOVWF  48
+049B:  MOVF   3E,W
+049C:  MOVWF  47
+049D:  MOVF   45,W
+049E:  MOVWF  4E
+049F:  MOVF   44,W
+04A0:  MOVWF  4D
+04A1:  MOVF   43,W
+04A2:  MOVWF  4C
+04A3:  MOVF   42,W
+04A4:  MOVWF  4B
+04A5:  CALL   0D6
+04A6:  MOVF   7A,W
+04A7:  MOVWF  4A
+04A8:  MOVF   79,W
+04A9:  MOVWF  49
+04AA:  MOVF   78,W
+04AB:  MOVWF  48
+04AC:  MOVF   77,W
+04AD:  MOVWF  47
+04AE:  BCF    03.1
+04AF:  MOVF   7A,W
+04B0:  MOVWF  4E
+04B1:  MOVF   79,W
+04B2:  MOVWF  4D
+04B3:  MOVF   78,W
+04B4:  MOVWF  4C
+04B5:  MOVF   77,W
+04B6:  MOVWF  4B
+04B7:  CLRF   52
+04B8:  CLRF   51
+04B9:  CLRF   50
+04BA:  MOVLW  7F
+04BB:  MOVWF  4F
+04BC:  CALL   215
+04BD:  MOVF   7A,W
+04BE:  MOVWF  41
+04BF:  MOVF   79,W
+04C0:  MOVWF  40
+04C1:  MOVF   78,W
+04C2:  MOVWF  3F
+04C3:  MOVF   77,W
+04C4:  MOVWF  3E
+....................  
+....................       res = y*res/r; 
+04C5:  MOVF   39,W
+04C6:  MOVWF  4A
+04C7:  MOVF   38,W
+04C8:  MOVWF  49
+04C9:  MOVF   37,W
+04CA:  MOVWF  48
+04CB:  MOVF   36,W
+04CC:  MOVWF  47
+04CD:  MOVF   3D,W
+04CE:  MOVWF  4E
+04CF:  MOVF   3C,W
+04D0:  MOVWF  4D
+04D1:  MOVF   3B,W
+04D2:  MOVWF  4C
+04D3:  MOVF   3A,W
+04D4:  MOVWF  4B
+04D5:  CALL   0D6
+04D6:  MOVF   7A,W
+04D7:  MOVWF  4A
+04D8:  MOVF   79,W
+04D9:  MOVWF  49
+04DA:  MOVF   78,W
+04DB:  MOVWF  48
+04DC:  MOVF   77,W
+04DD:  MOVWF  47
+04DE:  MOVF   7A,W
+04DF:  MOVWF  4E
+04E0:  MOVF   79,W
+04E1:  MOVWF  4D
+04E2:  MOVF   78,W
+04E3:  MOVWF  4C
+04E4:  MOVF   77,W
+04E5:  MOVWF  4B
+04E6:  MOVF   41,W
+04E7:  MOVWF  52
+04E8:  MOVF   40,W
+04E9:  MOVWF  51
+04EA:  MOVF   3F,W
+04EB:  MOVWF  50
+04EC:  MOVF   3E,W
+04ED:  MOVWF  4F
+04EE:  CALL   14B
+04EF:  MOVF   7A,W
+04F0:  MOVWF  3D
+04F1:  MOVF   79,W
+04F2:  MOVWF  3C
+04F3:  MOVF   78,W
+04F4:  MOVWF  3B
+04F5:  MOVF   77,W
+04F6:  MOVWF  3A
+.................... #if !defined(__PCD__) 
+....................       n = *((unsigned int8 *)(&x)) - 0x7E; 
+04F7:  CLRF   48
+04F8:  MOVLW  32
+04F9:  MOVWF  47
+04FA:  MOVF   47,W
+04FB:  MOVWF  04
+04FC:  BCF    03.7
+04FD:  BTFSC  48.0
+04FE:  BSF    03.7
+04FF:  MOVLW  7E
+0500:  SUBWF  00,W
+0501:  MOVWF  46
+.................... #endif 
+.................... #if defined(__PCD__)  
+....................     data1 = *(((unsigned int8 *)(&x)+3)); 
+....................     rotate_left(&data1,1); 
+....................     data2 = *(((unsigned int8 *)(&x)+2)); 
+....................     if(bit_test (data2,7)) 
+....................       bit_set(data1,0); 
+....................     n = data1 - 0x7E; 
+.................... #endif 
+....................  
+....................       if (n<0)  
+0502:  BTFSS  46.7
+0503:  GOTO   515
+....................          r = -(float32)-n; 
+0504:  MOVF   46,W
+0505:  SUBLW  00
+0506:  CLRF   48
+0507:  MOVWF  47
+0508:  BTFSC  47.7
+0509:  DECF   48,F
+050A:  CALL   356
+050B:  MOVF   77,W
+050C:  MOVWF  3E
+050D:  MOVF   78,W
+050E:  XORLW  80
+050F:  MOVWF  3F
+0510:  MOVF   79,W
+0511:  MOVWF  40
+0512:  MOVF   7A,W
+0513:  MOVWF  41
+0514:  GOTO   523
+....................       else 
+....................          r = (float32)n; 
+0515:  CLRF   48
+0516:  MOVF   46,W
+0517:  MOVWF  47
+0518:  BTFSC  47.7
+0519:  DECF   48,F
+051A:  CALL   356
+051B:  MOVF   7A,W
+051C:  MOVWF  41
+051D:  MOVF   79,W
+051E:  MOVWF  40
+051F:  MOVF   78,W
+0520:  MOVWF  3F
+0521:  MOVF   77,W
+0522:  MOVWF  3E
+....................  
+....................       res += r*LN2; 
+0523:  MOVF   41,W
+0524:  MOVWF  4A
+0525:  MOVF   40,W
+0526:  MOVWF  49
+0527:  MOVF   3F,W
+0528:  MOVWF  48
+0529:  MOVF   3E,W
+052A:  MOVWF  47
+052B:  MOVLW  18
+052C:  MOVWF  4E
+052D:  MOVLW  72
+052E:  MOVWF  4D
+052F:  MOVLW  31
+0530:  MOVWF  4C
+0531:  MOVLW  7E
+0532:  MOVWF  4B
+0533:  CALL   0D6
+0534:  BCF    03.1
+0535:  MOVF   3D,W
+0536:  MOVWF  4E
+0537:  MOVF   3C,W
+0538:  MOVWF  4D
+0539:  MOVF   3B,W
+053A:  MOVWF  4C
+053B:  MOVF   3A,W
+053C:  MOVWF  4B
+053D:  MOVF   7A,W
+053E:  MOVWF  52
+053F:  MOVF   79,W
+0540:  MOVWF  51
+0541:  MOVF   78,W
+0542:  MOVWF  50
+0543:  MOVF   77,W
+0544:  MOVWF  4F
+0545:  CALL   215
+0546:  MOVF   7A,W
+0547:  MOVWF  3D
+0548:  MOVF   79,W
+0549:  MOVWF  3C
+054A:  MOVF   78,W
+054B:  MOVWF  3B
+054C:  MOVF   77,W
+054D:  MOVWF  3A
+....................    } 
+054E:  GOTO   553
+....................  
+....................    else 
+....................       res = 0.0; 
+054F:  CLRF   3D
+0550:  CLRF   3C
+0551:  CLRF   3B
+0552:  CLRF   3A
+....................  
+....................    return(res); 
+0553:  MOVF   3A,W
+0554:  MOVWF  77
+0555:  MOVF   3B,W
+0556:  MOVWF  78
+0557:  MOVF   3C,W
+0558:  MOVWF  79
+0559:  MOVF   3D,W
+055A:  MOVWF  7A
+055B:  BSF    0A.3
+055C:  BCF    0A.4
+055D:  GOTO   0CA (RETURN)
+.................... } 
+....................  
+.................... //Overloaded function for log() for PCD 
+.................... // Overloaded function log() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... // Overloaded function log() for data type - float64 
+.................... float64 const pl_64[4] = {-0.145694052150681, 1.365485300000370, 
+....................                           -3.120535668274329, 2.000000000000000}; 
+....................  
+.................... float64 const ql_64[4] = {0.006047500465908, -0.208298281937234, 
+....................                           1.113943039156721, -1.893601167470470}; 
+....................  
+.................... float48 log(float48 x) 
+.................... { 
+....................    float48 y, res, r, y2; 
+....................    unsigned int8  data1,data2; 
+....................    signed int8 n; 
+.................... #ifdef _ERRNO 
+....................    if(x <0) 
+....................    { 
+....................       errno=EDOM; 
+....................    } 
+....................    if(x ==0) 
+....................    { 
+....................       errno=ERANGE; 
+....................       return(0); 
+....................    } 
+.................... #endif 
+....................    y = x; 
+....................  
+....................    if (y != 1.0) 
+....................    { 
+....................  
+.................... #if !defined(__PCD__) 
+....................       *((unsigned int8 *)(&y)) = 0x7E;  
+.................... #endif 
+....................       data2 = *(((unsigned int8 *)(&y))+5); 
+....................       *(((unsigned int8 *)(&y))+5) = 0x3F; 
+....................       data1 = *(((unsigned int8 *)(&y))+4); 
+....................       bit_clear(data1,7); 
+....................       *(((unsigned int8 *)(&y))+4) = data1; 
+....................  
+....................       if(bit_test(data2,7)) 
+....................       bit_set(*(((unsigned int8 *)(&y))+4),7); 
+....................       y = (y - 1.0)/(y + 1.0); 
+....................  
+....................       y2=y*y; 
+....................  
+....................       res = pl_64[0]*y2 + pl_64[1]; 
+....................       res = res*y2 + pl_64[2]; 
+....................       res = res*y2 + pl_64[3]; 
+....................  
+....................       r = ql_64[0]*y2 + ql_64[1]; 
+....................       r = r*y2 + ql_64[2]; 
+....................       r = r*y2 + ql_64[3]; 
+....................       r = r*y2 + 1.0;  
+....................       res = y*res/r; 
+....................  
+....................       data1 = *(((unsigned int8 *)(&x)+5)); 
+....................       rotate_left(&data1,1); 
+....................       data2 = *(((unsigned int8 *)(&x)+4)); 
+....................       if(bit_test (data2,7)) 
+....................       bit_set(data1,0); 
+....................        
+....................       n = data1 - 0x7E; 
+....................  
+....................       if (n<0) 
+....................       r = -(float48)-n; 
+....................       else 
+....................       r = (float48)n; 
+....................  
+....................       res += r*LN2; 
+....................    } 
+....................  
+....................    else 
+....................    res = 0.0; 
+....................  
+....................    return(res); 
+.................... } 
+....................  
+.................... float64 log(float64 x) 
+.................... { 
+....................    float64 y, res, r, y2; 
+....................    unsigned int16  data1,data2; 
+....................    unsigned int16 *p; 
+....................    signed int16 n; 
+....................    #ifdef _ERRNO 
+....................    if(x <0) 
+....................    { 
+....................       errno=EDOM; 
+....................    } 
+....................    if(x ==0) 
+....................    { 
+....................       errno=ERANGE; 
+....................       return(0); 
+....................    } 
+....................    #endif 
+....................    y = x; 
+....................  
+....................    if (y != 1.0) 
+....................    { 
+....................    #if !defined(__PCD__) 
+....................        *((unsigned int8 *)(&y)) = 0x7E;  
+....................    #endif 
+....................       p= (((unsigned int16 *)(&y))+3); 
+....................       data1 = *p; 
+....................       data2 = *p; 
+....................       data1 = 0x3FE; 
+....................       data1 = data1 <<4; 
+....................       if(bit_test (data2,15)) 
+....................          bit_set(data1,15); 
+....................       data2 = data2 & 0x000F; 
+....................       data1 ^=data2; 
+....................  
+....................       *p = data1; 
+....................  
+....................       y = (y - 1.0)/(y + 1.0); 
+....................  
+....................       y2=y*y; 
+....................  
+....................       res = pl_64[0]*y2 + pl_64[1]; 
+....................       res = res*y2 + pl_64[2]; 
+....................       res = res*y2 + pl_64[3]; 
+....................  
+....................       r = ql_64[0]*y2 + ql_64[1]; 
+....................       r = r*y2 + ql_64[2]; 
+....................       r = r*y2 + ql_64[3]; 
+....................       r = r*y2 + 1.0; 
+....................  
+....................       res = y*res/r; 
+....................   
+....................       p= (((unsigned int16 *)(&x))+3); 
+....................       data1 = *p; 
+....................       bit_clear(data1,15); 
+....................       data1 = data1 >>4;     
+....................       n = data1 - 0x3FE; 
+....................  
+....................  
+....................       if (n<0) 
+....................          r = -(float64)-n; 
+....................       else 
+....................          r = (float64)n; 
+....................  
+....................       res += r*LN2; 
+....................    } 
+....................  
+....................    else 
+....................       res = 0.0; 
+....................  
+....................    return(res); 
+.................... } 
+.................... #endif 
+....................  
+....................  
+.................... #define LN10 2.3025850929940456 
+.................... #define LN10_INV 0.4342944819032518276 
+....................  
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... //   float log10(float x) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description : returns the the log base 10 of x 
+.................... // Date : N/A 
+.................... // 
+.................... float32 log10(float32 x) 
+.................... { 
+....................    float32 r; 
+....................  
+....................    r = log(x); 
+....................    r = r*LN10_INV; 
+....................    return(r); 
+.................... } 
+....................  
+.................... //Overloaded functions for log10() for PCD 
+.................... // Overloaded function log10() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 log10(float48 x) 
+.................... { 
+....................    float48 r; 
+....................  
+....................    r = log(x); 
+....................    r = r*LN10_INV; 
+....................    return(r); 
+.................... } 
+....................  
+.................... // Overloaded function log10() for data type - Float64 
+.................... float64 log10(float64 x) 
+.................... { 
+....................    float64 r; 
+....................  
+....................    r = log(x); 
+....................    r = r*LN10_INV; 
+....................    return(r); 
+.................... } 
+.................... #endif 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... //   float modf(float x) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description :breaks the argument value int integral and fractional parts, 
+.................... // ach of which have the same sign as the argument.  It stores the integral part 
+.................... // as a float in the object pointed to by the iptr 
+.................... // Returns : returns the signed fractional part of value. 
+.................... // Date : N/A 
+.................... // 
+....................  
+.................... float32 modf(float32 value,float32 *iptr) 
+.................... { 
+....................    *iptr=(value < 0.0)? ceil(value): floor(value); 
+....................    return(value - *iptr); 
+.................... } 
+.................... //Overloaded functions for modf() for PCD 
+.................... // Overloaded function modf() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 modf(float48 value,float48 *iptr) 
+.................... { 
+....................    *iptr=(value < 0.0)? ceil(value): floor(value); 
+....................    return(value - *iptr); 
+.................... } 
+.................... // Overloaded function modf() for data type - Float64 
+.................... float64 modf(float64 value,float64 *iptr) 
+.................... { 
+....................    *iptr=(value < 0.0)? ceil(value): floor(value); 
+....................    return(value - *iptr); 
+.................... } 
+.................... #endif 
+....................  
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... //   float pwr(float x,float y) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description : returns the value (x^y) 
+.................... // Date : N/A 
+.................... // Note : 0 is returned when the function will generate an imaginary number 
+.................... // 
+.................... float32 pwr(float32 x,float32 y) 
+.................... { 
+....................    if(0 > x && fmod(y, 1) == 0) { 
+....................       if(fmod(y, 2) == 0) { 
+....................          return (exp(log(-x) * y)); 
+....................       } else { 
+....................          return (-exp(log(-x) * y)); 
+....................       } 
+....................    } else if(0 > x && fmod(y, 1) != 0) { 
+....................       return 0; 
+....................    } else { 
+....................       if(x != 0 || 0 >= y) { 
+....................          return (exp(log(x) * y)); 
+....................       } 
+....................    } 
+.................... } 
+.................... //Overloaded functions for pwr() for PCD 
+.................... // Overloaded function pwr() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 pwr(float48 x,float48 y) 
+.................... { 
+....................    if(0 > x && fmod(y, 1) == 0) { 
+....................       if(fmod(y, 2) == 0) { 
+....................          return (exp(log(-x) * y)); 
+....................       } else { 
+....................          return (-exp(log(-x) * y)); 
+....................       } 
+....................    } else if(0 > x && fmod(y, 1) != 0) { 
+....................       return 0; 
+....................    } else { 
+....................       if(x != 0 || 0 >= y) { 
+....................          return (exp(log(x) * y)); 
+....................       } 
+....................    } 
+.................... } 
+.................... // Overloaded function pwr() for data type - Float64 
+.................... float64 pwr(float64 x,float64 y) 
+.................... { 
+....................    if(0 > x && fmod(y, 1) == 0) { 
+....................       if(fmod(y, 2) == 0) { 
+....................          return (exp(log(-x) * y)); 
+....................       } else { 
+....................          return (-exp(log(-x) * y)); 
+....................       } 
+....................    } else if(0 > x && fmod(y, 1) != 0) { 
+....................       return 0; 
+....................    } else { 
+....................       if(x != 0 || 0 >= y) { 
+....................          return (exp(log(x) * y)); 
+....................       } 
+....................    } 
+.................... } 
+.................... #endif 
+....................  
+.................... //////////////////// Power functions //////////////////// 
+....................  
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... //   float pow(float x,float y) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description : returns the value (x^y) 
+.................... // Date : N/A 
+.................... // Note : 0 is returned when the function will generate an imaginary number 
+.................... // 
+.................... float32 pow(float32 x,float32 y) 
+.................... { 
+....................    if(0 > x && fmod(y, 1) == 0) { 
+....................       if(fmod(y, 2) == 0) { 
+....................          return (exp(log(-x) * y)); 
+....................       } else { 
+....................          return (-exp(log(-x) * y)); 
+....................       } 
+....................    } else if(0 > x && fmod(y, 1) != 0) { 
+....................       return 0; 
+....................    } else { 
+....................       if(x != 0 || 0 >= y) { 
+....................          return (exp(log(x) * y)); 
+....................       } 
+....................    } 
+.................... } 
+.................... //Overloaded functions for pow() for PCD 
+.................... // Overloaded function for pow() data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 pow(float48 x,float48 y) 
+.................... { 
+....................    if(0 > x && fmod(y, 1) == 0) { 
+....................       if(fmod(y, 2) == 0) { 
+....................          return (exp(log(-x) * y)); 
+....................       } else { 
+....................          return (-exp(log(-x) * y)); 
+....................       } 
+....................    } else if(0 > x && fmod(y, 1) != 0) { 
+....................       return 0; 
+....................    } else { 
+....................       if(x != 0 || 0 >= y) { 
+....................          return (exp(log(x) * y)); 
+....................       } 
+....................    } 
+.................... } 
+....................  
+.................... // Overloaded function pow() for data type - Float64 
+.................... float64 pow(float64 x,float64 y) 
+.................... { 
+....................    if(0 > x && fmod(y, 1) == 0) { 
+....................       if(fmod(y, 2) == 0) { 
+....................          return (exp(log(-x) * y)); 
+....................       } else { 
+....................          return (-exp(log(-x) * y)); 
+....................       } 
+....................    } else if(0 > x && fmod(y, 1) != 0) { 
+....................       return 0; 
+....................    } else { 
+....................       if(x != 0 || 0 >= y) { 
+....................          return (exp(log(x) * y)); 
+....................       } 
+....................    } 
+.................... } 
+.................... #endif 
+....................  
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... //   float sqrt(float x) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description : returns the square root of x 
+.................... // Date : N/A 
+.................... // 
+.................... float32 sqrt(float32 x) 
+.................... { 
+....................    float32 y, res; 
+....................    #if defined(__PCD__) 
+....................    unsigned int16 data1,data2; 
+....................    #endif 
+....................    unsigned int8 *p; 
+....................  
+....................    #ifdef _ERRNO 
+....................    if(x < 0) 
+....................    { 
+....................       errno=EDOM; 
+....................    } 
+....................    #endif 
+....................  
+....................    if( x<=0.0) 
+....................       return(0.0); 
+....................  
+....................    y=x; 
+....................     
+....................    #if !defined(__PCD__) 
+....................     p=&y; 
+....................    (*p)=(unsigned int8)((((unsigned int16)(*p)) + 127) >> 1); 
+....................    #endif 
+....................     
+....................    #if defined(__PCD__) 
+....................     p = (((unsigned int8 *)(&y))+3); 
+....................     data1 = *(((unsigned int8 *)(&y))+3); 
+....................     data2 = *(((unsigned int8 *)(&y))+2); 
+....................     rotate_left(&data1,1);     
+....................     if(bit_test(data2,7))     
+....................        bit_set(data1,0);     
+....................     data1 = ((data1+127) >>1); 
+....................     bit_clear(data2,7); 
+....................     if(bit_test(data1,0)) 
+....................        bit_set(data2,7); 
+....................     data1 = data1 >>1; 
+....................     *(((unsigned int8 *)(&y))+3) = data1; 
+....................     *(((unsigned int8 *)(&y))+2) = data2; 
+....................      
+....................   #endif 
+....................  
+....................    do { 
+....................       res=y; 
+....................       y+=(x/y); 
+....................  
+....................       #if !defined(__PCD__) 
+....................      (*p)--; 
+....................    #endif 
+....................     
+....................    #if defined(__PCD__) 
+....................     data1 = *(((unsigned int8 *)(&y))+3); 
+....................     data2 = *(((unsigned int8 *)(&y))+2); 
+....................     rotate_left(&data1,1); 
+....................     if(bit_test(data2,7)) 
+....................        bit_set(data1,0);     
+....................     data1--; 
+....................     bit_clear(data2,7); 
+....................     if(bit_test(data1,0)) 
+....................        bit_set(data2,7); 
+....................     data1 = data1 >>1; 
+....................     *(((unsigned int8 *)(&y))+3) = data1; 
+....................     *(((unsigned int8 *)(&y))+2) = data2; 
+....................      
+....................   #endif 
+....................    } while(res != y); 
+....................  
+....................    return(res); 
+.................... } 
+.................... //Overloaded functions for sqrt() for PCD 
+.................... // Overloaded function sqrt() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 sqrt(float48 x) 
+.................... { 
+....................    float48 y, res; 
+....................    unsigned int16 data1,data2; 
+....................    unsigned int8 *p; 
+....................  
+....................    #ifdef _ERRNO 
+....................    if(x < 0) 
+....................    { 
+....................       errno=EDOM; 
+....................    } 
+....................    #endif 
+....................  
+....................    if( x<=0.0) 
+....................       return(0.0); 
+....................  
+....................    y=x; 
+....................     
+....................    #if !defined(__PCD__) 
+....................     p=&y; 
+....................    (*p)=(unsigned int8)((((unsigned int16)(*p)) + 127) >> 1); 
+....................    #endif 
+....................     
+....................    #if defined(__PCD__) 
+....................     p = (((unsigned int8 *)(&y))+5); 
+....................     data1 = *(((unsigned int8 *)(&y))+5); 
+....................     data2 = *(((unsigned int8 *)(&y))+4); 
+....................     rotate_left(&data1,1); 
+....................     if(bit_test(data2,7)) 
+....................        bit_set(data1,0);     
+....................     data1 = ((data1+127) >>1); 
+....................     bit_clear(data2,7); 
+....................     if(bit_test(data1,0)) 
+....................        bit_set(data2,7); 
+....................     data1 = data1 >>1; 
+....................     *(((unsigned int8 *)(&y))+5) = data1; 
+....................     *(((unsigned int8 *)(&y))+4) = data2; 
+....................      
+....................   #endif 
+....................  
+....................    do { 
+....................       res=y; 
+....................       y+=(x/y); 
+....................  
+....................       #if !defined(__PCD__) 
+....................      (*p)--; 
+....................    #endif 
+....................     
+....................     data1 = *(((unsigned int8 *)(&y))+5); 
+....................     data2 = *(((unsigned int8 *)(&y))+4); 
+....................     rotate_left(&data1,1); 
+....................     if(bit_test(data2,7)) 
+....................        bit_set(data1,0);     
+....................     data1--; 
+....................     bit_clear(data2,7); 
+....................     if(bit_test(data1,0)) 
+....................        bit_set(data2,7); 
+....................     data1 = data1 >>1; 
+....................     *(((unsigned int8 *)(&y))+5) = data1; 
+....................     *(((unsigned int8 *)(&y))+4) = data2; 
+....................      
+....................    } while(res != y); 
+....................  
+....................    return(res); 
+.................... } 
+....................  
+.................... // Overloaded function sqrt() for data type - Float64 
+.................... float64 sqrt(float64 x) 
+.................... { 
+....................    float64 y, res; 
+....................    unsigned int16 *p; 
+....................    unsigned int16 temp1,temp2; 
+....................  
+....................    #ifdef _ERRNO 
+....................    if(x < 0) 
+....................    { 
+....................       errno=EDOM; 
+....................    } 
+....................    #endif 
+....................  
+....................    if( x<=0.0) 
+....................       return(0.0); 
+....................  
+....................    y=x; 
+....................    p= (((unsigned int16 *)(&y))+3); 
+....................    temp1 = *p; 
+....................    temp2 = *p; 
+....................    bit_clear(temp1,15); 
+....................    temp1 = (temp1>>4)+1023; 
+....................    temp1 = temp1 >> 1; 
+....................    temp1 = (temp1<<4) & 0xFFF0; 
+....................    if(bit_test(temp2,15)) 
+....................       bit_set(temp1,15); 
+....................    temp2 = temp2 & 0x000F; 
+....................    temp1 ^= temp2; 
+....................     
+....................    (*p) = temp1; 
+....................     
+....................    do { 
+....................       res=y; 
+....................       y+=(x/y); 
+....................      temp1 = *p; 
+....................      temp2 = *p; 
+....................      bit_clear(temp1,15); 
+....................      temp1 = (temp1>>4); 
+....................      temp1--; 
+....................      temp1 = (temp1<<4) & 0xFFF0; 
+....................      if(bit_test(temp2,15)) 
+....................         bit_set(temp1,15); 
+....................      temp2 = temp2 & 0x000F; 
+....................      temp1 ^= temp2; 
+....................      (*p) = temp1; 
+....................  
+....................    } while(res != y); 
+....................  
+....................    return(res); 
+.................... } 
+.................... #endif 
+....................  
+.................... ////////////////////////////// Trig Functions ////////////////////////////// 
+.................... #ifdef PI_DIV_BY_TWO_INV 
+.................... #undef PI_DIV_BY_TWO_INV 
+.................... #endif 
+.................... #define PI_DIV_BY_TWO_INV 0.63661977236758134 
+.................... #ifdef PI_DIV_BY_TWO 
+.................... #undef PI_DIV_BY_TWO 
+.................... #endif 
+.................... #define PI_DIV_BY_TWO   1.5707963267948966 
+.................... #ifdef TWOBYPI 
+.................... #undef TWOBYPI 
+.................... #endif 
+.................... #define TWOBYPI          0.6366197723675813 
+....................  
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... //   float cos(float x) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description : returns the cosine value of the angle x, which is in radian 
+.................... // Date : 9/20/2001 
+.................... // 
+.................... float32 cos(float32 x) 
+.................... { 
+....................    float32 y, t, t2 = 1.0; 
+....................    unsigned int8 quad, i; 
+....................    float32 frac; 
+....................    float32 p[5] = {                    //by the series definition for cosine 
+....................       -0.49999999456337096,            // sum ( ( (-1)^n * x^2n )/(2n)! ) 
+....................        0.04166663896921267, 
+....................       -0.00138883894522527, 
+....................        0.00002476138231734, 
+....................       -0.00000026070414770 
+....................       //-0.00000000001147, 
+....................       // 0.00000000000005 
+....................    }; 
+....................  
+....................    if (x < 0) x = -x;                  // absolute value of input 
+....................  
+....................    quad = (unsigned int8)(x * PI_DIV_BY_TWO_INV);    // quadrant 
+....................    frac = (x * PI_DIV_BY_TWO_INV) - quad;  // fractional part of input 
+....................    quad = quad % 4;                    // quadrant (0 to 3) 
+....................  
+....................    if (quad == 0 || quad == 2) 
+....................       t = frac * PI_DIV_BY_TWO; 
+....................    else if (quad == 1) 
+....................       t = (1-frac) * PI_DIV_BY_TWO; 
+....................    else // should be 3 
+....................       t = (frac-1) * PI_DIV_BY_TWO; 
+....................  
+....................    y = 1.0; 
+....................    t = t * t; 
+....................    for (i = 0; i <= 4; i++) 
+....................    { 
+....................       t2 = t2 * t; 
+....................       y = y + p[i] * t2; 
+....................    } 
+....................  
+....................    if (quad == 2 || quad == 1) 
+....................       y = -y;  // correct sign 
+....................  
+....................    return (y); 
+.................... } 
+....................  
+....................  
+.................... //Overloaded functions for cos() for PCD 
+.................... // Overloaded function cos() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 cos(float48 x) 
+.................... { 
+....................    float48 y, t, t2 = 1.0; 
+....................    unsigned int8 quad, i; 
+....................    float48 frac; 
+....................    float48 p[6] = {                    //by the series definition for cosine 
+....................       -0.5,                            // sum ( ( (-1)^n * x^2n )/(2n)! ) 
+....................        0.04166666666667, 
+....................       -0.00138888888889, 
+....................        0.00002480158730, 
+....................       -0.00000027557319, 
+....................        0.00000000208767, 
+....................       //-0.00000000001147, 
+....................       // 0.00000000000005 
+....................    }; 
+....................  
+....................    if (x < 0) x = -x;                  // absolute value of input 
+....................  
+....................    quad = (unsigned int8)(x * PI_DIV_BY_TWO_INV);    // quadrant 
+....................    frac = (x * PI_DIV_BY_TWO_INV) - quad;  // fractional part of input 
+....................    quad = quad % 4;                    // quadrant (0 to 3) 
+....................  
+....................    if (quad == 0 || quad == 2) 
+....................       t = frac * PI_DIV_BY_TWO; 
+....................    else if (quad == 1) 
+....................       t = (1-frac) * PI_DIV_BY_TWO; 
+....................    else // should be 3 
+....................       t = (frac-1) * PI_DIV_BY_TWO; 
+....................  
+....................    y = 0.999999999781; 
+....................    t = t * t; 
+....................    for (i = 0; i <= 5; i++) 
+....................    { 
+....................       t2 = t2 * t; 
+....................       y = y + p[i] * t2; 
+....................    } 
+....................  
+....................    if (quad == 2 || quad == 1) 
+....................       y = -y;  // correct sign 
+....................  
+....................    return (y); 
+.................... } 
+....................  
+.................... // Overloaded function cos() for data type - Float64 
+.................... float64 cos(float64 x) 
+.................... { 
+....................    float64 y, t, t2 = 1.0; 
+....................    unsigned int8 quad, i; 
+....................    float64 frac; 
+....................    float64 p_64[9] = {               //by the series definition for cosine 
+....................      -0.49999999999998740,           // sum ( ( (-1)^n * x^2n )/(2n)! )              
+....................       0.04166666666656518, 
+....................      -0.00138888888851691, 
+....................       0.00002480158658490, 
+....................      -0.00000027557239796, 
+....................       0.00000000208715031, 
+....................      -0.00000000001126577, 
+....................       0.00000000000000427, 
+....................       0.00000000000000372}; 
+....................  
+....................    if (x < 0) x = -x;                  // absolute value of input 
+....................  
+....................    quad = (unsigned int8)(x * PI_DIV_BY_TWO_INV);    // quadrant 
+....................    frac = (x * PI_DIV_BY_TWO_INV) - quad;  // fractional part of input 
+....................    quad = quad % 4;                    // quadrant (0 to 3) 
+....................  
+....................    if (quad == 0 || quad == 2) 
+....................       t = frac * PI_DIV_BY_TWO; 
+....................    else if (quad == 1) 
+....................       t = (1-frac) * PI_DIV_BY_TWO; 
+....................    else // should be 3 
+....................       t = (frac-1) * PI_DIV_BY_TWO; 
+....................  
+....................    y = 1.0; 
+....................    t = t * t; 
+....................    for (i = 0; i <= 8; i++) 
+....................    { 
+....................       t2 = t2 * t; 
+....................       y = y + p_64[i] * t2; 
+....................    } 
+....................  
+....................    if (quad == 2 || quad == 1) 
+....................       y = -y;  // correct sign 
+....................  
+....................    return (y); 
+.................... } 
+....................  
+.................... #endif 
+....................  
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... //   float sin(float x) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description : returns the sine value of the angle x, which is in radian 
+.................... // Date : 9/20/2001 
+.................... // 
+.................... float32 sin(float32 x) 
+.................... { 
+....................    return cos(x - PI_DIV_BY_TWO); 
+.................... } 
+....................  
+.................... //Overloaded functions for sin() for PCD 
+.................... // Overloaded function sin() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 sin(float48 x) 
+.................... { 
+....................    return cos(x - PI_DIV_BY_TWO); 
+.................... } 
+....................  
+.................... // Overloaded function sin() for data type - Float48 
+.................... float64 sin(float64 x) 
+.................... { 
+....................    return cos(x - PI_DIV_BY_TWO); 
+.................... } 
+.................... #endif 
+....................  
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... //   float tan(float x) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description : returns the tangent value of the angle x, which is in radian 
+.................... // Date : 9/20/2001 
+.................... // 
+.................... float32 tan(float32 x) 
+.................... { 
+....................    float32 c, s; 
+....................  
+....................    c = cos(x); 
+....................    if (c == 0.0) 
+....................       return (1.0e+36); 
+....................  
+....................    s = sin(x); 
+....................    return(s/c); 
+.................... } 
+.................... //Overloaded functions for tan() for PCD 
+.................... // Overloaded function tan() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 tan(float48 x) 
+.................... { 
+....................    float48 c, s; 
+....................  
+....................    c = cos(x); 
+....................    if (c == 0.0) 
+....................       return (1.0e+36); 
+....................  
+....................    s = sin(x); 
+....................    return(s/c); 
+.................... } 
+....................  
+.................... // Overloaded function tan() for data type - Float48 
+.................... float64 tan(float64 x) 
+.................... { 
+....................    float64 c, s; 
+....................  
+....................    c = cos(x); 
+....................    if (c == 0.0) 
+....................       return (1.0e+36); 
+....................  
+....................    s = sin(x); 
+....................    return(s/c); 
+.................... } 
+.................... #endif 
+....................  
+.................... float32 const pas[3] = {0.49559947, -4.6145309, 5.6036290}; 
+.................... float32 const qas[3] = {1.0000000,  -5.5484666, 5.6036290}; 
+....................  
+.................... float32 ASIN_COS(float32 x, unsigned int8 n) 
+.................... { 
+....................    float32 y, res, r, y2; 
+....................    int1 s; 
+....................    #ifdef _ERRNO 
+....................    if(x <-1 || x > 1) 
+....................    { 
+....................       errno=EDOM; 
+....................    } 
+....................    #endif 
+....................    s = 0; 
+....................    y = x; 
+....................  
+....................    if (x < 0) 
+....................    { 
+....................       s = 1; 
+....................       y = -y; 
+....................    } 
+....................  
+....................    if (y > 0.5) 
+....................    { 
+....................       y = sqrt((1.0 - y)*0.5); 
+....................       n += 2; 
+....................    } 
+....................  
+....................    y2=y*y; 
+....................  
+....................    res = pas[0]*y2 + pas[1]; 
+....................    res = res*y2 + pas[2]; 
+....................  
+....................    r = qas[0]*y2 + qas[1]; 
+....................    r = r*y2 + qas[2]; 
+....................  
+....................    res = y*res/r; 
+....................  
+....................    if (n & 2)     // |x| > 0.5 
+....................       res = PI_DIV_BY_TWO - 2.0*res; 
+....................    if (s) 
+....................       res = -res; 
+....................    if (n & 1)           // take arccos 
+....................       res = PI_DIV_BY_TWO - res; 
+....................  
+....................    return(res); 
+.................... } 
+....................  
+....................  
+.................... //Overloaded functions for ASIN_COS() for PCD 
+.................... // Overloaded function ASIN_COS() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 ASIN_COS(float48 x, unsigned int8 n) 
+.................... { 
+....................    float48 y, res, r, y2; 
+....................    int1 s; 
+....................    #ifdef _ERRNO 
+....................    if(x <-1 || x > 1) 
+....................    { 
+....................       errno=EDOM; 
+....................    } 
+....................    #endif 
+....................    s = 0; 
+....................    y = x; 
+....................  
+....................    if (x < 0) 
+....................    { 
+....................       s = 1; 
+....................       y = -y; 
+....................    } 
+....................  
+....................    if (y > 0.5) 
+....................    { 
+....................       y = sqrt((1.0 - y)*0.5); 
+....................       n += 2; 
+....................    } 
+....................  
+....................    y2=y*y; 
+....................  
+....................    res = pas[0]*y2 + pas[1]; 
+....................    res = res*y2 + pas[2]; 
+....................  
+....................    r = qas[0]*y2 + qas[1]; 
+....................    r = r*y2 + qas[2]; 
+....................  
+....................    res = y*res/r; 
+....................  
+....................    if (n & 2)     // |x| > 0.5 
+....................       res = PI_DIV_BY_TWO - 2.0*res; 
+....................    if (s) 
+....................       res = -res; 
+....................    if (n & 1)           // take arccos 
+....................       res = PI_DIV_BY_TWO - res; 
+....................  
+....................    return(res); 
+.................... } 
+....................  
+.................... // Overloaded function ASIN_COS() for data type - Float64 
+.................... double pas_64[5]={1.000000000000000,-2.069938587724477,1.421444580548907, 
+....................                  -0.360690137621842,0.024929451660228}; 
+....................  
+.................... double qas_64[5]={-2.236605254391134,1.719212122946451,-0.524122954476133, 
+....................                    0.052808872045749,-0.000662536036570}; 
+....................                     
+.................... float64 ASIN_COS(float64 x, unsigned int8 n) 
+.................... { 
+....................    float64 y, res, r, y2; 
+....................    int1 s; 
+....................    #ifdef _ERRNO 
+....................    if(x <-1 || x > 1) 
+....................    { 
+....................       errno=EDOM; 
+....................    } 
+....................    #endif 
+....................    s = 0; 
+....................    y = x; 
+....................  
+....................    if (x < 0) 
+....................    { 
+....................       s = 1; 
+....................       y = -y; 
+....................    } 
+....................  
+....................    if (y > 0.5) 
+....................    { 
+....................       y = sqrt((1.0 - y)*0.5); 
+....................       n += 2; 
+....................    } 
+....................  
+....................    y2=y*y; 
+....................  
+....................    res = pas_64[4]*y2 + pas_64[3]; 
+....................    res = res*y2 + pas_64[2]; 
+....................    res = res*y2 + pas_64[1]; 
+....................    res = res*y2 + pas_64[0]; 
+....................  
+....................    r = qas_64[4]*y2 + qas_64[3]; 
+....................    r = r*y2 + qas_64[2]; 
+....................    r = r*y2 + qas_64[1]; 
+....................    r = r*y2 + qas_64[0]; 
+....................    r = r*y2 + 1.0; 
+....................  
+....................    res = y*res/r; 
+....................  
+....................    if (n & 2)     // |x| > 0.5 
+....................       res = PI_DIV_BY_TWO - 2.0*res; 
+....................    if (s) 
+....................       res = -res; 
+....................    if (n & 1)           // take arccos 
+....................       res = PI_DIV_BY_TWO - res; 
+....................  
+....................    return(res); 
+.................... } 
+.................... #endif 
+....................  
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... //   float asin(float x) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description : returns the arcsine value of the value x. 
+.................... // Date : N/A 
+.................... // 
+.................... float32 asin(float32 x) 
+.................... { 
+....................    float32 r; 
+....................  
+....................    r = ASIN_COS(x, 0); 
+....................    return(r); 
+.................... } 
+.................... //Overloaded functions for asin() for PCD 
+.................... // Overloaded function asin() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 asin(float48 x) 
+.................... { 
+....................    float48 r; 
+....................  
+....................    r = ASIN_COS(x, 0); 
+....................    return(r); 
+.................... } 
+....................  
+.................... // Overloaded function asin() for data type - Float64 
+.................... float64 asin(float64 x) 
+.................... { 
+....................    float64 r; 
+....................  
+....................    r = ASIN_COS(x, 0); 
+....................    return(r); 
+.................... } 
+.................... #endif 
+....................  
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... //   float acos(float x) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description : returns the arccosine value of the value x. 
+.................... // Date : N/A 
+.................... // 
+.................... float32 acos(float32 x) 
+.................... { 
+....................    float32 r; 
+....................  
+....................    r = ASIN_COS(x, 1); 
+....................    return(r); 
+.................... } 
+.................... //Overloaded functions for acos() for PCD 
+.................... // Overloaded function acos() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 acos(float48 x) 
+.................... { 
+....................    float48 r; 
+....................  
+....................    r = ASIN_COS(x, 1); 
+....................    return(r); 
+.................... } 
+....................  
+.................... // Overloaded function acos() for data type - Float64 
+.................... float64 acos(float64 x) 
+.................... { 
+....................    float64 r; 
+....................  
+....................    r = ASIN_COS(x, 1); 
+....................    return(r); 
+.................... } 
+.................... #endif 
+....................  
+.................... float32 const pat[4] = {0.17630401, 5.6710795, 22.376096, 19.818457}; 
+.................... float32 const qat[4] = {1.0000000,  11.368190, 28.982246, 19.818457}; 
+....................  
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... //   float atan(float x) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description : returns the arctangent value of the value x. 
+.................... // Date : N/A 
+.................... // 
+.................... float32 atan(float32 x) 
+.................... { 
+....................    float32 y, res, r; 
+....................    int1 s, flag; 
+....................  
+....................    s = 0; 
+....................    flag = 0; 
+....................    y = x; 
+....................  
+....................    if (x < 0) 
+....................    { 
+....................       s = 1; 
+....................       y = -y; 
+....................    } 
+....................  
+....................    if (y > 1.0) 
+....................    { 
+....................       y = 1.0/y; 
+....................       flag = 1; 
+....................    } 
+....................  
+....................    res = pat[0]*y*y + pat[1]; 
+....................    res = res*y*y + pat[2]; 
+....................    res = res*y*y + pat[3]; 
+....................  
+....................    r = qat[0]*y*y + qat[1]; 
+....................    r = r*y*y + qat[2]; 
+....................    r = r*y*y + qat[3]; 
+....................  
+....................    res = y*res/r; 
+....................  
+....................  
+....................    if (flag)                              // for |x| > 1 
+....................       res = PI_DIV_BY_TWO - res; 
+....................    if (s) 
+....................       res = -res; 
+....................  
+....................    return(res); 
+.................... } 
+.................... //Overloaded functions for atan() for PCD 
+.................... // Overloaded function atan() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 atan(float48 x) 
+.................... { 
+....................    float48 y, res, r; 
+....................    int1 s, flag; 
+....................  
+....................    s = 0; 
+....................    flag = 0; 
+....................    y = x; 
+....................  
+....................    if (x < 0) 
+....................    { 
+....................       s = 1; 
+....................       y = -y; 
+....................    } 
+....................  
+....................    if (y > 1.0) 
+....................    { 
+....................       y = 1.0/y; 
+....................       flag = 1; 
+....................    } 
+....................  
+....................    res = pat[0]*y*y + pat[1]; 
+....................    res = res*y*y + pat[2]; 
+....................    res = res*y*y + pat[3]; 
+....................  
+....................    r = qat[0]*y*y + qat[1]; 
+....................    r = r*y*y + qat[2]; 
+....................    r = r*y*y + qat[3]; 
+....................  
+....................    res = y*res/r; 
+....................  
+....................  
+....................    if (flag)                              // for |x| > 1 
+....................       res = PI_DIV_BY_TWO - res; 
+....................    if (s) 
+....................       res = -res; 
+....................  
+....................    return(res); 
+.................... } 
+....................  
+.................... float64 pat_64[6]={0.999999999999999,2.249923645595566,1.771541617806449, 
+....................                    0.579678874003185,0.072162702162882,0.002281100141660}; 
+....................  
+.................... float64 qat_64[6]={2.583256978928510,2.432627277466967,1.016760379885393, 
+....................                    0.182482977188688,0.011155377971690,0.000100013019160}; 
+.................... // Overloaded function atan() for data type - Float64 
+.................... float64 atan(float64 x) 
+.................... { 
+....................    float64 y,y2, res, r; 
+....................    int1 s, flag; 
+....................  
+....................    s = 0; 
+....................    flag = 0; 
+....................    y = x; 
+....................  
+....................    if (x < 0) 
+....................    { 
+....................       s = 1; 
+....................       y = -y; 
+....................    } 
+....................  
+....................    if (y > 1.0) 
+....................    { 
+....................       y = 1.0/y; 
+....................       flag = 1; 
+....................    } 
+....................    y2 = y*y; 
+....................    res = pat_64[5]*y2 + pat_64[4]; 
+....................    res = res*y2 + pat_64[3]; 
+....................    res = res*y2 + pat_64[2]; 
+....................    res = res*y2 + pat_64[1]; 
+....................    res = res*y2 + pat_64[0]; 
+....................  
+....................    r = qat_64[5]*y2 + qat_64[4]; 
+....................    r = r*y2 + qat_64[3]; 
+....................    r = r*y2 + qat_64[2]; 
+....................    r = r*y2 + qat_64[1]; 
+....................    r = r*y2 + qat_64[0]; 
+....................    r = r*y2 + 1.0; 
+....................  
+....................    res = y*res/r; 
+....................  
+....................  
+....................    if (flag)                              // for |x| > 1 
+....................       res = PI_DIV_BY_TWO - res; 
+....................    if (s) 
+....................       res = -res; 
+....................  
+....................    return(res); 
+.................... } 
+.................... #endif 
+....................  
+.................... ///////////////////////////////////////////////////////////////////////////// 
+.................... //   float atan2(float y, float x) 
+.................... ///////////////////////////////////////////////////////////////////////////// 
+.................... // Description :computes the principal value of arc tangent of y/x, using the 
+.................... // signs of both the arguments to determine the quadrant of the return value 
+.................... // Returns : returns the arc tangent of y/x. 
+.................... // Date : N/A 
+.................... // 
+....................  
+.................... float32 atan2(float32 y,float32 x) 
+.................... { 
+....................    float32 z; 
+....................    int1 sign; 
+....................    unsigned int8 quad; 
+....................    sign=0; 
+....................    quad=0; //quadrant 
+....................    quad=((y<=0.0)?((x<=0.0)?3:4):((x<0.0)?2:1)); 
+....................    if(y<0.0) 
+....................    { 
+....................       sign=1; 
+....................       y=-y; 
+....................    } 
+....................    if(x<0.0) 
+....................    { 
+....................       x=-x; 
+....................    } 
+....................    if (x==0.0) 
+....................    { 
+....................       if(y==0.0) 
+....................       { 
+....................       #ifdef _ERRNO 
+....................       { 
+....................          errno=EDOM; 
+....................       } 
+....................       #endif 
+....................       } 
+....................       else 
+....................       { 
+....................          if(sign) 
+....................          { 
+....................          return (-(PI_DIV_BY_TWO)); 
+....................          } 
+....................          else 
+....................          { 
+....................          return (PI_DIV_BY_TWO); 
+....................          } 
+....................       } 
+....................    } 
+....................    else 
+....................    { 
+....................       z=y/x; 
+....................       switch(quad) 
+....................       { 
+....................          case 1: 
+....................          { 
+....................             return atan(z); 
+....................             break; 
+....................          } 
+....................          case 2: 
+....................          { 
+.................... //            return (atan(z)+PI_DIV_BY_TWO);  //2L3122 
+....................             return (PI-atan(z)); 
+....................             break; 
+....................          } 
+....................          case 3: 
+....................          { 
+....................             return (atan(z)-PI); 
+....................             break; 
+....................          } 
+....................          case 4: 
+....................          { 
+....................             return (-atan(z)); 
+....................             break; 
+....................          } 
+....................       } 
+....................    } 
+.................... } 
+....................  
+.................... //Overloaded functions for atan2() for PCD 
+.................... // Overloaded function atan2() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 atan2(float48 y,float48 x) 
+.................... { 
+....................    float48 z; 
+....................    int1 sign; 
+....................    unsigned int8 quad; 
+....................    sign=0; 
+....................    quad=0; //quadrant 
+....................    quad=((y<=0.0)?((x<=0.0)?3:4):((x<0.0)?2:1)); 
+....................    if(y<0.0) 
+....................    { 
+....................       sign=1; 
+....................       y=-y; 
+....................    } 
+....................    if(x<0.0) 
+....................    { 
+....................       x=-x; 
+....................    } 
+....................    if (x==0.0) 
+....................    { 
+....................       if(y==0.0) 
+....................       { 
+....................       #ifdef _ERRNO 
+....................       { 
+....................          errno=EDOM; 
+....................       } 
+....................       #endif 
+....................       } 
+....................       else 
+....................       { 
+....................          if(sign) 
+....................          { 
+....................          return (-(PI_DIV_BY_TWO)); 
+....................          } 
+....................          else 
+....................          { 
+....................          return (PI_DIV_BY_TWO); 
+....................          } 
+....................       } 
+....................    } 
+....................    else 
+....................    { 
+....................       z=y/x; 
+....................       switch(quad) 
+....................       { 
+....................          case 1: 
+....................          { 
+....................             return atan(z); 
+....................             break; 
+....................          } 
+....................          case 2: 
+....................          { 
+.................... //            return (atan(z)+PI_DIV_BY_TWO);  //2L3122 
+....................             return (PI-atan(z)); 
+....................             break; 
+....................          } 
+....................          case 3: 
+....................          { 
+....................             return (atan(z)-PI); 
+....................             break; 
+....................          } 
+....................          case 4: 
+....................          { 
+....................             return (-atan(z)); 
+....................             break; 
+....................          } 
+....................       } 
+....................    } 
+.................... } 
+....................  
+.................... // Overloaded function atan2() for data type - Float64 
+.................... float64 atan2(float64 y,float64 x) 
+.................... { 
+....................    float64 z; 
+....................    int1 sign; 
+....................    unsigned int8 quad; 
+....................    sign=0; 
+....................    quad=0; //quadrant 
+....................    quad=((y<=0.0)?((x<=0.0)?3:4):((x<0.0)?2:1)); 
+....................    if(y<0.0) 
+....................    { 
+....................       sign=1; 
+....................       y=-y; 
+....................    } 
+....................    if(x<0.0) 
+....................    { 
+....................       x=-x; 
+....................    } 
+....................    if (x==0.0) 
+....................    { 
+....................       if(y==0.0) 
+....................       { 
+....................       #ifdef _ERRNO 
+....................       { 
+....................          errno=EDOM; 
+....................       } 
+....................       #endif 
+....................       } 
+....................       else 
+....................       { 
+....................          if(sign) 
+....................          { 
+....................          return (-(PI_DIV_BY_TWO)); 
+....................          } 
+....................          else 
+....................          { 
+....................          return (PI_DIV_BY_TWO); 
+....................          } 
+....................       } 
+....................    } 
+....................    else 
+....................    { 
+....................       z=y/x; 
+....................       switch(quad) 
+....................       { 
+....................          case 1: 
+....................          { 
+....................             return atan(z); 
+....................             break; 
+....................          } 
+....................          case 2: 
+....................          { 
+.................... //            return (atan(z)+PI_DIV_BY_TWO);  //2L3122 
+....................             return (PI-atan(z)); 
+....................             break; 
+....................          } 
+....................          case 3: 
+....................          { 
+....................             return (atan(z)-PI); 
+....................             break; 
+....................          } 
+....................          case 4: 
+....................          { 
+....................             return (-atan(z)); 
+....................             break; 
+....................          } 
+....................       } 
+....................    } 
+.................... } 
+.................... #endif 
+....................  
+.................... //////////////////// Hyperbolic functions //////////////////// 
+....................  
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... //   float cosh(float x) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description : Computes the hyperbolic cosine value of x 
+.................... // Returns : returns the hyperbolic cosine value of x 
+.................... // Date : N/A 
+.................... // 
+....................  
+.................... float32 cosh(float32 x) 
+.................... { 
+....................    return ((exp(x)+exp(-x))*0.5); 
+.................... } 
+.................... //Overloaded functions for cosh() for PCD 
+.................... // Overloaded function cosh() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 cosh(float48 x) 
+.................... { 
+....................    return ((exp(x)+exp(-x))*0.5); 
+.................... } 
+....................  
+.................... // Overloaded function cosh() for data type - Float64 
+.................... float64 cosh(float64 x) 
+.................... { 
+....................    return ((exp(x)+exp(-x))*0.5); 
+.................... } 
+.................... #endif 
+....................  
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... //   float sinh(float x) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description : Computes the hyperbolic sine value of x 
+.................... // Returns : returns the hyperbolic sine value of x 
+.................... // Date : N/A 
+.................... // 
+....................  
+.................... float32 sinh(float32 x) 
+.................... { 
+....................  
+....................    return ((exp(x) - exp(-x))*0.5); 
+.................... } 
+.................... //Overloaded functions for sinh() for PCD 
+.................... // Overloaded function sinh() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 sinh(float48 x) 
+.................... { 
+....................  
+....................    return ((exp(x) - exp(-x))*0.5); 
+.................... } 
+....................  
+.................... // Overloaded function sinh() for data type - Float48 
+.................... float64 sinh(float64 x) 
+.................... { 
+....................  
+....................    return ((exp(x) - exp(-x))*0.5); 
+.................... } 
+.................... #endif 
+....................  
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... //   float tanh(float x) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description : Computes the hyperbolic tangent value of x 
+.................... // Returns : returns the hyperbolic tangent value of x 
+.................... // Date : N/A 
+.................... // 
+....................  
+.................... float32 tanh(float32 x) 
+.................... { 
+....................    return(sinh(x)/cosh(x)); 
+.................... } 
+.................... //Overloaded functions for tanh() for PCD 
+.................... // Overloaded function tanh() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 tanh(float48 x) 
+.................... { 
+....................    return(sinh(x)/cosh(x)); 
+.................... } 
+....................  
+.................... // Overloaded function tanh() for data type - Float64 
+.................... float64 tanh(float64 x) 
+.................... { 
+....................    return(sinh(x)/cosh(x)); 
+.................... } 
+.................... #endif 
+....................  
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... //   float frexp(float x, signed int *exp) 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... // Description : breaks a floating point number into a normalized fraction and an integral 
+.................... // power of 2. It stores the integer in the signed int object pointed to by exp. 
+.................... // Returns : returns the value x, such that x is a double with magnitude in the interval 
+.................... // [1/2,1) or zero, and value equals x times 2 raised to the power *exp.If value is zero, 
+.................... // both parts of the result are zero. 
+.................... // Date : N/A 
+.................... // 
+....................  
+.................... #define LOG2 .30102999566398119521 
+.................... #define LOG2_INV 3.32192809488736234787 
+.................... float32 frexp(float32 x, signed int8 *exp) 
+.................... { 
+....................    float32 res; 
+....................    int1 sign = 0; 
+....................    if(x == 0.0) 
+....................    { 
+....................       *exp=0; 
+....................       return (0.0); 
+....................    } 
+....................    if(x < 0.0) 
+....................    { 
+....................      x=-x; 
+....................      sign=1; 
+....................    } 
+....................    if (x > 1.0) 
+....................    { 
+....................       *exp=(ceil(log10(x)*LOG2_INV)); 
+....................       res=x/(pow(2, *exp)); 
+....................       if (res == 1) 
+....................       { 
+....................          *exp=*exp+1; 
+....................           res=.5; 
+....................       } 
+....................    } 
+....................    else 
+....................    { 
+....................       if(x < 0.5) 
+....................       { 
+....................          *exp=-1; 
+....................          res=x*2; 
+....................       } 
+....................       else 
+....................       { 
+....................          *exp=0; 
+....................           res=x; 
+....................       } 
+....................    } 
+....................    if(sign) 
+....................    { 
+....................       res=-res; 
+....................    } 
+....................    return res; 
+.................... } 
+....................  
+.................... //Overloaded functions for frexp() for PCD 
+.................... // Overloaded function frexp() for data type - Float48 
+.................... #if defined(__PCD__) 
+.................... float48 frexp(float48 x, signed int8 *exp) 
+.................... { 
+....................    float48 res; 
+....................    int1 sign = 0; 
+....................    if(x == 0.0) 
+....................    { 
+....................       *exp=0; 
+....................       return (0.0); 
+....................    } 
+....................    if(x < 0.0) 
+....................    { 
+....................      x=-x; 
+....................      sign=1; 
+....................    } 
+....................    if (x > 1.0) 
+....................    { 
+....................       *exp=(ceil(log10(x)*LOG2_INV)); 
+....................       res=x/(pow(2, *exp)); 
+....................       if (res == 1) 
+....................       { 
+....................          *exp=*exp+1; 
+....................           res=.5; 
+....................       } 
+....................    } 
+....................    else 
+....................    { 
+....................       if(x < 0.5) 
+....................       { 
+....................          *exp=-1; 
+....................          res=x*2; 
+....................       } 
+....................       else 
+....................       { 
+....................          *exp=0; 
+....................           res=x; 
+....................       } 
+....................    } 
+....................    if(sign) 
+....................    { 
+....................       res=-res; 
+....................    } 
+....................    return res; 
+.................... } 
+....................  
+.................... // Overloaded function frexp() for data type - Float64 
+.................... float64 frexp(float64 x, signed int8 *exp) 
+.................... { 
+....................    float64 res; 
+....................    int1 sign = 0; 
+....................    if(x == 0.0) 
+....................    { 
+....................       *exp=0; 
+....................       return (0.0); 
+....................    } 
+....................    if(x < 0.0) 
+....................    { 
+....................      x=-x; 
+....................      sign=1; 
+....................    } 
+....................    if (x > 1.0) 
+....................    { 
+....................       *exp=(ceil(log10(x)*LOG2_INV)); 
+....................       res=x/(pow(2, *exp)); 
+....................       if (res == 1) 
+....................       { 
+....................          *exp=*exp+1; 
+....................           res=.5; 
+....................       } 
+....................    } 
+....................    else 
+....................    { 
+....................       if(x < 0.5) 
+....................       { 
+....................          *exp=-1; 
+....................          res=x*2; 
+....................       } 
+....................       else 
+....................       { 
+....................          *exp=0; 
+....................           res=x; 
+....................       } 
+....................    } 
+....................    if(sign) 
+....................    { 
+....................       res=-res; 
+....................    } 
+....................    return res; 
+.................... } 
+.................... #endif 
+....................  
+.................... ////////////////////////////////////////////////////////////////////////////// 
+.................... //   float ldexp(float x, signed int *exp) 
+.................... ////////////////////////////////////////////////////////////////////////////// 
+.................... // Description : multiplies a floating point number by an integral power of 2. 
+.................... // Returns : returns the value of x times 2 raised to the power exp. 
+.................... // Date : N/A 
+.................... // 
+....................  
+.................... float32 ldexp(float32 value, signed int8 exp) 
+.................... { 
+....................    return (value * pow(2,exp)); 
+.................... } 
+.................... //Overloaded functions for ldexp() for PCD 
+.................... // Overloaded function ldexp() for data type - Float48 
+....................  
+.................... #if defined(__PCD__) 
+.................... float48 ldexp(float48 value, signed int8 exp) 
+.................... { 
+....................    return (value * pow(2,exp)); 
+.................... } 
+.................... // Overloaded function ldexp() for data type - Float64 
+.................... float64 ldexp(float64 value, signed int8 exp) 
+.................... { 
+....................    return (value * pow(2,exp)); 
+.................... } 
+.................... #endif 
+....................  
+.................... #endif 
+....................  
+....................  
+.................... #define R_SERIE 10000.0  // Resistencia en serie en ohmios 
+.................... #define BETA 3950.0      // Coeficiente Beta del termistor 
+.................... #define R0 10000.0       // Resistencia del termistor a 25°C 
+.................... #define T0 298.15        // Temperatura en Kelvin (25°C en Kelvin) 
+....................  
+.................... void main() { 
+*
+0800:  MOVF   03,W
+0801:  ANDLW  1F
+0802:  MOVWF  03
+0803:  BSF    03.5
+0804:  BSF    1F.0
+0805:  BSF    1F.1
+0806:  BSF    1F.2
+0807:  BCF    1F.3
+0808:  MOVLW  07
+0809:  MOVWF  1C
+080A:  BCF    03.7
+....................     int8 q;       // Lectura del ADC (0-255) 
+....................     float voltaje, resistencia, temperatura; 
+....................  
+....................     setup_adc_ports(AN0); 
+080B:  BCF    1F.0
+080C:  BSF    1F.1
+080D:  BSF    1F.2
+080E:  BSF    1F.3
+....................     setup_adc(ADC_CLOCK_INTERNAL); 
+080F:  BCF    1F.6
+0810:  BCF    03.5
+0811:  BSF    1F.6
+0812:  BSF    1F.7
+0813:  BSF    03.5
+0814:  BCF    1F.7
+0815:  BCF    03.5
+0816:  BSF    1F.0
+....................     lcd_init(); 
+0817:  BCF    0A.3
+0818:  GOTO   079
+0819:  BSF    0A.3
+....................  
+....................     while (TRUE) { 
+....................         set_adc_channel(0); 
+081A:  MOVLW  00
+081B:  MOVWF  78
+081C:  MOVF   1F,W
+081D:  ANDLW  C7
+081E:  IORWF  78,W
+081F:  MOVWF  1F
+....................         delay_ms(10); 
+0820:  MOVLW  0A
+0821:  MOVWF  3C
+0822:  BCF    0A.3
+0823:  CALL   012
+0824:  BSF    0A.3
+....................         q = read_adc(); 
+0825:  BSF    1F.2
+0826:  BTFSC  1F.2
+0827:  GOTO   026
+0828:  MOVF   1E,W
+0829:  MOVWF  21
+....................  
+....................         // Evita divisiones por cero 
+....................         if (q == 0) q = 1; 
+082A:  MOVF   21,F
+082B:  BTFSS  03.2
+082C:  GOTO   02F
+082D:  MOVLW  01
+082E:  MOVWF  21
+....................  
+....................         // Conversión de ADC a voltaje 
+....................         voltaje = (q * 5.0) / 255.0; 
+082F:  CLRF   2F
+0830:  MOVF   21,W
+0831:  MOVWF  2E
+0832:  BCF    0A.3
+0833:  GOTO   0B7
+0834:  BSF    0A.3
+0835:  MOVF   7A,W
+0836:  MOVWF  4A
+0837:  MOVF   79,W
+0838:  MOVWF  49
+0839:  MOVF   78,W
+083A:  MOVWF  48
+083B:  MOVF   77,W
+083C:  MOVWF  47
+083D:  CLRF   4E
+083E:  CLRF   4D
+083F:  MOVLW  20
+0840:  MOVWF  4C
+0841:  MOVLW  81
+0842:  MOVWF  4B
+0843:  BCF    0A.3
+0844:  CALL   0D6
+0845:  BSF    0A.3
+0846:  MOVF   7A,W
+0847:  MOVWF  31
+0848:  MOVF   79,W
+0849:  MOVWF  30
+084A:  MOVF   78,W
+084B:  MOVWF  2F
+084C:  MOVF   77,W
+084D:  MOVWF  2E
+084E:  MOVF   31,W
+084F:  MOVWF  4E
+0850:  MOVF   30,W
+0851:  MOVWF  4D
+0852:  MOVF   2F,W
+0853:  MOVWF  4C
+0854:  MOVF   2E,W
+0855:  MOVWF  4B
+0856:  CLRF   52
+0857:  CLRF   51
+0858:  MOVLW  7F
+0859:  MOVWF  50
+085A:  MOVLW  86
+085B:  MOVWF  4F
+085C:  BCF    0A.3
+085D:  CALL   14B
+085E:  BSF    0A.3
+085F:  MOVF   7A,W
+0860:  MOVWF  25
+0861:  MOVF   79,W
+0862:  MOVWF  24
+0863:  MOVF   78,W
+0864:  MOVWF  23
+0865:  MOVF   77,W
+0866:  MOVWF  22
+....................  
+....................         // Cálculo de la resistencia del termistor (invertida si la lectura es incorrecta) 
+....................         resistencia = R_SERIE * (voltaje / (5.0 - voltaje)); 
+0867:  BSF    03.1
+0868:  CLRF   4E
+0869:  CLRF   4D
+086A:  MOVLW  20
+086B:  MOVWF  4C
+086C:  MOVLW  81
+086D:  MOVWF  4B
+086E:  MOVF   25,W
+086F:  MOVWF  52
+0870:  MOVF   24,W
+0871:  MOVWF  51
+0872:  MOVF   23,W
+0873:  MOVWF  50
+0874:  MOVF   22,W
+0875:  MOVWF  4F
+0876:  BCF    0A.3
+0877:  CALL   215
+0878:  BSF    0A.3
+0879:  MOVF   25,W
+087A:  MOVWF  4E
+087B:  MOVF   24,W
+087C:  MOVWF  4D
+087D:  MOVF   23,W
+087E:  MOVWF  4C
+087F:  MOVF   22,W
+0880:  MOVWF  4B
+0881:  MOVF   7A,W
+0882:  MOVWF  52
+0883:  MOVF   79,W
+0884:  MOVWF  51
+0885:  MOVF   78,W
+0886:  MOVWF  50
+0887:  MOVF   77,W
+0888:  MOVWF  4F
+0889:  BCF    0A.3
+088A:  CALL   14B
+088B:  BSF    0A.3
+088C:  CLRF   4A
+088D:  MOVLW  40
+088E:  MOVWF  49
+088F:  MOVLW  1C
+0890:  MOVWF  48
+0891:  MOVLW  8C
+0892:  MOVWF  47
+0893:  MOVF   7A,W
+0894:  MOVWF  4E
+0895:  MOVF   79,W
+0896:  MOVWF  4D
+0897:  MOVF   78,W
+0898:  MOVWF  4C
+0899:  MOVF   77,W
+089A:  MOVWF  4B
+089B:  BCF    0A.3
+089C:  CALL   0D6
+089D:  BSF    0A.3
+089E:  MOVF   7A,W
+089F:  MOVWF  29
+08A0:  MOVF   79,W
+08A1:  MOVWF  28
+08A2:  MOVF   78,W
+08A3:  MOVWF  27
+08A4:  MOVF   77,W
+08A5:  MOVWF  26
+....................  
+....................         // Cálculo de la temperatura en Kelvin usando la ecuación de Beta 
+....................         temperatura = 1.0 / ((log(resistencia / R0) / BETA) + (1.0 / T0)); 
+08A6:  MOVF   29,W
+08A7:  MOVWF  4E
+08A8:  MOVF   28,W
+08A9:  MOVWF  4D
+08AA:  MOVF   27,W
+08AB:  MOVWF  4C
+08AC:  MOVF   26,W
+08AD:  MOVWF  4B
+08AE:  CLRF   52
+08AF:  MOVLW  40
+08B0:  MOVWF  51
+08B1:  MOVLW  1C
+08B2:  MOVWF  50
+08B3:  MOVLW  8C
+08B4:  MOVWF  4F
+08B5:  BCF    0A.3
+08B6:  CALL   14B
+08B7:  BSF    0A.3
+08B8:  MOVF   7A,W
+08B9:  MOVWF  31
+08BA:  MOVF   79,W
+08BB:  MOVWF  30
+08BC:  MOVF   78,W
+08BD:  MOVWF  2F
+08BE:  MOVF   77,W
+08BF:  MOVWF  2E
+08C0:  MOVF   31,W
+08C1:  MOVWF  35
+08C2:  MOVF   30,W
+08C3:  MOVWF  34
+08C4:  MOVF   2F,W
+08C5:  MOVWF  33
+08C6:  MOVF   2E,W
+08C7:  MOVWF  32
+08C8:  BCF    0A.3
+08C9:  GOTO   37B
+08CA:  BSF    0A.3
+08CB:  MOVF   7A,W
+08CC:  MOVWF  31
+08CD:  MOVF   79,W
+08CE:  MOVWF  30
+08CF:  MOVF   78,W
+08D0:  MOVWF  2F
+08D1:  MOVF   77,W
+08D2:  MOVWF  2E
+08D3:  MOVF   31,W
+08D4:  MOVWF  4E
+08D5:  MOVF   30,W
+08D6:  MOVWF  4D
+08D7:  MOVF   2F,W
+08D8:  MOVWF  4C
+08D9:  MOVF   2E,W
+08DA:  MOVWF  4B
+08DB:  CLRF   52
+08DC:  MOVLW  E0
+08DD:  MOVWF  51
+08DE:  MOVLW  76
+08DF:  MOVWF  50
+08E0:  MOVLW  8A
+08E1:  MOVWF  4F
+08E2:  BCF    0A.3
+08E3:  CALL   14B
+08E4:  BSF    0A.3
+08E5:  MOVF   7A,W
+08E6:  MOVWF  31
+08E7:  MOVF   79,W
+08E8:  MOVWF  30
+08E9:  MOVF   78,W
+08EA:  MOVWF  2F
+08EB:  MOVF   77,W
+08EC:  MOVWF  2E
+08ED:  CLRF   33
+08EE:  MOVF   04,W
+08EF:  MOVWF  32
+08F0:  BCF    33.0
+08F1:  BTFSC  03.7
+08F2:  BSF    33.0
+08F3:  BCF    03.1
+08F4:  MOVF   31,W
+08F5:  MOVWF  4E
+08F6:  MOVF   30,W
+08F7:  MOVWF  4D
+08F8:  MOVF   2F,W
+08F9:  MOVWF  4C
+08FA:  MOVF   2E,W
+08FB:  MOVWF  4B
+08FC:  MOVLW  0F
+08FD:  MOVWF  52
+08FE:  MOVLW  CF
+08FF:  MOVWF  51
+0900:  MOVLW  5B
+0901:  MOVWF  50
+0902:  MOVLW  76
+0903:  MOVWF  4F
+0904:  BCF    0A.3
+0905:  CALL   215
+0906:  BSF    0A.3
+0907:  MOVF   32,W
+0908:  MOVWF  04
+0909:  BCF    03.7
+090A:  BTFSC  33.0
+090B:  BSF    03.7
+090C:  CLRF   4E
+090D:  CLRF   4D
+090E:  CLRF   4C
+090F:  MOVLW  7F
+0910:  MOVWF  4B
+0911:  MOVF   7A,W
+0912:  MOVWF  52
+0913:  MOVF   79,W
+0914:  MOVWF  51
+0915:  MOVF   78,W
+0916:  MOVWF  50
+0917:  MOVF   77,W
+0918:  MOVWF  4F
+0919:  BCF    0A.3
+091A:  CALL   14B
+091B:  BSF    0A.3
+091C:  MOVF   7A,W
+091D:  MOVWF  2D
+091E:  MOVF   79,W
+091F:  MOVWF  2C
+0920:  MOVF   78,W
+0921:  MOVWF  2B
+0922:  MOVF   77,W
+0923:  MOVWF  2A
+....................  
+....................         // Convertimos de Kelvin a Celsius 
+....................         temperatura -= 273.15; 
+0924:  BSF    03.1
+0925:  MOVF   2D,W
+0926:  MOVWF  4E
+0927:  MOVF   2C,W
+0928:  MOVWF  4D
+0929:  MOVF   2B,W
+092A:  MOVWF  4C
+092B:  MOVF   2A,W
+092C:  MOVWF  4B
+092D:  MOVLW  33
+092E:  MOVWF  52
+092F:  MOVLW  93
+0930:  MOVWF  51
+0931:  MOVLW  08
+0932:  MOVWF  50
+0933:  MOVLW  87
+0934:  MOVWF  4F
+0935:  BCF    0A.3
+0936:  CALL   215
+0937:  BSF    0A.3
+0938:  MOVF   7A,W
+0939:  MOVWF  2D
+093A:  MOVF   79,W
+093B:  MOVWF  2C
+093C:  MOVF   78,W
+093D:  MOVWF  2B
+093E:  MOVF   77,W
+093F:  MOVWF  2A
+....................  
+....................         // Mostrar valores en LCD 
+....................         printf(lcd_putc, "\fADC = %3u", q); 
+0940:  MOVLW  04
+0941:  BSF    03.6
+0942:  MOVWF  0D
+0943:  MOVLW  00
+0944:  MOVWF  0F
+0945:  BCF    03.0
+0946:  MOVLW  07
+0947:  BCF    03.6
+0948:  MOVWF  2E
+0949:  BCF    0A.3
+094A:  CALL   59C
+094B:  BSF    0A.3
+094C:  MOVF   21,W
+094D:  MOVWF  2E
+094E:  MOVLW  13
+094F:  MOVWF  2F
+0950:  BCF    0A.3
+0951:  GOTO   608
+0952:  BSF    0A.3
+....................         printf(lcd_putc, "\nTemp = %01.2fC", temperatura); 
+0953:  MOVLW  0A
+0954:  BSF    03.6
+0955:  MOVWF  0D
+0956:  MOVLW  00
+0957:  MOVWF  0F
+0958:  BCF    03.0
+0959:  MOVLW  08
+095A:  BCF    03.6
+095B:  MOVWF  2E
+095C:  BCF    0A.3
+095D:  CALL   59C
+095E:  BSF    0A.3
+095F:  MOVLW  C9
+0960:  MOVWF  04
+0961:  MOVF   2D,W
+0962:  MOVWF  31
+0963:  MOVF   2C,W
+0964:  MOVWF  30
+0965:  MOVF   2B,W
+0966:  MOVWF  2F
+0967:  MOVF   2A,W
+0968:  MOVWF  2E
+0969:  MOVLW  02
+096A:  MOVWF  32
+096B:  BCF    0A.3
+096C:  GOTO   68E
+096D:  BSF    0A.3
+096E:  MOVLW  43
+096F:  MOVWF  3B
+0970:  BCF    0A.3
+0971:  CALL   570
+0972:  BSF    0A.3
+....................  
+....................         delay_ms(500); 
+0973:  MOVLW  02
+0974:  MOVWF  2E
+0975:  MOVLW  FA
+0976:  MOVWF  3C
+0977:  BCF    0A.3
+0978:  CALL   012
+0979:  BSF    0A.3
+097A:  DECFSZ 2E,F
+097B:  GOTO   175
+097C:  GOTO   01A
+....................     } 
+.................... } 
+....................  
+097D:  SLEEP
+
+Configuration Fuses:
+   Word  1: 3F71   XT NOWDT PUT BROWNOUT NOLVP NOCPD NOWRT NODEBUG NOPROTECT

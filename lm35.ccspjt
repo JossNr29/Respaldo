@@ -1,0 +1,23 @@
+[PROJECT]
+Target=lm35.hex
+Processor_Text=PIC16F877A
+CCSVersion=5.015
+Compiler=PCM
+[Target Data]
+FileList=lm35.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[lm35.c]
+Type=4
+[mru-list]
+1=lm35.c
+[Opened Files]
+1=proyecto.c
+2=lm35.c
+3=fusion.c
+4=
+5=lm35.c
+6=
+[Units]
+Count=1
+1=lm35 (main)

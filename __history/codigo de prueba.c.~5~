@@ -1,0 +1,21 @@
+#include <16F877A.h>
+#fuses hs, NOWDT
+#USE DELAY(CLOCK=12M)
+#USE RS232(BAUD=9600, XMIT=PIN_C6, RCV=PIN_C7)  
+
+#define Led1 PIN_A1
+#define Led2 PIN_A2
+#define Led3 PIN_A3
+#define Led4 PIN_A4
+#define Led5 PIN_A5
+
+void main(){
+while (True){
+    output_high(Led1);
+    output_high(Led5);
+    delay_ms(600);
+    output_low(Led1);
+    output_low(Led5);
+    delay_ms(600);
+}
+}

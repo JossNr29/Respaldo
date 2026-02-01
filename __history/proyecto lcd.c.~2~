@@ -1,0 +1,42 @@
+#include <16f877a.h>
+#device adc=8 // Configura ADC a 8 bits
+
+#FUSES XT, NOWDT
+#use delay(clock=4M)
+#use rs232(baud=9600, xmit=PIN_C6, rcv=PIN_C7) // Configuración UART
+
+#include <LCD.C>
+
+void main() {
+    int8 q; // ADC de 8 bits
+    
+    float peso;
+    float escala = 5.0;  // Peso conocido (5 kg) 
+
+    // Configuración del ADC
+    setup_adc_ports(ALL_PORTS); // Configura todos los puertos analógicos
+    setup_adc(ADC_CLOCK_INTERNAL); // Configuración del reloj del ADC
+
+    lcd_init(); // Inicializa el LCD
+
+    for (;;) {
+        set_adc_channel(0); // Selecciona el canal AN0
+        delay_us(20); // Tiempo de estabilización del canal ADC
+
+        q = read_adc(); // Lee el valor del ADC (8 bits)
+        
+        // Calcula el peso usando la fórmula: peso = lectura_ADC * escala
+        peso = (float)q * escala / 255.0; // Convierte la lectura a peso
+
+        // Imprime en el LCD
+        lcd_putc("\f"); // Limpia el LCD
+        printf(lcd_putc, "ADC Bits = %3u", q); // Muestra los bits del ADC
+        printf(lcd_putc, "\nPeso = %.2f kg", peso);  // Muestra el peso calculado
+
+        // Envía solo los bits del ADC a MATLAB por UART
+        printf("%3u\n", q); // Solo se envían los bits del ADC
+        
+        delay_ms(100); // Retardo de 100 ms
+    }
+}
+

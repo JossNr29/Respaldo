@@ -1,0 +1,23 @@
+[PROJECT]
+Target=lcd.hex
+Processor_Text=PIC16F877A
+CCSVersion=5.015
+Compiler=PCM
+[Target Data]
+FileList=lcd.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[lcd.c]
+Type=4
+[mru-list]
+1=lcd.c
+[Opened Files]
+1=proyecto.c
+2=proyecto lcd.c
+3=iloveBTS.c
+4=nya.c
+5=lcd.c
+6=
+[Units]
+Count=1
+1=lcd (main)

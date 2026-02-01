@@ -1,0 +1,55 @@
+#include <16F877A.h>
+#device ADC=10  // ADC de 10 bits
+
+#FUSES XT, NOWDT
+#use delay(clock=4M)
+#use rs232(baud=9600, xmit=PIN_C6, rcv=PIN_C7)
+
+#include <LCD.C>
+
+#define TRIGGER_PIN PIN_A0  // Conectar Trigger al pin A0
+#define ECHO_PIN PIN_A1     // Conectar Echo al pin A1
+
+// Parámetros del contenedor
+#define ALTURA_CONTENEDOR_CM 100.0  // Altura total del contenedor en cm
+
+void main() {
+    int16 valor_adc_trigger, valor_adc_echo;
+    float voltaje_trigger, voltaje_echo, distancia_cm, nivel_cm;
+
+    lcd_init();
+    setup_adc(ADC_CLOCK_DIV_32);
+    setup_adc_ports(ALL_ANALOG);
+    set_adc_channel(0);  // Configuración del canal de ADC para lectura
+
+    lcd_putc("\fInicializando...");
+    delay_ms(1000);
+
+    while (TRUE) {
+        // Leer los valores de ADC de Trigger y Echo
+        set_adc_channel(0);  // Configurar ADC para leer Trigger
+        valor_adc_trigger = read_adc();  // Lectura de Trigger
+        voltaje_trigger = (valor_adc_trigger * 5.0) / 1023.0;  // Convertir a voltaje
+
+        set_adc_channel(1);  // Configurar ADC para leer Echo
+        valor_adc_echo = read_adc();  // Lectura de Echo
+        voltaje_echo = (valor_adc_echo * 5.0) / 1023.0;  // Convertir a voltaje
+
+        // Asumir que el valor de Echo determina si el sensor está activado (valor alto) o no (valor bajo)
+        if (voltaje_echo > 2.5) {  // Si el voltaje del Echo es mayor a 2.5V, se considera señal activa
+            // Realizar el cálculo de distancia basado en el tiempo (suponiendo que Echo está activado)
+            distancia_cm = (voltaje_trigger * 100.0);  // Ejemplo de cálculo con el valor del Trigger (esto es solo para ilustrar)
+
+            // Cálculo del nivel de frijoles en cm
+            nivel_cm = ALTURA_CONTENEDOR_CM - distancia_cm;
+
+            // Mostrar en LCD
+            lcd_putc("\f");
+            printf(lcd_putc, "Nivel: %.2f cm", nivel_cm);
+        }
+
+        // Pequeño retraso para estabilizar lectura
+        delay_ms(500);
+    }
+}
+

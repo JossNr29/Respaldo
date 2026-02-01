@@ -1,0 +1,99 @@
+#include <16F877A.h>
+#device ADC=10  
+
+#FUSES XT, NOWDT  
+#use delay(clock=4M)  
+#use rs232(baud=9600, xmit=PIN_C6, rcv=PIN_C7)  
+
+#include <LCD.C>  
+
+#define TRIGGER_PIN PIN_A0  
+#define ECHO_PIN PIN_A1  
+#define BOTON_CALIBRAR PIN_B0  
+
+#define ALTURA_MAXIMA_CM 30.0  // Ajustado para recipientes pequeños
+
+float altura_contenedor_cm = 0;
+long tiempo_echo;
+float distancia_cm, nivel_cm;
+
+void medir_altura() {
+    lcd_putc("\fCalibrando...");
+    delay_ms(1000);
+
+    long suma_echo = 0;
+    float suma_distancia = 0;
+
+    for (int i = 0; i < 5; i++) {
+        output_low(TRIGGER_PIN);
+        delay_us(2);
+        output_high(TRIGGER_PIN);
+        delay_us(10);
+        output_low(TRIGGER_PIN);
+
+        while (!input(ECHO_PIN));
+        tiempo_echo = 0;
+        while (input(ECHO_PIN)) {
+            tiempo_echo++;
+            delay_us(1);
+        }
+
+        float temp_distancia = tiempo_echo / 58.0;
+        suma_distancia += temp_distancia;
+        delay_ms(100);
+    }
+
+    altura_contenedor_cm = suma_distancia / 5;
+
+    if (altura_contenedor_cm > ALTURA_MAXIMA_CM) {
+        altura_contenedor_cm = ALTURA_MAXIMA_CM;
+    }
+
+    lcd_putc("\fAltura\nSet:");
+    printf(lcd_putc, "%.1f cm", altura_contenedor_cm);
+    delay_ms(2000);
+}
+
+void main() {
+    lcd_init();
+    lcd_putc("\fPresiona Calib");
+    while (!input(BOTON_CALIBRAR));
+    medir_altura();
+
+    while (TRUE) {
+        output_low(TRIGGER_PIN);
+        delay_us(2);
+        output_high(TRIGGER_PIN);
+        delay_us(10);
+        output_low(TRIGGER_PIN);
+
+        while (!input(ECHO_PIN));
+        tiempo_echo = 0;
+        while (input(ECHO_PIN)) {
+            tiempo_echo++;
+            delay_us(1);
+        }
+
+        distancia_cm = tiempo_echo / 58.0;
+
+        // ?? Filtrar lecturas erróneas
+        if (distancia_cm > altura_contenedor_cm || distancia_cm > 50) {
+            distancia_cm = altura_contenedor_cm;
+        }
+
+        nivel_cm = altura_contenedor_cm - distancia_cm;
+
+        if (nivel_cm < 0) nivel_cm = 0;
+        if (nivel_cm > ALTURA_MAXIMA_CM) nivel_cm = ALTURA_MAXIMA_CM;
+
+        lcd_putc("\fNivel:");
+        printf(lcd_putc, " %.1f cm", nivel_cm);
+        
+        // Depuración Serial
+        printf("\nEcho: %.1f cm, Nivel: %.1f cm", distancia_cm, nivel_cm);
+
+        delay_ms(500);
+    }
+}
+
+

@@ -1,0 +1,101 @@
+004-005 @WRITE_PROGRAM_MEMORY8.P1
+004-005 @READ_PROGRAM_MEMORY8.P2
+008     lcd
+008     lcdlat
+008     PSP_DATA
+015     CCP_1
+015     CCP_1_LOW
+016     CCP_1_HIGH
+01B     CCP_2
+01B     CCP_2_LOW
+01C     CCP_2_HIGH
+021     MAIN.q
+022     @PRINTF_U_647.P1
+022     lcd_init.i
+022     @PSTRINGCN7_647.P1
+022     @PRINTF_U_9600_62_63.P2
+023     @PRINTF_U_647.P1
+023-026 lcd_init.LCD_INIT_STRING
+023     @PRINTF_U_9600_62_63.P1
+023     @PSTRINGCN7_647.@SCRATCH1
+024     @DIV88.P1
+024     @PSTRINGCN7_647.@SCRATCH2
+025     @DIV88.P1
+025     @PSTRINGCN7_647.@SCRATCH3
+026     lcd_putc.c
+026     @PSTRINGCN7_647.@SCRATCH4
+026     @DIV88.@SCRATCH1
+027     @delay_ms1.P1
+027     lcd_gotoxy.x
+027     lcd_init.@SCRATCH1
+028     lcd_gotoxy.y
+029     lcd_gotoxy.address
+02A     lcd_gotoxy.@SCRATCH1
+02B     lcd_send_byte.address
+02C     lcd_send_byte.n
+02D     lcd_read_byte.low
+02D     lcd_send_byte.@SCRATCH1
+02E     lcd_send_nibble.n
+02E     lcd_read_byte.high
+02F     lcd_read_byte.@SCRATCH1
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+088     lcdtris
+09C.6   C1OUT
+09C.7   C2OUT
+10D-10E @WRITE_PROGRAM_MEMORY8.P1
+10D-10E @READ_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+000004  @const666.call
+00000A  @delay_ms1
+00001F  lcd_send_nibble
+00002B  lcd_read_nibble
+000031  lcd_send_byte
+000037  lcd_read_byte
+000071  lcd_init
+0000AF  lcd_gotoxy
+0000C1  lcd_putc
+0000ED  @PSTRINGCN7_647
+000146  @DIV88
+00015B  @PRINTF_U_647
+000192  @PRINTF_U_9600_62_63
+0001CC  MAIN
+0001CC  @cinit1
+0001DE  @cinit2
+
+Project Directory:
+    C:\Users\Joss\Desktop\iloveBTS\
+
+Project Files:
+    nya.c                                                   [29-ene.-25 12:10  CRC=E037F17C]
+    ..\..\..\..\Program Files (x86)\PICC\Devices\16F877A.h  [12-nov.-13 14:35  CRC=81334808]
+    ..\..\..\..\Program Files (x86)\PICC\Drivers\lcd.c      [19-sep.-13 15:38  CRC=D1A6378A]
+
+Source signature=04B7A898
+
+Units:
+    nya (main)
+
+Compiler Settings:
+    Processor:      PIC16F877A
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    XREF file:   nya.xsym
+    Errors:      nya.err
+    Ext Symbols: nya.esym
+    INHX8:       nya.hex
+    Symbols:     nya.sym
+    List:        nya.lst
+    Debug/COFF:  nya.cof
+    Project:     nya.ccspjt
+    Call Tree:   nya.tre
+    Statistics:  nya.STA

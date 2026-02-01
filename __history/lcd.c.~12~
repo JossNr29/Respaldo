@@ -1,0 +1,65 @@
+#include <16F877A.h>
+#device ADC=8  // ADC de 8 bits
+
+#FUSES XT, NOWDT
+#use delay(clock=4M)
+#use rs232(baud=9600, xmit=PIN_C6, rcv=PIN_C7)
+
+#include <LCD.C>
+
+#define TRIGGER_PIN PIN_A0  // Conectar Trigger al pin A0
+#define ECHO_PIN PIN_A1     // Conectar Echo al pin A1
+
+// Parámetros del contenedor
+#define ALTURA_CONTENEDOR_CM 100.0  // Altura total del contenedor en cm
+#define VELOCIDAD_SONIDO_CM_S 34300.0  // Velocidad del sonido en cm/s (a temperatura ambiente)
+
+void main() {
+    unsigned int16 tiempo_pulsos;
+    float distancia_cm, nivel_cm;
+
+    lcd_init();
+    setup_adc(ADC_CLOCK_DIV_32);
+    setup_adc_ports(ALL_ANALOG);
+
+    lcd_putc("\fInicializando...");
+    delay_ms(1000);
+
+    while (TRUE) {
+        // Enviar el pulso de Trigger
+        output_low(TRIGGER_PIN);  // Asegurarse de que Trigger esté en bajo
+        delay_us(2);              // Esperar 2 microsengundos
+        output_high(TRIGGER_PIN); // Enviar pulso de Trigger
+        delay_us(10);             // Mantener el pulso de Trigger por 10 microsengundos
+        output_low(TRIGGER_PIN);  // Apagar Trigger
+
+        // Leer el tiempo del pulso en ECHO
+        tiempo_pulsos = 0;
+        while (input(ECHO_PIN) == 0);  // Esperar a que el pin ECHO se active
+
+        // Medir el tiempo mientras el pin ECHO está alto
+        while (input(ECHO_PIN) == 1) {
+            tiempo_pulsos++;            // Contar el tiempo de pulso
+            delay_us(1);                // Esperar 1 microsegundo por iteración
+        }
+
+        // Calcular la distancia utilizando la fórmula: distancia = (tiempo * velocidad del sonido) / 2
+        distancia_cm = (tiempo_pulsos * VELOCIDAD_SONIDO_CM_S) / 20000.0;  // Dividir por 2 porque el tiempo es ida y vuelta
+
+        // Calcular el nivel de frijoles en cm
+        nivel_cm = ALTURA_CONTENEDOR_CM - distancia_cm;
+
+        // Asegurarse de que el nivel no sea negativo
+        if (nivel_cm < 0) {
+            nivel_cm = 0;
+        }
+
+        // Mostrar el nivel en el LCD
+        lcd_putc("\f");
+        printf(lcd_putc, "Nivel: %.2f cm", nivel_cm);
+
+        // Pequeño retraso para estabilizar lectura
+        delay_ms(500);
+    }
+}
+

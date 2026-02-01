@@ -1,0 +1,169 @@
+CCS PCM C Compiler, Version 5.015, 5967               28-ene.-26 10:28
+
+               Filename:   C:\Users\Joss\Desktop\nose\N.lst
+
+               ROM used:   102 words (1%)
+                           Largest free fragment is 2048
+               RAM used:   7 (2%) at main() level
+                           7 (2%) worst case
+               Stack used: 0 locations
+               Stack size: 8
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   004
+0003:  NOP
+.................... #include <16F877A.h> 
+.................... //////////// Standard Header file for the PIC16F877A device //////////////// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996, 2013 Custom Computer Services          //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... #device PIC16F877A 
+....................  
+.................... #list 
+....................  
+.................... #fuses XT,NOWDT,NOPROTECT,NOLVP 
+.................... #use delay(clock=4000000) 
+....................  
+.................... #use rs232(baud=9600, xmit=PIN_C6, rcv=PIN_C7, bits=8, parity=N) 
+....................  
+.................... void main() { 
+0004:  MOVF   03,W
+0005:  ANDLW  1F
+0006:  MOVWF  03
+0007:  MOVLW  19
+0008:  BSF    03.5
+0009:  MOVWF  19
+000A:  MOVLW  A6
+000B:  MOVWF  18
+000C:  MOVLW  90
+000D:  BCF    03.5
+000E:  MOVWF  18
+000F:  MOVLW  FF
+0010:  MOVWF  20
+0011:  BSF    03.5
+0012:  BSF    1F.0
+0013:  BSF    1F.1
+0014:  BSF    1F.2
+0015:  BCF    1F.3
+0016:  MOVLW  07
+0017:  MOVWF  1C
+0018:  BCF    03.7
+....................  
+.................... char dato;   // ?? char, no int 
+....................  
+.................... // ?? Configurar puertos 
+.................... set_tris_c(0b00000000);   // Todo PORTC como salida 
+0019:  MOVLW  00
+001A:  MOVWF  07
+001B:  BCF    03.5
+001C:  MOVWF  20
+.................... set_tris_b(0b00000000);   // (por si usas B después) 
+001D:  BSF    03.5
+001E:  MOVWF  06
+....................  
+.................... // ?? Inicializar salidas 
+.................... output_low(PIN_C0); 
+001F:  BCF    03.5
+0020:  BCF    20.0
+0021:  MOVF   20,W
+0022:  BSF    03.5
+0023:  MOVWF  07
+0024:  BCF    03.5
+0025:  BCF    07.0
+.................... output_low(PIN_C1); 
+0026:  BCF    20.1
+0027:  MOVF   20,W
+0028:  BSF    03.5
+0029:  MOVWF  07
+002A:  BCF    03.5
+002B:  BCF    07.1
+....................  
+.................... while(TRUE){ 
+....................    if(kbhit()){ 
+002C:  BTFSS  0C.5
+002D:  GOTO   064
+....................       dato = getc(); 
+002E:  BTFSS  0C.5
+002F:  GOTO   02E
+0030:  MOVF   1A,W
+0031:  MOVWF  21
+....................  
+....................       if(dato == 'A'){ 
+0032:  MOVF   21,W
+0033:  SUBLW  41
+0034:  BTFSS  03.2
+0035:  GOTO   043
+....................          output_high(PIN_C0); 
+0036:  BCF    20.0
+0037:  MOVF   20,W
+0038:  BSF    03.5
+0039:  MOVWF  07
+003A:  BCF    03.5
+003B:  BSF    07.0
+....................          output_low(PIN_C1); 
+003C:  BCF    20.1
+003D:  MOVF   20,W
+003E:  BSF    03.5
+003F:  MOVWF  07
+0040:  BCF    03.5
+0041:  BCF    07.1
+....................       } 
+0042:  GOTO   064
+....................       else if(dato == 'B'){ 
+0043:  MOVF   21,W
+0044:  SUBLW  42
+0045:  BTFSS  03.2
+0046:  GOTO   054
+....................          output_high(PIN_C1); 
+0047:  BCF    20.1
+0048:  MOVF   20,W
+0049:  BSF    03.5
+004A:  MOVWF  07
+004B:  BCF    03.5
+004C:  BSF    07.1
+....................          output_low(PIN_C0); 
+004D:  BCF    20.0
+004E:  MOVF   20,W
+004F:  BSF    03.5
+0050:  MOVWF  07
+0051:  BCF    03.5
+0052:  BCF    07.0
+....................       } 
+0053:  GOTO   064
+....................       else if(dato == 'C'){ 
+0054:  MOVF   21,W
+0055:  SUBLW  43
+0056:  BTFSS  03.2
+0057:  GOTO   064
+....................          output_low(PIN_C0); 
+0058:  BCF    20.0
+0059:  MOVF   20,W
+005A:  BSF    03.5
+005B:  MOVWF  07
+005C:  BCF    03.5
+005D:  BCF    07.0
+....................          output_low(PIN_C1); 
+005E:  BCF    20.1
+005F:  MOVF   20,W
+0060:  BSF    03.5
+0061:  MOVWF  07
+0062:  BCF    03.5
+0063:  BCF    07.1
+....................       } 
+....................    } 
+0064:  GOTO   02C
+.................... } 
+.................... } 
+....................  
+0065:  SLEEP
+
+Configuration Fuses:
+   Word  1: 3F71   XT NOWDT PUT BROWNOUT NOLVP NOCPD NOWRT NODEBUG NOPROTECT

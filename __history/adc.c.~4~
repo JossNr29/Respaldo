@@ -1,0 +1,29 @@
+#include <16F877A.h>
+#fuses XT, NOWDT, NOPROTECT, NOLVP
+#use delay(clock=4000000)
+#include <lcd.c>
+#device adc=8
+
+void main() {
+    int16 q;      // Valor leído del ADC
+    float p;      // Voltaje calculado
+
+    setup_adc_ports(sAN0);                // Configura AN0 como entrada analógica
+    setup_adc(ADC_CLOCK_INTERNAL);        // Configuración del reloj ADC
+
+    lcd_init();                           // Inicialización del LCD
+
+    while (TRUE) {
+        set_adc_channel(0);               // Selecciona canal ADC 0 (AN0)
+        delay_ms(10);                     // Retardo para estabilizar
+        q = read_adc();                   // Lee el valor del ADC
+        p = 5.0 * q / 1024.0;             // Calcula el voltaje (con punto flotante)
+        
+        // Muestra resultados en el LCD
+        printf(lcd_putc, "\fADC = %4ld", q);     // Muestra valor ADC
+        printf(lcd_putc, "\nVoltage = %01.2fV", p); // Muestra voltaje en volts
+        
+        delay_ms(100);                    // Retardo para evitar sobrelectura
+    }
+}
+

@@ -1,0 +1,51 @@
+#include <16f877a.h>
+#device adc=8 // Configura ADC a 8 bits
+
+#FUSES XT, NOWDT
+#use delay(clock=4000000)
+#use rs232(baud=9600, xmit=PIN_C6, rcv=PIN_C7) // UART
+
+#include <LCD.C>
+
+void main() {
+    int8 q_frec, q_temp;
+    float p_frec, h_frec;
+    float v_temp, temp_C;
+
+    // **CONFIGURACIÓN DEL ADC**
+    setup_adc_ports(ALL_ANALOG);  // Activa todos los pines analógicos
+
+    setup_adc(ADC_CLOCK_INTERNAL);
+    
+    lcd_init(); // Inicializa el LCD
+
+    for (;;) {
+        // **Leer sensor de frecuencia (AN0)**
+        set_adc_channel(0);
+        delay_us(20);
+        q_frec = read_adc();
+        p_frec = 5.0 * q_frec / 255.0; 
+        h_frec = p_frec * 50 * 1 / 0.00001 / 1000;
+
+        // **Leer sensor de temperatura (AN1 - KY-028)**
+        set_adc_channel(1);
+        delay_us(20);
+        q_temp = read_adc();
+        v_temp = 5.0 * q_temp / 255.0; 
+        temp_C = (v_temp * 100) / 5.0; 
+
+        // **Imprimir en LCD**
+        lcd_putc("\f");
+        printf(lcd_putc, "Frec: %3u Hz: %01.2fV\n", q_frec, h_frec);
+        printf(lcd_putc, "Temp: %3u %.1fC", q_temp, temp_C);
+
+        // **Enviar datos a MATLAB en formato CSV**
+        printf("Frec=%3u, Temp=%.1f\n", q_frec, temp_C);
+
+        // **Depuración por UART**
+        printf("DEBUG: q_temp=%u, v_temp=%.2f, temp_C=%.1f\n", q_temp, v_temp, temp_C);
+        
+        delay_ms(100);
+    }
+}
+

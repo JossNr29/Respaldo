@@ -1,0 +1,191 @@
+004-005 @WRITE_PROGRAM_MEMORY8.P1
+004-005 @READ_PROGRAM_MEMORY8.P2
+008     PSP_DATA
+008     lcd
+008     lcdlat
+015     CCP_1_LOW
+015     CCP_1
+016     CCP_1_HIGH
+01B     CCP_2_LOW
+01B     CCP_2
+01C     CCP_2_HIGH
+021     MAIN.c
+021-024 atan2.y
+022     MAIN.q
+023-026 MAIN.voltaje
+025-028 atan2.x
+027-02A MAIN.resistencia
+029-02C atan2.z
+02B-02E MAIN.temperatura
+02D.0   atan2.sign
+02E     atan2.quad
+02F     @PSTRINGCN7_643.P1
+02F     lcd_init.i
+02F-032 @PRINTF_L32D_643FPFPF.P1
+02F-030 @ITOF.P2
+02F     @PRINTF_U_643.P3
+02F     SECUENCIA1.@SCRATCH1
+02F     SECUENCIA2.@SCRATCH1
+02F     SECUENCIA3.@SCRATCH1
+02F     MAIN.@SCRATCH1
+030     @PRINTF_U_643.P1
+030-033 lcd_init.LCD_INIT_STRING
+030     MAIN.@SCRATCH2
+030     @PSTRINGCN7_643.@SCRATCH1
+031     @DIV88.P1
+031     MAIN.@SCRATCH3
+031     @PSTRINGCN7_643.@SCRATCH2
+032     @DIV88.P1
+032     MAIN.@SCRATCH4
+032     @PSTRINGCN7_643.@SCRATCH3
+033     @PRINTF_L32D_643FPFPF.P1
+033-036 log.x
+033     MAIN.@SCRATCH5
+033     @PSTRINGCN7_643.@SCRATCH4
+033     @DIV88.@SCRATCH1
+034     lcd_init.@SCRATCH1
+034     MAIN.@SCRATCH6
+034     @PRINTF_L32D_643FPFPF.@SCRATCH1
+035     MAIN.@SCRATCH7
+035     @PRINTF_L32D_643FPFPF.@SCRATCH2
+036     MAIN.@SCRATCH8
+036     @PRINTF_L32D_643FPFPF.@SCRATCH3
+037-03A log.y
+037     @PRINTF_L32D_643FPFPF.@SCRATCH4
+038     @PRINTF_L32D_643FPFPF.@SCRATCH5
+039     @PRINTF_L32D_643FPFPF.@SCRATCH6
+03A     @PRINTF_L32D_643FPFPF.@SCRATCH7
+03B-03E log.res
+03B     @PRINTF_L32D_643FPFPF.@SCRATCH8
+03C-03F @DIV3232.P1
+03C-03F @FTOSD.P2
+03C     lcd_putc.c
+03D     lcd_gotoxy.x
+03D     @delay_ms1.P1
+03E     lcd_gotoxy.y
+03F     lcd_gotoxy.address
+03F-042 log.r
+040-043 @DIV3232.P1
+040     lcd_gotoxy.@SCRATCH1
+040     @FTOSD.@SCRATCH1
+041     lcd_send_byte.address
+042     lcd_send_byte.n
+043-046 log.y2
+043     lcd_read_byte.low
+043     lcd_send_byte.@SCRATCH1
+044     lcd_send_nibble.n
+044     lcd_read_byte.high
+044     @DIV3232.@SCRATCH1
+045     lcd_read_byte.@SCRATCH1
+045     @DIV3232.@SCRATCH2
+046     @DIV3232.@SCRATCH3
+047     log.n
+047     @DIV3232.@SCRATCH4
+048-04B @MULFF.P1
+048-04B @FLT.P2
+048-049 @SITOF.P3
+048     log.@SCRATCH1
+048     @DIV3232.@SCRATCH5
+049     log.@SCRATCH2
+04A     log.@SCRATCH3
+04B     log.@SCRATCH4
+04C-04F @ADDFF.P1
+04C-04F @DIVFF.P2
+04C-04F @MULFF.P3
+04C-04F @FLT.P4
+050-053 @DIVFF.P1
+050-053 @ADDFF.P2
+050     @FLT.@SCRATCH1
+050     @MULFF.@SCRATCH1
+051     @FLT.@SCRATCH2
+051     @MULFF.@SCRATCH2
+052     @MULFF.@SCRATCH3
+053     @MULFF.@SCRATCH4
+054     @MULFF.@SCRATCH5
+054     @ADDFF.@SCRATCH1
+054     @DIVFF.@SCRATCH1
+055     @ADDFF.@SCRATCH2
+055     @DIVFF.@SCRATCH2
+056     @ADDFF.@SCRATCH3
+056     @DIVFF.@SCRATCH3
+057     @ADDFF.@SCRATCH4
+057     @DIVFF.@SCRATCH4
+058     @ADDFF.@SCRATCH5
+058     @DIVFF.@SCRATCH5
+059     @ADDFF.@SCRATCH6
+059     @DIVFF.@SCRATCH6
+05A     @ADDFF.@SCRATCH7
+05B     @ADDFF.@SCRATCH8
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+088     lcdtris
+10D-10E @WRITE_PROGRAM_MEMORY8.P1
+10D-10E @READ_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+000004  @const808.call
+00000A  @const817.call
+000012  @delay_ms1
+000027  lcd_send_nibble
+000033  lcd_read_nibble
+000039  lcd_send_byte
+00003F  lcd_read_byte
+000079  lcd_init
+0000B7  SECUENCIA1
+00015E  SECUENCIA2
+000227  SECUENCIA3
+0002F0  @ITOF
+00030F  @MULFF
+000384  @DIVFF
+00044E  @ADDFF
+00058F  @SITOF
+0005B4  log
+0005C9  @FLT
+000797  lcd_gotoxy
+0007A9  lcd_putc
+0007D5  @DIV88
+000800  @PSTRINGCN7_643
+00085B  @PRINTF_U_643
+00089C  @DIV3232
+0008EB  @PRINTF_L32D_643FPFPF
+000914  @FTOSD
+0009D7  @cinit1
+0009D7  MAIN
+0009E7  @cinit2
+
+Project Directory:
+    C:\Users\Joss\Desktop\nose\
+
+Project Files:
+    nose.c                                                  [19-feb.-25 01:46  CRC=9DEF22A1]
+    ..\..\..\..\Program Files (x86)\PICC\Devices\16F877.h   [12-nov.-13 14:35  CRC=ADB5114D]
+    ..\..\..\..\Program Files (x86)\PICC\Drivers\lcd.c      [19-sep.-13 15:38  CRC=D1A6378A]
+    ..\..\..\..\Program Files (x86)\PICC\Drivers\math.h     [28-sep.-12 11:35  CRC=546412C9]
+
+Source signature=C612910A
+
+Units:
+    nose (main)
+
+Compiler Settings:
+    Processor:      PIC16F877
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    XREF file:   nose.xsym
+    Errors:      nose.err
+    Ext Symbols: nose.esym
+    INHX8:       nose.hex
+    Symbols:     nose.sym
+    List:        nose.lst
+    Debug/COFF:  nose.cof
+    Project:     nose.ccspjt
+    Call Tree:   nose.tre
+    Statistics:  nose.STA

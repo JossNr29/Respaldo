@@ -1,0 +1,36 @@
+#include <16f877a.h>
+#device adc=8
+
+#FUSES XT, NOWDT
+#use delay(clock=4M)
+#use rs232(baud=9600, xmit=PIN_C6, rcv=PIN_C7)
+
+#include <LCD.C>
+
+void main() {
+    int8 q;
+    float peso;
+    float escala = 5.0;
+
+    setup_adc_ports(AN0); 
+    setup_adc(ADC_CLOCK_INTERNAL); 
+
+    lcd_init();
+
+    for (;;) {
+        set_adc_channel(0); 
+        delay_us(20);
+
+        q = read_adc(); 
+        
+        peso = (float)q / escala;  // Calculamos el peso usando la fórmula
+
+        lcd_putc("\f");
+        printf(lcd_putc, "Peso = %.2f kg", peso);
+
+        printf("%3u\n", q); 
+        
+        delay_ms(100);
+    }
+}
+

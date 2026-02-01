@@ -1,0 +1,29 @@
+[PROJECT]
+Target=proyecto.hex
+Processor_Text=PIC16F877A
+CCSVersion=5.015
+Compiler=PCM
+[Target Data]
+FileList=proyecto.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[proyecto.c]
+Type=4
+[mru-list]
+1=proyecto.c
+[Opened Files]
+1=proyecto.c
+2=lm35.c
+3=fusion.c
+4=adc.c
+5=
+6=
+7=B.c
+8=proyecto lcd.c
+9=nya.c
+10=adc4.c
+11=adc3.c
+12=
+[Units]
+Count=1
+1=proyecto (main)

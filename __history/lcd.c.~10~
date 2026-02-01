@@ -1,0 +1,75 @@
+#define TRIGGER_PIN  PIN_X  // Reemplaza con el pin correcto
+#define ECHO_PIN     PIN_Y  // Reemplaza con el pin correcto
+#define ALTURA_MAXIMA_CM  100.0  // Ajusta según la altura real del contenedor
+#define NUM_MEDICIONES 5  // Número de mediciones a promediar
+
+float medir_altura() {
+    lcd_putc("\fCalibrando...");
+    delay_ms(1000);
+
+    float suma_distancia = 0.0;
+    int muestras_validas = 0;
+
+    for (int i = 0; i < NUM_MEDICIONES; i++) {  // Asegurar que el compilador reconoce NUM_MEDICIONES
+        unsigned long tiempo_echo = 0;
+
+        // Generar pulso de disparo
+        output_low(TRIGGER_PIN);
+        delay_us(2);
+        output_high(TRIGGER_PIN);
+        delay_us(10);
+        output_low(TRIGGER_PIN);
+
+        // Esperar respuesta del sensor con timeout
+        int contador_timeout = 0;
+        while (!input(ECHO_PIN) && contador_timeout < 30000) {
+            delay_us(1);
+            contador_timeout++;
+        }
+
+        // Si no hubo respuesta, continuar con la siguiente medición
+        if (contador_timeout >= 30000) {
+            continue;
+        }
+
+        // Medir la duración del pulso de eco con otro timeout
+        contador_timeout = 0;
+        while (input(ECHO_PIN) && contador_timeout < 30000) {
+            tiempo_echo++;
+            delay_us(1);
+            contador_timeout++;
+        }
+
+        // Si hubo un problema, ignorar la medición
+        if (contador_timeout >= 30000) {
+            continue;
+        }
+
+        // Convertir tiempo a distancia en cm (velocidad del sonido = 343 m/s ? 0.0343 cm/µs)
+        float temp_distancia = (tiempo_echo * 0.0343) / 2.0;
+
+        // Filtrar valores no realistas (sensor HC-SR04 tiene rango de 2 cm a ~400 cm)
+        if (temp_distancia >= 2.0 && temp_distancia <= ALTURA_MAXIMA_CM) {
+            suma_distancia += temp_distancia;
+            muestras_validas++;
+        }
+
+        delay_ms(100);
+    }
+
+    // Calcular la distancia promedio de las mediciones válidas
+    float altura_contenedor_cm = (muestras_validas > 0) ? (suma_distancia / (float)muestras_validas) : 0.0;
+
+    // Limitar la altura máxima
+    if (altura_contenedor_cm > ALTURA_MAXIMA_CM) {
+        altura_contenedor_cm = ALTURA_MAXIMA_CM;
+    }
+
+    // Mostrar resultado en LCD
+    lcd_putc("\fAltura:\n");
+    printf(lcd_putc, "%.1f cm", altura_contenedor_cm);
+    delay_ms(2000);
+
+    return altura_contenedor_cm;
+}
+

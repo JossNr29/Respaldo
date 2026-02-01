@@ -1,0 +1,22 @@
+[PROJECT]
+Target=N.hex
+Processor_Text=PIC16F877A
+CCSVersion=5.015
+Compiler=PCM
+[Target Data]
+FileList=N.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[N.c]
+Type=4
+[mru-list]
+1=N.c
+[Opened Files]
+1=proyecto.c
+2=lm35.c
+3=N.c
+4=Ñ.c
+5=
+[Units]
+Count=1
+1=N (main)

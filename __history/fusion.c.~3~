@@ -1,0 +1,67 @@
+#include <16F877A.h>
+#fuses XT, NOWDT, NOPROTECT, NOLVP
+#use delay(clock=4000000)
+#use rs232(baud=9600, xmit=PIN_C6, rcv=PIN_C7)
+
+#include <lcd.c>  // LCD en modo 4 bits
+
+void main() {
+    char c;
+    float voltaje, temperatura;
+    int16 adc_val;
+
+    lcd_init();
+    lcd_putc("\fMonitor Temp");
+    delay_ms(1000);
+
+    setup_adc_ports(ALL_ANALOG);
+    setup_adc(ADC_CLOCK_INTERNAL);
+    set_adc_channel(0);  // RA0 como entrada para LM35
+
+    while (TRUE) {
+
+        // Leer temperatura
+        delay_ms(100);
+        adc_val = read_adc();
+        voltaje = adc_val * 5.0 / 1023.0;
+        temperatura = voltaje * 100.0;
+
+        // Enviar por UART y LCD
+        printf("Temp = %.2fC\n", temperatura);
+        lcd_putc("\fTemp Motor:");
+        printf(lcd_putc, "\n%.2f C", temperatura);
+
+        // Esperar comandos UART
+        if (kbhit()) {
+            c = getc();
+            
+            switch (c) {
+                case '1':
+                    output_low(PIN_A1);
+                    delay_ms(1000);
+                    output_high(PIN_A2);
+                    output_low(PIN_A3);
+                    break;
+
+                case '2':
+                    output_high(PIN_A1);
+                    delay_ms(1000);
+                    output_low(PIN_A2);
+                    output_low(PIN_A3);
+                    break;
+
+                case '4':
+                    output_low(PIN_A1);
+                    delay_ms(1000);
+                    output_high(PIN_A1);
+                    break;
+
+                default:
+                    break;
+            }
+        }
+
+        delay_ms(1000);
+    }
+}
+

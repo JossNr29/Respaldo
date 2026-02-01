@@ -1,0 +1,52 @@
+#include <16F877A.h>
+#device adc=8
+#fuses XT, NOWDT, NOPROTECT, NOLVP
+#use delay(clock=4000000)
+#include <lcd.c>
+#include <math.h>  // Se requiere para log()
+
+#define R_SERIE 10000.0  // Resistencia en serie en ohmios
+#define BETA 3950.0      // Coeficiente Beta del termistor
+#define R0 10000.0       // Resistencia del termistor a 25°C
+#define T0 298.15        // Temperatura en Kelvin (25°C en Kelvin)
+
+void main() {
+    int8 q;       // Lectura del ADC (0-255)
+    float voltaje, resistencia, temperatura;
+    float p, h;
+
+    setup_adc_ports(AN0);
+    setup_adc(ADC_CLOCK_INTERNAL);
+    lcd_init();
+
+    while (TRUE) {
+        set_adc_channel(0);
+        delay_ms(10);
+        q = read_adc();
+
+        if (q == 0) q = 1; // Evita divisiones por cero
+
+        voltaje = (q * 5.0) / 255.0;
+        resistencia = R_SERIE * (voltaje / (5.0 - voltaje));
+        temperatura = 1.0 / ((log(resistencia / R0) / BETA) + (1.0 / T0));
+        temperatura -= 273.15;
+
+        printf(lcd_putc, "\fADC = %3u", q);
+        printf(lcd_putc, "\nTemp = %01.2fC", temperatura);
+        
+        delay_ms(500);
+
+        q = read_adc();
+        p = 5.0 * q / 255.0; 
+        h = p * 50.0 / 0.00001 / 1000.0;
+
+        lcd_putc("\f");
+        printf(lcd_putc, "ADC Bits = %3u", q);
+        printf(lcd_putc, "\nHZ = %01.2fV", h);
+
+        printf("%3u\n", q);
+        
+        delay_ms(100);
+    }
+}
+

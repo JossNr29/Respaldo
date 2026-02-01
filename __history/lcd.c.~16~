@@ -1,0 +1,70 @@
+#include <16f877a.h>
+#device adc=8
+
+#FUSES XT, NOWDT
+#use delay(clock=4M)
+#use rs232(baud=9600, xmit=PIN_C6, rcv=PIN_C7)
+
+#include <LCD.C>
+
+// Definir los pines de TRIG y ECHO del sensor ultrasónico
+#define TRIG_PIN PIN_A0  // TRIG en A0
+#define ECHO_PIN PIN_A1  // ECHO en A1
+
+// Definir las variables para el monitoreo de nivel
+float distancia;  // Variable para almacenar la distancia
+float nivel_max = 30.0; // Distancia máxima que el sensor puede medir en cm (ajustado a 30 cm)
+float nivel_min = 0.0;   // Distancia mínima del sensor (suponiendo que la superficie del agua está justo en el sensor)
+
+void init_ultrasonic() {
+    set_tris_a(0b00000001);  // Configurar TRIG como salida y ECHO como entrada
+    output_low(TRIG_PIN);  // Asegurarse de que el TRIG esté en bajo al inicio
+}
+
+long medir_distancia() {
+    long tiempo; // Variable para almacenar el tiempo de viaje del pulso ultrasónico
+
+    // Generar el pulso TRIG de 10 microsegundos
+    output_high(TRIG_PIN);
+    delay_us(10);  // Pulsar durante 10 microsegundos
+    output_low(TRIG_PIN);
+
+    // Medir el tiempo que el pin ECHO tarda en recibir el pulso de retorno
+    while (!input(ECHO_PIN)) {};  // Esperar el inicio del pulso de ECHO
+    tiempo = 0; 
+    while (input(ECHO_PIN)) {     // Contar el tiempo hasta que ECHO vuelva a ser bajo
+        tiempo++;
+        delay_us(1);  // Incrementar tiempo en cada microsegundo
+    }
+
+    // Calcular la distancia: tiempo en microsegundos convertido a distancia en centímetros
+    // Velocidad del sonido: 34300 cm/s (343 m/s), por lo tanto, para obtener en cm se usa el valor 343
+    return (tiempo / 58);  // El factor 58 convierte el tiempo a distancia en centímetros
+}
+
+void main() {
+    lcd_init();  // Inicializar la pantalla LCD
+    init_ultrasonic();  // Inicializar el sensor ultrasónico
+    
+    delay_ms(1000); // Esperar estabilización
+
+    for (;;) {
+        distancia = medir_distancia();  // Medir la distancia con el sensor ultrasónico
+
+        // Validar que la distancia medida esté en el rango esperado (de 0 a 30 cm)
+        if (distancia < 2 || distancia > nivel_max) {
+            distancia = nivel_max;  // Si la lectura es errónea o mayor que 30 cm, se ajusta a 30 cm
+        }
+
+        // Convertir la distancia a un valor de nivel (porcentaje)
+        // Suponiendo que el nivel máximo es 30 cm y el mínimo es 0 cm
+        float nivel = ((nivel_max - distancia) / nivel_max) * 100.0;  // Calcular el nivel como porcentaje
+
+        // Mostrar el nivel en la pantalla LCD
+        lcd_putc("\f");  
+        printf(lcd_putc, "Nivel: %.2f %%", nivel);  // Mostrar el nivel como porcentaje
+
+        delay_ms(500);  // Actualizar la lectura cada medio segundo
+    }
+}
+

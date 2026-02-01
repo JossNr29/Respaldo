@@ -1,0 +1,50 @@
+#include <16F877A.h>
+#device ADC=10  
+
+#FUSES XT, NOWDT  
+#use delay(clock=4M)  
+#use rs232(baud=9600, xmit=PIN_C6, rcv=PIN_C7)  
+
+#include <LCD.C>  
+
+#define TRIGGER_PIN PIN_A0  
+#define ECHO_PIN PIN_A1  
+
+#define ALTURA_CONTENEDOR_CM 100.0  
+
+void main() {
+    long tiempo_echo;
+    float distancia_cm, nivel_cm;
+
+    lcd_init();
+    lcd_putc("\fInicializando...");
+    delay_ms(1000);
+
+    while (TRUE) {
+        // Generar pulso en el TRIGGER
+        output_low(TRIGGER_PIN);
+        delay_us(2);
+        output_high(TRIGGER_PIN);
+        delay_us(10);
+        output_low(TRIGGER_PIN);
+
+        // Medir el tiempo del pulso de ECHO
+        while (!input(ECHO_PIN));  // Esperar a que el ECHO se active
+        tiempo_echo = 0;
+        while (input(ECHO_PIN)) {  // Medir la duración del pulso en microsegundos
+            tiempo_echo++;
+            delay_us(1);
+        }
+
+        // Calcular distancia en cm (tiempo_echo / 58.0 es la fórmula estándar)
+        distancia_cm = tiempo_echo / 58.0;
+        nivel_cm = ALTURA_CONTENEDOR_CM - distancia_cm;
+
+        // Mostrar en LCD
+        lcd_putc("\f");
+        printf(lcd_putc, "Nivel: %.2f cm", nivel_cm);
+
+        delay_ms(500);
+    }
+}
+

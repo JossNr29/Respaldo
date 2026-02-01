@@ -1,0 +1,67 @@
+#include <16f877a.h>
+#device adc=8
+
+#FUSES XT, NOWDT
+#use delay(clock=4M)
+#use rs232(baud=9600, xmit=PIN_C6, rcv=PIN_C7)
+
+#include <LCD.C>
+
+#define DT_PIN PIN_B7  // Pin para datos del HX711
+#define SCK_PIN PIN_B6 // Pin para reloj del HX711
+
+long offset = 0; // Variable para almacenar la tara (peso en vacío)
+
+// Función para inicializar HX711
+void hx711_init() {
+    output_low(SCK_PIN);  
+}
+
+// Función para leer datos del HX711
+long hx711_read() {
+    long count = 0;
+    int8 i;
+
+    for (i = 0; i < 24; i++) {
+        output_high(SCK_PIN);
+        delay_us(1);
+        count = count << 1;
+        if (input(DT_PIN)) {
+            count++;
+        }
+        output_low(SCK_PIN);
+        delay_us(1);
+    }
+
+    // Pulso extra para finalizar la lectura
+    output_high(SCK_PIN);
+    delay_us(1);
+    output_low(SCK_PIN);
+
+    return count;
+}
+
+void main() {
+    float peso;
+    float escala = 5.0;
+
+    lcd_init();
+    hx711_init();
+
+    // *** TARA: Obtener lectura inicial en vacío ***
+    delay_ms(1000); // Esperar estabilización
+    offset = hx711_read(); // Guardar la tara
+    lcd_putc("\fTara OK!"); // Mensaje de confirmación
+    delay_ms(1000);
+
+    for (;;) {
+        long raw_data = hx711_read();  
+        peso = (float)(raw_data - offset) / escala;  // Ajustar por tara
+
+        lcd_putc("\f");  
+        printf(lcd_putc, "Peso = %.2f kg", peso);  
+
+        delay_ms(100);  
+    }
+}
+

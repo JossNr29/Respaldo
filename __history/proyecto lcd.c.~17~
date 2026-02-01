@@ -1,0 +1,68 @@
+#include <16F877A.h>
+#fuses HS,NOWDT,NOPROTECT,NOLVP
+#use delay(clock=20000000)  // Cristal de 20MHz
+#use rs232(baud=9600, xmit=PIN_C6, rcv=PIN_C7)  // Comunicación UART
+
+// Definición de pines para el LCD (modo 8 bits)
+#define LCD_RS  PIN_D0
+#define LCD_EN  PIN_D1
+#define LCD_RW  PIN_D2
+#define LCD_D0  PIN_D3
+#define LCD_D1  PIN_D4
+#define LCD_D2  PIN_D5
+#define LCD_D3  PIN_D6
+#define LCD_D4  PIN_D7
+#define LCD_D5  PIN_B0
+#define LCD_D6  PIN_B1
+#define LCD_D7  PIN_B2
+
+#include <lcd.c>  // Librería estándar para LCD
+
+#define TRIGGER PIN_A1  // Trigger del sensor ultrasónico
+#define ECHO PIN_A0     // Echo del sensor ultrasónico
+
+long medir_distancia();
+
+void main() {
+    long distancia;
+    
+    lcd_init();  // Inicializa el LCD
+    lcd_putc("\fMonitor Nivel");  // Muestra un mensaje de inicio
+    delay_ms(1000);
+
+    while(TRUE) {
+        distancia = medir_distancia();
+
+        // Enviar datos por UART
+        printf("Distancia: %lu cm\r\n", distancia);
+
+        // Mostrar datos en el LCD
+        lcd_putc("\fDistancia:");
+        printf(lcd_putc, "\n%lu cm", distancia);
+
+        delay_ms(500);  // Espera 500ms antes de la siguiente medición
+    }
+}
+
+// Función para medir la distancia con el sensor ultrasónico
+long medir_distancia() {
+    long tiempo, distancia;
+
+    output_low(TRIGGER);
+    delay_us(2);
+    output_high(TRIGGER);
+    delay_us(10);
+    output_low(TRIGGER);
+
+    while(!input(ECHO));  // Espera el pulso de respuesta
+    set_timer1(0);        // Reinicia el Timer1
+    while(input(ECHO));   // Mide la duración del pulso
+
+    tiempo = get_timer1();  // Obtiene el tiempo del pulso
+
+    // Convierte el tiempo en distancia (en cm)
+    distancia = tiempo / 58;  
+
+    return distancia;
+}
+

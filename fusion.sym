@@ -1,0 +1,119 @@
+004-005 @READ_PROGRAM_MEMORY8.P1
+004-005 @WRITE_PROGRAM_MEMORY8.P2
+008     lcd
+008     lcdlat
+008     PSP_DATA
+015     CCP_1_LOW
+015     CCP_1
+016     CCP_1_HIGH
+01B     CCP_2_LOW
+01B     CCP_2
+01C     CCP_2_HIGH
+020     @TRIS_C
+021-022 vehiculos_dentro
+023-024 entradas
+025-026 salidas
+027-028 @PRINTF_LU_647.P1
+027     lcd_init.i
+027     @PSTRINGCN7_647.P1
+027     activar_pluma_entrada.@SCRATCH1
+027     @PSTRINGC7_647.@SCRATCH1
+027     activar_pluma_salida.@SCRATCH1
+027     MAIN.@SCRATCH1
+028-02B lcd_init.LCD_INIT_STRING
+028     @PSTRINGCN7_647.@SCRATCH1
+028     @PSTRINGC7_647.@SCRATCH2
+029     @PSTRINGCN7_647.@SCRATCH2
+029     @PRINTF_LU_647.@SCRATCH1
+029     @PSTRINGC7_647.@SCRATCH3
+02A     @PSTRINGCN7_647.@SCRATCH3
+02A     @PRINTF_LU_647.@SCRATCH2
+02A     @PSTRINGC7_647.@SCRATCH4
+02B     @PSTRINGCN7_647.@SCRATCH4
+02B     @PRINTF_LU_647.@SCRATCH3
+02C     lcd_init.@SCRATCH1
+02C     @PRINTF_LU_647.@SCRATCH4
+02D     @PRINTF_LU_647.@SCRATCH5
+02E     @PRINTF_LU_647.@SCRATCH6
+02F     @PRINTF_LU_647.@SCRATCH7
+030     lcd_putc.c
+031     lcd_gotoxy.x
+031     @delay_ms1.P1
+032     lcd_gotoxy.y
+033     lcd_gotoxy.address
+034     lcd_gotoxy.@SCRATCH1
+035     lcd_send_byte.address
+036     lcd_send_byte.n
+037     lcd_read_byte.low
+037     lcd_send_byte.@SCRATCH1
+038     lcd_send_nibble.n
+038     lcd_read_byte.high
+039     lcd_read_byte.@SCRATCH1
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+088     lcdtris
+09C.6   C1OUT
+09C.7   C2OUT
+10D-10E @WRITE_PROGRAM_MEMORY8.P1
+10D-10E @READ_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+000004  @const664.call
+00000D  @const669.call
+000016  @const671.call
+00001F  @const674.call
+000028  @const678.call
+000031  @const679.call
+00003A  @delay_ms1
+00004F  lcd_send_nibble
+00005B  lcd_read_nibble
+000061  lcd_send_byte
+000067  lcd_read_byte
+0000A1  lcd_init
+0000DF  lcd_gotoxy
+0000F1  lcd_putc
+00011D  @PSTRINGC7_647
+000173  @PSTRINGCN7_647
+0001CA  @PRINTF_LU_647
+00022D  actualizar_lcd
+000274  activar_pluma_entrada
+0002B0  activar_pluma_salida
+0002E9  @cinit1
+0002E9  MAIN
+0002FB  @cinit2
+
+Project Directory:
+    C:\Users\Joss\Desktop\nose\
+
+Project Files:
+    fusion.c                                                [10-abr.-25 13:13  CRC=8B91D8C7]
+    ..\..\..\..\Program Files (x86)\PICC\Devices\16F877A.h  [12-nov.-13 14:35  CRC=81334808]
+    ..\..\..\..\Program Files (x86)\PICC\Drivers\lcd.c      [19-sep.-13 15:38  CRC=D1A6378A]
+
+Source signature=B0118FE3
+
+Units:
+    fusion (main)
+
+Compiler Settings:
+    Processor:      PIC16F877A
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    XREF file:   fusion.xsym
+    Errors:      fusion.err
+    Ext Symbols: fusion.esym
+    INHX8:       fusion.hex
+    Symbols:     fusion.sym
+    List:        fusion.lst
+    Debug/COFF:  fusion.cof
+    Project:     fusion.ccspjt
+    Call Tree:   fusion.tre
+    Statistics:  fusion.STA

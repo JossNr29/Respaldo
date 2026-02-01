@@ -1,0 +1,25 @@
+[PROJECT]
+Target=ñose.hex
+Processor_Text=PIC16F877A
+CCSVersion=5.015
+Compiler=PCM
+[Target Data]
+FileList=ñose.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[ñose.c]
+Type=4
+[mru-list]
+1=ñose.c
+[Opened Files]
+1=ñose.c
+2=B.c
+3=nya.c
+4=
+5=nose.c
+6=ñose.c
+7=o.c
+8=
+[Units]
+Count=1
+1=ñose (main)

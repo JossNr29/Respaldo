@@ -1,0 +1,59 @@
+#include <xc.h>
+#define _XTAL_FREQ 4000000  // Frecuencia del oscilador (4 MHz)
+
+#define TRIG LATAbits.LATA0  // Pin TRIG conectado a RA0
+#define ECHO PORTAbits.RA1  // Pin ECHO conectado a RA1
+
+void init_pic() {
+    TRISA = 0x03;  // RA0 y RA1 como salida (TRIG) y entrada (ECHO)
+    ADCON1 = 0x06;  // Configurar puerto A como digital
+    T1CON = 0x31;  // Configurar el temporizador 1 para contar con prescaler de 8
+}
+
+unsigned int get_distance() {
+    unsigned int time_high, time_low, time_pulse;
+    
+    // Enviar pulso de 10us al pin TRIG
+    TRIG = 1;
+    __delay_us(10);  // Esperar 10 microsegundos
+    TRIG = 0;
+    
+    // Esperar que el pin ECHO se ponga en HIGH
+    while (ECHO == 0);
+    TMR1H = 0;  // Limpiar temporizador 1 (alto)
+    TMR1L = 0;  // Limpiar temporizador 1 (bajo)
+    TMR1ON = 1;  // Encender temporizador 1
+    
+    // Esperar que el pin ECHO se ponga en LOW
+    while (ECHO == 1);
+    
+    TMR1ON = 0;  // Apagar el temporizador 1
+    
+    time_low = TMR1L;  // Leer valor bajo del temporizador
+    time_high = TMR1H; // Leer valor alto del temporizador
+    time_pulse = (time_high << 8) | time_low;  // Combinar alto y bajo
+    
+    // La velocidad del sonido es aproximadamente 343 m/s (en aire a 20°C)
+    // El tiempo de viaje de ida y vuelta se convierte en distancia.
+    // La fórmula para convertir el tiempo a distancia es:
+    // distancia = (tiempo_pulsos * velocidad del sonido) / 2
+    // Para simplificar, se utiliza una constante para la distancia en cm
+    return (time_pulse * 34) / 2;
+}
+
+void main() {
+    unsigned int distance;
+    
+    init_pic();
+    
+    while (1) {
+        distance = get_distance();  // Obtener distancia del sensor ultrasónico
+        
+        // Aquí puedes enviar la distancia a un LCD o por puerto serial para monitoreo
+        // Por ejemplo, si estás usando UART para enviar la distancia:
+        // printf("Distancia: %u cm\n", distance);
+        
+        __delay_ms(500);  // Esperar medio segundo antes de la siguiente medición
+    }
+}
+

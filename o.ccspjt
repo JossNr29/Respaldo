@@ -1,0 +1,26 @@
+[PROJECT]
+Target=o.hex
+Processor_Text=PIC16F877A
+CCSVersion=5.015
+Compiler=PCM
+[Target Data]
+FileList=o.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[o.c]
+Type=4
+[mru-list]
+1=o.c
+[Opened Files]
+1=..\Meca\Programacion\Codigos pic\OBS.c
+2=..\Meca\Programacion\Codigos pic\laberinto.c
+3=..\Meca\Programacion\Codigos pic\semaforo A.c
+4=..\Meca\Programacion\Codigos pic\prueba.c
+5=nose.c
+6=ñose.c
+7=o.c
+8=
+9=
+[Units]
+Count=1
+1=o (main)

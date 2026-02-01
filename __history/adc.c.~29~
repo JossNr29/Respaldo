@@ -1,0 +1,29 @@
+#include <16F877A.h>
+#device adc=8
+#fuses XT, NOWDT, NOPROTECT, NOLVP
+#use delay(clock=4000000)
+#include <lcd.c>
+
+void main() {
+    int8 q;       // Lectura del ADC (0-255)
+    float p;      // Temperatura en °C
+
+    setup_adc_ports(AN0);                
+    setup_adc(ADC_CLOCK_INTERNAL);        
+
+    lcd_init();                           
+
+    while (TRUE) {
+        set_adc_channel(0);               
+        delay_ms(10);                     
+        q = read_adc();                   
+        p = (5.0 * q / 255.0 - 0.5) * 100.0; // Conversión a °C
+        
+        // Muestra los valores en el LCD
+        printf(lcd_putc, "\fADC = %3u", q);      // Muestra el valor del ADC (0-255)
+        printf(lcd_putc, "\nTemp = %01.2fC", p); // Muestra la temperatura en °C
+        
+        delay_ms(100);                    
+    }
+}
+

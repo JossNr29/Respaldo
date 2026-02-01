@@ -1,0 +1,156 @@
+004-005 @READ_PROGRAM_MEMORY8.P1
+004-005 @WRITE_PROGRAM_MEMORY8.P2
+008     lcd
+008     PSP_DATA
+008     lcdlat
+015     CCP_1
+015     CCP_1_LOW
+016     CCP_1_HIGH
+01B     CCP_2
+01B     CCP_2_LOW
+01C     CCP_2_HIGH
+021-024 MAIN.voltaje
+025-028 MAIN.temperatura
+029-02A MAIN.adc_val
+02B-02E @PRINTF_L32D_650FPFPF.P1
+02B     @PSTRINGCN7_9600_62_63.P2
+02B-02E @PRINTF_L32D_9600_62_63FPFPF.P3
+02B-02C @ITOF.P4
+02B     lcd_init.i
+02B     MAIN.@SCRATCH1
+02B     @PSTRINGC7_650.@SCRATCH1
+02C-02F lcd_init.LCD_INIT_STRING
+02C     MAIN.@SCRATCH2
+02C     @PSTRINGC7_650.@SCRATCH2
+02C     @PSTRINGCN7_9600_62_63.@SCRATCH1
+02D     MAIN.@SCRATCH3
+02D     @PSTRINGC7_650.@SCRATCH3
+02D     @PSTRINGCN7_9600_62_63.@SCRATCH2
+02E     MAIN.@SCRATCH4
+02E     @PSTRINGC7_650.@SCRATCH4
+02E     @PSTRINGCN7_9600_62_63.@SCRATCH3
+02F-032 @DIVFF.P1
+02F     @PRINTF_L32D_9600_62_63FPFPF.P2
+02F     @PRINTF_L32D_650FPFPF.P3
+02F     @PSTRINGCN7_9600_62_63.@SCRATCH4
+030     lcd_init.@SCRATCH1
+030     @PRINTF_L32D_9600_62_63FPFPF.@SCRATCH1
+030     @PRINTF_L32D_650FPFPF.@SCRATCH1
+031     @PRINTF_L32D_9600_62_63FPFPF.@SCRATCH2
+031     @PRINTF_L32D_650FPFPF.@SCRATCH2
+032     @PRINTF_L32D_9600_62_63FPFPF.@SCRATCH3
+032     @PRINTF_L32D_650FPFPF.@SCRATCH3
+033-036 @DIVFF.P1
+033     @PRINTF_L32D_9600_62_63FPFPF.@SCRATCH4
+033     @PRINTF_L32D_650FPFPF.@SCRATCH4
+034     @PRINTF_L32D_9600_62_63FPFPF.@SCRATCH5
+034     @PRINTF_L32D_650FPFPF.@SCRATCH5
+035     @PRINTF_L32D_9600_62_63FPFPF.@SCRATCH6
+035     @PRINTF_L32D_650FPFPF.@SCRATCH6
+036     @PRINTF_L32D_9600_62_63FPFPF.@SCRATCH7
+036     @PRINTF_L32D_650FPFPF.@SCRATCH7
+037     @DIVFF.@SCRATCH1
+037     @PRINTF_L32D_9600_62_63FPFPF.@SCRATCH8
+037     @PRINTF_L32D_650FPFPF.@SCRATCH8
+038     lcd_putc.c
+038-03B @MULFF.P1
+038-03B @FTOSD.P2
+038-03B @DIV3232.P3
+038     @DIVFF.@SCRATCH2
+039     @delay_ms1.P1
+039     lcd_gotoxy.x
+039     @DIVFF.@SCRATCH3
+03A     lcd_gotoxy.y
+03A     @DIVFF.@SCRATCH4
+03B     lcd_gotoxy.address
+03B     @DIVFF.@SCRATCH5
+03C-03F @DIV3232.P1
+03C-03F @MULFF.P2
+03C     lcd_gotoxy.@SCRATCH1
+03C     @DIVFF.@SCRATCH6
+03C     @FTOSD.@SCRATCH1
+03D     lcd_send_byte.address
+03E     lcd_send_byte.n
+03F     lcd_read_byte.low
+03F     lcd_send_byte.@SCRATCH1
+040     lcd_send_nibble.n
+040     lcd_read_byte.high
+040     @MULFF.@SCRATCH1
+040     @DIV3232.@SCRATCH1
+041     lcd_read_byte.@SCRATCH1
+041     @MULFF.@SCRATCH2
+041     @DIV3232.@SCRATCH2
+042     @MULFF.@SCRATCH3
+042     @DIV3232.@SCRATCH3
+043     @MULFF.@SCRATCH4
+043     @DIV3232.@SCRATCH4
+044     @MULFF.@SCRATCH5
+044     @DIV3232.@SCRATCH5
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+088     lcdtris
+09C.6   C1OUT
+09C.7   C2OUT
+10D-10E @READ_PROGRAM_MEMORY8.P1
+10D-10E @WRITE_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+000004  @const668.call
+00000B  @const678.call
+000012  @const689.call
+000019  @delay_ms1
+00002D  lcd_send_nibble
+00003E  lcd_read_nibble
+000044  lcd_send_byte
+00004A  lcd_read_byte
+000086  lcd_init
+0000C4  lcd_gotoxy
+0000D6  lcd_putc
+000102  @PSTRINGC7_650
+000158  @ITOF
+000177  @MULFF
+0001EC  @DIVFF
+0002B8  @PSTRINGCN7_9600_62_63
+000313  @FTOSD
+000332  @DIV3232
+000381  @PRINTF_L32D_9600_62_63FPFPF
+00044A  @PRINTF_L32D_650FPFPF
+00050F  MAIN
+00050F  @cinit1
+000521  @cinit2
+
+Project Directory:
+    C:\Users\Joss\Desktop\nose\
+
+Project Files:
+    lm35.c                                                  [06-abr.-25 09:49  CRC=3FA95C23]
+    ..\..\..\..\Program Files (x86)\PICC\Devices\16F877A.h  [12-nov.-13 14:35  CRC=81334808]
+    ..\..\..\..\Program Files (x86)\PICC\Drivers\lcd.c      [19-sep.-13 15:38  CRC=D1A6378A]
+
+Source signature=6429133F
+
+Units:
+    lm35 (main)
+
+Compiler Settings:
+    Processor:      PIC16F877A
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    XREF file:   lm35.xsym
+    Errors:      lm35.err
+    Ext Symbols: lm35.esym
+    INHX8:       lm35.hex
+    Symbols:     lm35.sym
+    List:        lm35.lst
+    Debug/COFF:  lm35.cof
+    Project:     lm35.ccspjt
+    Call Tree:   lm35.tre
+    Statistics:  lm35.STA

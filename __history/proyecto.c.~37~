@@ -1,0 +1,47 @@
+#include <16F877A.h>
+#fuses XT, NOWDT              // Oscilador XT (4 MHz), sin Watchdog Timer
+#use delay(clock=4M)          // Frecuencia del cristal
+#use rs232(baud=9600, xmit=PIN_C6, rcv=PIN_C7)  // Comunicación serial UART
+
+void main() {
+    char c;
+
+    while (TRUE) {
+        if (kbhit()) {           // Si hay datos disponibles en UART
+            c = getc();          // Leer el carácter recibido
+
+            switch (c) {
+                case '1':        // Activar PIN_A2, desactivar otros
+                    output_low(PIN_A1);
+                    delay_ms(1000);
+                    output_high(PIN_A2);
+                    output_low(PIN_A3);
+                    
+                    break;
+
+                case '2':        
+                    output_high(PIN_A1);
+                    delay_ms(1000);
+                    output_low(PIN_A2);
+                    output_low(PIN_A3);
+                    break;
+
+                case '3':       
+                    output_low(PIN_A0);
+                    delay_ms(1000);
+                    output_high(PIN_A0);
+                    break;
+
+                case '4':       
+                    output_low(PIN_A1);
+                    delay_ms(1000);
+                    output_high(PIN_A1);
+                    break;
+
+                default:         // No hacer nada si el carácter no coincide
+                    break;
+            }
+        }
+    }
+}
+

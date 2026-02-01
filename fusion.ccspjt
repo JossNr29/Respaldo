@@ -1,0 +1,22 @@
+[PROJECT]
+Target=fusion.hex
+Processor_Text=PIC16F877A
+CCSVersion=5.015
+Compiler=PCM
+[Target Data]
+FileList=fusion.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[fusion.c]
+Type=4
+[mru-list]
+1=fusion.c
+[Opened Files]
+1=proyecto.c
+2=lm35.c
+3=fusion.c
+4=adc.c
+5=
+[Units]
+Count=1
+1=fusion (main)

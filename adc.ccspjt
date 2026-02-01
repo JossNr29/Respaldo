@@ -1,0 +1,26 @@
+[PROJECT]
+Target=adc.hex
+Processor_Text=PIC16F877A
+CCSVersion=5.015
+Compiler=PCM
+[Target Data]
+FileList=adc.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[adc.c]
+Type=4
+[mru-list]
+1=adc.c
+[Opened Files]
+1=proyecto.c
+2=lm35.c
+3=fusion.c
+4=adc.c
+5=
+6=
+7=o.c
+8=adc.c
+9=
+[Units]
+Count=1
+1=adc (main)

@@ -1,0 +1,156 @@
+004-005 @READ_PROGRAM_MEMORY8.P1
+004-005 @WRITE_PROGRAM_MEMORY8.P2
+008     lcd
+008     PSP_DATA
+008     lcdlat
+015     CCP_1
+015     CCP_1_LOW
+016     CCP_1_HIGH
+01B     CCP_2
+01B     CCP_2_LOW
+01C     CCP_2_HIGH
+021     MAIN.q
+022-025 MAIN.voltaje
+026-029 MAIN.temperatura
+02A-02D @PRINTF_L32D_9600_62_63FPFPF.P1
+02A     @PSTRINGCN7_650.P2
+02A-02B @ITOF.P3
+02A     lcd_init.i
+02A-02D @PRINTF_L32D_650FPFPF.P1
+02A     @PSTRINGCN7_9600_62_63.P2
+02A     MAIN.@SCRATCH1
+02B-02E lcd_init.LCD_INIT_STRING
+02B     MAIN.@SCRATCH2
+02B     @PSTRINGCN7_650.@SCRATCH1
+02B     @PSTRINGCN7_9600_62_63.@SCRATCH1
+02C     MAIN.@SCRATCH3
+02C     @PSTRINGCN7_650.@SCRATCH2
+02C     @PSTRINGCN7_9600_62_63.@SCRATCH2
+02D     MAIN.@SCRATCH4
+02D     @PSTRINGCN7_650.@SCRATCH3
+02D     @PSTRINGCN7_9600_62_63.@SCRATCH3
+02E     @PRINTF_L32D_650FPFPF.P1
+02E-031 @DIVFF.P2
+02E     @PRINTF_L32D_9600_62_63FPFPF.P3
+02E     @PSTRINGCN7_650.@SCRATCH4
+02E     @PSTRINGCN7_9600_62_63.@SCRATCH4
+02F     lcd_init.@SCRATCH1
+02F     @PRINTF_L32D_650FPFPF.@SCRATCH1
+02F     @PRINTF_L32D_9600_62_63FPFPF.@SCRATCH1
+030     @PRINTF_L32D_650FPFPF.@SCRATCH2
+030     @PRINTF_L32D_9600_62_63FPFPF.@SCRATCH2
+031     @PRINTF_L32D_650FPFPF.@SCRATCH3
+031     @PRINTF_L32D_9600_62_63FPFPF.@SCRATCH3
+032-035 @DIVFF.P1
+032     @PRINTF_L32D_650FPFPF.@SCRATCH4
+032     @PRINTF_L32D_9600_62_63FPFPF.@SCRATCH4
+033     @PRINTF_L32D_650FPFPF.@SCRATCH5
+033     @PRINTF_L32D_9600_62_63FPFPF.@SCRATCH5
+034     @PRINTF_L32D_650FPFPF.@SCRATCH6
+034     @PRINTF_L32D_9600_62_63FPFPF.@SCRATCH6
+035     @PRINTF_L32D_650FPFPF.@SCRATCH7
+035     @PRINTF_L32D_9600_62_63FPFPF.@SCRATCH7
+036     @DIVFF.@SCRATCH1
+036     @PRINTF_L32D_650FPFPF.@SCRATCH8
+036     @PRINTF_L32D_9600_62_63FPFPF.@SCRATCH8
+037     lcd_putc.c
+037-03A @DIV3232.P1
+037-03A @MULFF.P2
+037-03A @FTOSD.P3
+037     @DIVFF.@SCRATCH2
+038     lcd_gotoxy.x
+038     @delay_ms1.P1
+038     @DIVFF.@SCRATCH3
+039     lcd_gotoxy.y
+039     @DIVFF.@SCRATCH4
+03A     lcd_gotoxy.address
+03A     @DIVFF.@SCRATCH5
+03B-03E @DIV3232.P1
+03B-03E @MULFF.P2
+03B     lcd_gotoxy.@SCRATCH1
+03B     @DIVFF.@SCRATCH6
+03B     @FTOSD.@SCRATCH1
+03C     lcd_send_byte.address
+03D     lcd_send_byte.n
+03E     lcd_read_byte.low
+03E     lcd_send_byte.@SCRATCH1
+03F     lcd_send_nibble.n
+03F     lcd_read_byte.high
+03F     @MULFF.@SCRATCH1
+03F     @DIV3232.@SCRATCH1
+040     lcd_read_byte.@SCRATCH1
+040     @MULFF.@SCRATCH2
+040     @DIV3232.@SCRATCH2
+041     @MULFF.@SCRATCH3
+041     @DIV3232.@SCRATCH3
+042     @MULFF.@SCRATCH4
+042     @DIV3232.@SCRATCH4
+043     @MULFF.@SCRATCH5
+043     @DIV3232.@SCRATCH5
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+088     lcdtris
+09C.6   C1OUT
+09C.7   C2OUT
+10D-10E @WRITE_PROGRAM_MEMORY8.P1
+10D-10E @READ_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+000004  @const676.call
+00000C  @const687.call
+000014  @delay_ms1
+000029  lcd_send_nibble
+000035  lcd_read_nibble
+00003B  lcd_send_byte
+000041  lcd_read_byte
+00007B  lcd_init
+0000B9  @ITOF
+0000D8  @MULFF
+00014D  @DIVFF
+000219  lcd_gotoxy
+00022B  lcd_putc
+000257  @PSTRINGCN7_650
+0002B0  @FTOSD
+0002CF  @DIV3232
+00031E  @PRINTF_L32D_650FPFPF
+0003E3  @PSTRINGCN7_9600_62_63
+00043E  @PRINTF_L32D_9600_62_63FPFPF
+000507  MAIN
+000507  @cinit1
+000519  @cinit2
+
+Project Directory:
+    C:\Users\Joss\Desktop\nose\
+
+Project Files:
+    adc.c                                                   [07-abr.-25 08:10  CRC=5229DD81]
+    ..\..\..\..\Program Files (x86)\PICC\Devices\16F877A.h  [12-nov.-13 14:35  CRC=81334808]
+    ..\..\..\..\Program Files (x86)\PICC\Drivers\lcd.c      [19-sep.-13 15:38  CRC=D1A6378A]
+
+Source signature=76A9949D
+
+Units:
+    adc (main)
+
+Compiler Settings:
+    Processor:      PIC16F877A
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    XREF file:   adc.xsym
+    Errors:      adc.err
+    Ext Symbols: adc.esym
+    INHX8:       adc.hex
+    Symbols:     adc.sym
+    List:        adc.lst
+    Debug/COFF:  adc.cof
+    Project:     adc.ccspjt
+    Call Tree:   adc.tre
+    Statistics:  adc.STA

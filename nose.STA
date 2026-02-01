@@ -1,0 +1,75 @@
+
+ROM used:   2916/8192 (36%)
+            2938/8192 (36%) including unused fragments
+
+            0.8 Average locations per line
+            6.2 Average locations per statement
+
+RAM used:   27/368 (7%) at main() level
+            64/368 (17%) worst case
+
+Stack used: 5 worst case (5 in main + 0 for interrupts)
+Stack size: 8
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+  190   132  28  nose.c
+  639     0   0  ..\..\..\..\Program Files (x86)\PICC\Devices\16F877.h
+  456    84  18  ..\..\..\..\Program Files (x86)\PICC\Drivers\lcd.c
+ 2229   257  54  ..\..\..\..\Program Files (x86)\PICC\Drivers\math.h
+----- -----
+ 3514   473 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     21   1    1             @delay_ms1
+ Inline         3   596  5.9  lcd_read_byte
+0      6   0    0    59  4.2  lcd_read_nibble
+0     12   0    1   179  3.3  lcd_send_nibble
+0     64   2    3   460  4.7  lcd_send_byte
+0     62   2    6   814  7.2  lcd_init
+0     18   1    4   208  6.3  lcd_gotoxy
+0     44   2    1   354  4.7  lcd_putc
+ Inline        10  1121 10.1  @FLT
+0     31   1    2             @ITOF
+0    117   4   13             @MULFF
+0    321  11   16             @ADDFF
+0    202   7   14   259  6.9  @DIVFF
+0     37   1    2  1071  8.0  @SITOF
+0    483  17   25   979 10.0  log
+0    167   6    1   794  1.5  SECUENCIA1
+0    201   7    1   915  1.5  SECUENCIA2
+0    201   7    1   915  1.5  SECUENCIA3
+1    419  14   22   970  6.1  MAIN
+0      6   0    0   581  5.5  @const808
+1     91   3    5             @PSTRINGCN7_643
+0     21   1    3             @DIV88
+1     65   2    2             @PRINTF_U_643
+0      8   0    0             @const817
+ Inline         5             @FTOSD
+1     79   3   13   344  1.4  @DIV3232
+1    236   8   13   307  4.3  @PRINTF_L32D_643FPFPF
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               18
+    Statements              473
+    Comments                468
+    Volume (V)              18245
+    Difficulty (D)          89.6
+    Effort to implement (E) 1634121
+    Time to implement (T)   25 hours, 13 minutes
+    Est Delivered Bugs (B)  5
+    Cyclomatic Complexity   28
+    Maintainability (MI)    132
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00003     4  0  
+00004-007FF  2022  22  
+00800-00FFF   890  1158  
+01000-017FF     0  2048  
+01800-01FFF     0  2048  
+
+
+

@@ -1,0 +1,51 @@
+
+ROM used:   500/8192 (6%)
+            500/8192 (6%) including unused fragments
+
+            0.6 Average locations per line
+            4.3 Average locations per statement
+
+RAM used:   7/368 (2%) at main() level
+            7/368 (2%) worst case
+
+Stack used: 2 worst case (2 in main + 0 for interrupts)
+Stack size: 8
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+  153   115 100  iloveBTS.c
+  671     0   0  ..\..\..\..\Program Files (x86)\PICC\Devices\16F877A.h
+----- -----
+  824   115 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     21   4    1             @delay_ms1
+0    143  29    0   794  1.5  SECUENCIA1
+0    149  30    0   915  1.5  SECUENCIA2
+0    153  31    0   915  1.5  SECUENCIA3
+0     30   6    1   171  2.6  MAIN
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               4
+    Statements              115
+    Comments                119
+    Volume (V)              3661
+    Difficulty (D)          7.2
+    Effort to implement (E) 26272
+    Time to implement (T)   24 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   3
+    Maintainability (MI)    122
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00003     4  0  
+00004-007FF   496  1548  
+00800-00FFF     0  2048  
+01000-017FF     0  2048  
+01800-01FFF     0  2048  
+
+
+

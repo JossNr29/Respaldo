@@ -1,0 +1,17 @@
+#include <16f877a.h>
+#fuses xt,nowdt
+#USE DELAY (CLOCK = 4M)
+
+#define IN PIN_A0 //ADLANTE
+#define SAL PIN_B0
+   
+void main () {
+    while (TRUE) { 
+      
+      if (input(IN)==1)
+    {
+    output_high(SAL);
+    
+    }
+    }
+}

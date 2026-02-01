@@ -1,0 +1,79 @@
+#include <16F877A.h>
+#fuses HS, NOWDT, NOPROTECT, NOLVP
+#use delay(crystal=4MHz)
+
+#include <lcd.c>
+
+// Configuración de pines
+#use standard_io(B)
+#use standard_io(C)
+#use standard_io(D)
+
+// Variables de conteo
+int16 vehiculos_dentro = 0;
+int16 entradas = 0;
+int16 salidas = 0;
+
+// Función para actualizar la pantalla LCD
+void actualizar_lcd() {
+   lcd_gotoxy(1,1);
+   printf(lcd_putc, "Ent:%u Sal:%u   ", entradas, salidas);
+   lcd_gotoxy(1,2);
+   printf(lcd_putc, "Dentro:%u       ", vehiculos_dentro);
+}
+
+// Función para abrir la pluma de entrada
+void activar_pluma_entrada() {
+   if (vehiculos_dentro < 9999) { // Límite de seguridad
+      output_high(PIN_C0);     // Activar motor entrada
+      delay_ms(1000);          // Tiempo para abrir pluma
+      output_low(PIN_C0);      // Desactivar motor
+
+      entradas++;
+      vehiculos_dentro++;
+      actualizar_lcd();
+   }
+}
+
+// Función para abrir la pluma de salida
+void activar_pluma_salida() {
+   if(vehiculos_dentro > 0) {
+      output_high(PIN_C1);     // Activar motor salida
+      delay_ms(1000);          // Tiempo para abrir pluma
+      output_low(PIN_C1);      // Desactivar motor
+
+      salidas++;
+      vehiculos_dentro--;
+      actualizar_lcd();
+   }
+}
+
+void main() {
+   lcd_init();
+   output_low(PIN_C0);
+   output_low(PIN_C1);
+
+   lcd_gotoxy(1,1);
+   lcd_putc("Sistema Estacion.");
+   lcd_gotoxy(1,2);
+   lcd_putc("Inicializando...");
+   delay_ms(2000);
+   actualizar_lcd();
+
+   while(TRUE) {
+      // Detección de entrada
+      if(input(PIN_B0)) {
+         while(input(PIN_B0));  // Esperar a que se suelte
+         activar_pluma_entrada();
+      }
+
+      // Detección de salida
+      if(input(PIN_B1)) {
+         while(input(PIN_B1));  // Esperar a que se suelte
+         activar_pluma_salida();
+      }
+
+      delay_ms(100);  // Anti-rebote
+   }
+}
+

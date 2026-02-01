@@ -1,0 +1,36 @@
+#include <16F877A.h>
+#fuses HS,NOWDT,NOPROTECT,NOLVP
+#use delay(clock=20000000)
+#use rs232(baud=9600, xmit=PIN_C6, rcv=PIN_C7)
+
+#include <lcd.c>  // Asegúrate de tener el LCD en modo de 4 bits
+
+void main() {
+    float voltaje, temperatura;
+    int16 adc_val;
+
+    lcd_init();
+    lcd_putc("\fMonitor Temp");
+    delay_ms(1000);
+
+    setup_adc_ports(ALL_ANALOG);
+    setup_adc(ADC_CLOCK_INTERNAL);
+    set_adc_channel(0);  // Canal AN0 (RA0)
+
+    while(TRUE) {
+        delay_ms(100);  // Tiempo de adquisición
+        adc_val = read_adc();  // Leer ADC (0–1023)
+        voltaje = adc_val * 5.0 / 1023.0;  // Convertir a voltios (5V referencia)
+        temperatura = voltaje * 100.0;     // LM35: 10mV/°C ? 1V = 100°C
+
+        // Enviar a MATLAB
+        printf("Temp = %.2fC\n", temperatura);
+
+        // Mostrar en LCD
+        lcd_putc("\fTemp Motor:");
+        printf(lcd_putc, "\n%.2f C", temperatura);
+
+        delay_ms(1000);
+    }
+}
+

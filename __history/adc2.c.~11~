@@ -1,0 +1,27 @@
+#include <16f877a.h>
+#device adc=8
+
+#FUSES XT, NOWDT
+#use delay(clock=4000000)
+#use rs232(baud=9600, xmit=PIN_C6, rcv=PIN_C7)
+
+void main() {
+    int8 q_temp;
+    float v_temp, temp_C;
+
+    setup_adc_ports(ALL_ANALOG);  // Activa todos los pines analógicos
+
+    setup_adc(ADC_CLOCK_INTERNAL);
+
+    for (;;) {
+        set_adc_channel(1);
+        delay_us(20);
+        q_temp = read_adc();
+        v_temp = 5.0 * q_temp / 255.0;
+        temp_C = (v_temp * 100) / 5.0;
+
+        printf("DEBUG: q_temp=%u, temp_C=%.1f\n", q_temp, temp_C);
+        delay_ms(500);
+    }
+}
+

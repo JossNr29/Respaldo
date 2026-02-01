@@ -1,0 +1,325 @@
+CCS PCM C Compiler, Version 5.015, 5967               15-ene.-25 00:09
+
+               Filename:   C:\Users\Joss\Desktop\iloveBTS\B.lst
+
+               ROM used:   221 words (3%)
+                           Largest free fragment is 2048
+               RAM used:   6 (2%) at main() level
+                           7 (2%) worst case
+               Stack used: 2 locations
+               Stack size: 8
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   0BF
+0003:  NOP
+.................... #include <16F877A.h> 
+.................... //////////// Standard Header file for the PIC16F877A device //////////////// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996, 2013 Custom Computer Services          //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... #device PIC16F877A 
+....................  
+.................... #list 
+....................  
+.................... #fuses XT, NOWDT 
+.................... #USE DELAY(CLOCK=4M) 
+0004:  MOVLW  21
+0005:  MOVWF  04
+0006:  BCF    03.7
+0007:  MOVF   00,W
+0008:  BTFSC  03.2
+0009:  GOTO   018
+000A:  MOVLW  01
+000B:  MOVWF  78
+000C:  CLRF   77
+000D:  DECFSZ 77,F
+000E:  GOTO   00D
+000F:  DECFSZ 78,F
+0010:  GOTO   00C
+0011:  MOVLW  4A
+0012:  MOVWF  77
+0013:  DECFSZ 77,F
+0014:  GOTO   013
+0015:  GOTO   016
+0016:  DECFSZ 00,F
+0017:  GOTO   00A
+0018:  RETURN
+.................... // Definición de pines 
+.................... #define LED1 PIN_C6    
+.................... #define LED2 PIN_C5 
+.................... #define LED3 PIN_C4 
+.................... #define LED4 PIN_D3 
+.................... #define LED5 PIN_D2 
+.................... #define IN1 PIN_A0   
+.................... #define IN2 PIN_A1   
+.................... #define IN3 PIN_A2 
+....................  
+.................... void secuencia1() { 
+....................    output_high(LED1); 
+0019:  BCF    20.6
+001A:  MOVF   20,W
+001B:  BSF    03.5
+001C:  MOVWF  07
+001D:  BCF    03.5
+001E:  BSF    07.6
+....................    delay_ms(100); 
+001F:  MOVLW  64
+0020:  MOVWF  21
+0021:  CALL   004
+....................    output_low(LED1); 
+0022:  BCF    20.6
+0023:  MOVF   20,W
+0024:  BSF    03.5
+0025:  MOVWF  07
+0026:  BCF    03.5
+0027:  BCF    07.6
+....................   
+....................    output_high(LED3); 
+0028:  BCF    20.4
+0029:  MOVF   20,W
+002A:  BSF    03.5
+002B:  MOVWF  07
+002C:  BCF    03.5
+002D:  BSF    07.4
+....................    delay_ms(100); 
+002E:  MOVLW  64
+002F:  MOVWF  21
+0030:  CALL   004
+....................    output_low(LED3); 
+0031:  BCF    20.4
+0032:  MOVF   20,W
+0033:  BSF    03.5
+0034:  MOVWF  07
+0035:  BCF    03.5
+0036:  BCF    07.4
+....................       
+....................    output_high(LED5); 
+0037:  BSF    03.5
+0038:  BCF    08.2
+0039:  BCF    03.5
+003A:  BSF    08.2
+....................    delay_ms(100); 
+003B:  MOVLW  64
+003C:  MOVWF  21
+003D:  CALL   004
+....................    output_low(LED5); 
+003E:  BSF    03.5
+003F:  BCF    08.2
+0040:  BCF    03.5
+0041:  BCF    08.2
+0042:  BCF    0A.3
+0043:  BCF    0A.4
+0044:  GOTO   0D0 (RETURN)
+.................... } 
+....................  
+.................... void secuencia2() { 
+....................    output_high(LED1); 
+0045:  BCF    20.6
+0046:  MOVF   20,W
+0047:  BSF    03.5
+0048:  MOVWF  07
+0049:  BCF    03.5
+004A:  BSF    07.6
+....................    output_high(LED5); 
+004B:  BSF    03.5
+004C:  BCF    08.2
+004D:  BCF    03.5
+004E:  BSF    08.2
+....................    delay_ms(100); 
+004F:  MOVLW  64
+0050:  MOVWF  21
+0051:  CALL   004
+....................    output_low(LED1); 
+0052:  BCF    20.6
+0053:  MOVF   20,W
+0054:  BSF    03.5
+0055:  MOVWF  07
+0056:  BCF    03.5
+0057:  BCF    07.6
+....................    output_low(LED5); 
+0058:  BSF    03.5
+0059:  BCF    08.2
+005A:  BCF    03.5
+005B:  BCF    08.2
+....................     
+....................    output_high(LED2); 
+005C:  BCF    20.5
+005D:  MOVF   20,W
+005E:  BSF    03.5
+005F:  MOVWF  07
+0060:  BCF    03.5
+0061:  BSF    07.5
+....................    output_high(LED3); 
+0062:  BCF    20.4
+0063:  MOVF   20,W
+0064:  BSF    03.5
+0065:  MOVWF  07
+0066:  BCF    03.5
+0067:  BSF    07.4
+....................    output_high(LED4); 
+0068:  BSF    03.5
+0069:  BCF    08.3
+006A:  BCF    03.5
+006B:  BSF    08.3
+....................    delay_ms(100); 
+006C:  MOVLW  64
+006D:  MOVWF  21
+006E:  CALL   004
+....................    output_low(LED2); 
+006F:  BCF    20.5
+0070:  MOVF   20,W
+0071:  BSF    03.5
+0072:  MOVWF  07
+0073:  BCF    03.5
+0074:  BCF    07.5
+....................    output_low(LED3); 
+0075:  BCF    20.4
+0076:  MOVF   20,W
+0077:  BSF    03.5
+0078:  MOVWF  07
+0079:  BCF    03.5
+007A:  BCF    07.4
+....................    output_low(LED4); 
+007B:  BSF    03.5
+007C:  BCF    08.3
+007D:  BCF    03.5
+007E:  BCF    08.3
+007F:  BCF    0A.3
+0080:  BCF    0A.4
+0081:  GOTO   0D5 (RETURN)
+.................... } 
+....................  
+.................... void secuencia3() { 
+....................    output_high(LED2); 
+0082:  BCF    20.5
+0083:  MOVF   20,W
+0084:  BSF    03.5
+0085:  MOVWF  07
+0086:  BCF    03.5
+0087:  BSF    07.5
+....................    output_high(LED4); 
+0088:  BSF    03.5
+0089:  BCF    08.3
+008A:  BCF    03.5
+008B:  BSF    08.3
+....................    delay_ms(100); 
+008C:  MOVLW  64
+008D:  MOVWF  21
+008E:  CALL   004
+....................    output_low(LED2); 
+008F:  BCF    20.5
+0090:  MOVF   20,W
+0091:  BSF    03.5
+0092:  MOVWF  07
+0093:  BCF    03.5
+0094:  BCF    07.5
+....................    output_low(LED4); 
+0095:  BSF    03.5
+0096:  BCF    08.3
+0097:  BCF    03.5
+0098:  BCF    08.3
+....................     
+....................    output_high(LED1); 
+0099:  BCF    20.6
+009A:  MOVF   20,W
+009B:  BSF    03.5
+009C:  MOVWF  07
+009D:  BCF    03.5
+009E:  BSF    07.6
+....................    output_high(LED3); 
+009F:  BCF    20.4
+00A0:  MOVF   20,W
+00A1:  BSF    03.5
+00A2:  MOVWF  07
+00A3:  BCF    03.5
+00A4:  BSF    07.4
+....................    output_high(LED5); 
+00A5:  BSF    03.5
+00A6:  BCF    08.2
+00A7:  BCF    03.5
+00A8:  BSF    08.2
+....................    delay_ms(100); 
+00A9:  MOVLW  64
+00AA:  MOVWF  21
+00AB:  CALL   004
+....................    output_low(LED1); 
+00AC:  BCF    20.6
+00AD:  MOVF   20,W
+00AE:  BSF    03.5
+00AF:  MOVWF  07
+00B0:  BCF    03.5
+00B1:  BCF    07.6
+....................    output_low(LED3); 
+00B2:  BCF    20.4
+00B3:  MOVF   20,W
+00B4:  BSF    03.5
+00B5:  MOVWF  07
+00B6:  BCF    03.5
+00B7:  BCF    07.4
+....................    output_low(LED5); 
+00B8:  BSF    03.5
+00B9:  BCF    08.2
+00BA:  BCF    03.5
+00BB:  BCF    08.2
+00BC:  BCF    0A.3
+00BD:  BCF    0A.4
+00BE:  GOTO   0DA (RETURN)
+.................... } 
+....................  
+.................... void main() { 
+00BF:  MOVF   03,W
+00C0:  ANDLW  1F
+00C1:  MOVWF  03
+00C2:  MOVLW  FF
+00C3:  MOVWF  20
+00C4:  BSF    03.5
+00C5:  BSF    1F.0
+00C6:  BSF    1F.1
+00C7:  BSF    1F.2
+00C8:  BCF    1F.3
+00C9:  MOVLW  07
+00CA:  MOVWF  1C
+00CB:  BCF    03.7
+....................     while (TRUE) { 
+....................         if (input(IN1)) { 
+00CC:  BSF    05.0
+00CD:  BCF    03.5
+00CE:  BTFSC  05.0
+....................             secuencia1(); 
+00CF:  GOTO   019
+....................         } 
+....................   
+....................         if (input(IN2)) { 
+00D0:  BSF    03.5
+00D1:  BSF    05.1
+00D2:  BCF    03.5
+00D3:  BTFSC  05.1
+....................             secuencia2(); 
+00D4:  GOTO   045
+....................         } 
+....................   
+....................         if (input(IN3)) { 
+00D5:  BSF    03.5
+00D6:  BSF    05.2
+00D7:  BCF    03.5
+00D8:  BTFSC  05.2
+....................             secuencia3(); 
+00D9:  GOTO   082
+....................         } 
+00DA:  BSF    03.5
+00DB:  GOTO   0CC
+....................     } 
+.................... } 
+....................  
+00DC:  SLEEP
+
+Configuration Fuses:
+   Word  1: 3F71   XT NOWDT PUT BROWNOUT NOLVP NOCPD NOWRT NODEBUG NOPROTECT

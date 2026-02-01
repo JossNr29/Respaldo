@@ -1,0 +1,24 @@
+[PROJECT]
+Target=micro.hex
+Processor_Text=PIC16F877A
+CCSVersion=5.015
+Compiler=PCM
+[Target Data]
+FileList=micro.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[micro.c]
+Type=4
+[mru-list]
+1=micro.c
+[Opened Files]
+1=adc.c
+2=adc2.c
+3=micro.c
+4=codigo de prueba.c
+5=
+6=
+7=
+[Units]
+Count=1
+1=micro (main)

@@ -1,0 +1,63 @@
+#include <16f877a.h>
+#device adc=8
+
+#FUSES XT, NOWDT
+#use delay(clock=4M)
+#use rs232(baud=9600, xmit=PIN_C6, rcv=PIN_C7)
+
+#include <LCD.C>
+
+#define DT_PIN PIN_B0  // Pin para datos del HX711
+#define SCK_PIN PIN_B1 // Pin para reloj del HX711
+
+// Funciones de control del HX711
+void hx711_init() {
+    TRISB = 0x03;  // Configura B0 y B1 como entradas, el resto como salidas
+    output_low(SCK_PIN);  // Asegúrate de que el reloj esté bajo al principio
+}
+
+long hx711_read() {
+    long count = 0;
+    int8 i;
+
+    // Lee los 24 bits de datos del HX711
+    for (i = 0; i < 24; i++) {
+        output_high(SCK_PIN);  // Genera un pulso de reloj
+        delay_us(1);           // Espera un poco
+        count = count << 1;    // Desplaza el contador
+        if (input(DT_PIN)) {   // Lee el bit de datos
+            count++;
+        }
+        output_low(SCK_PIN);   // Baja el reloj
+        delay_us(1);           // Espera antes de la siguiente lectura
+    }
+
+    // Realiza un pulso de reloj adicional para finalizar la lectura
+    output_high(SCK_PIN);
+    delay_us(1);
+    output_low(SCK_PIN);
+
+    return count;  // Retorna el valor leído
+}
+
+void main() {
+    int8 q;
+    float peso;
+    float escala = 5.0;
+
+    setup_adc_ports(AN0); 
+    setup_adc(ADC_CLOCK_INTERNAL); 
+
+    lcd_init(); // Inicializa el LCD
+    hx711_init(); // Inicializa el HX711
+
+    for (;;) {
+        long raw_data = hx711_read();  // Lee los datos del HX711
+        peso = (float)raw_data / escala;  // Calcula el peso
+
+        lcd_putc("\f");  // Limpia la pantalla
+        printf(lcd_putc, "Peso = %.2f kg", peso);  // Muestra el peso en el LCD
+
+        delay_ms(100);  // Espera 100 ms antes de la siguiente lectura
+    }
+}

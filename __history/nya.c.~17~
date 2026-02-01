@@ -1,0 +1,32 @@
+#include <16F877A.h>
+#device adc=8
+#fuses XT, NOWDT, NOPROTECT, NOLVP
+#use delay(clock=4000000)
+#include <lcd.c>
+#use rs232(parity=N, baud=9600, bits=8, xmit=pin_c6, rcv=pin_c7)
+
+void main() {
+    int8 q;       // Valor del ADC (0-255)
+    float p;      // Voltaje calculado basado en el ADC
+
+    setup_adc_ports(AN0);                
+    setup_adc(ADC_CLOCK_INTERNAL);        
+
+    lcd_init();                           
+
+    while (TRUE) {
+        set_adc_channel(0);               
+        delay_ms(10);                     
+        q = read_adc();                   
+        p = 5.0 * q / 255.0;             
+        
+        // Muestra resultados en el LCD
+        printf(lcd_putc, "\fADC = %3u", q);     
+        printf(lcd_putc, "\nVoltage = %01.2fV", p); 
+        
+        // Envía resultados al puerto serial
+        printf("ADC: %u, Voltage: %01.2fV\n", q, p);
+
+        
+    }
+}

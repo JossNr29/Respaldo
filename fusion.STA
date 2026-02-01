@@ -1,0 +1,68 @@
+
+ROM used:   836/8192 (10%)
+            836/8192 (10%) including unused fragments
+
+            0.7 Average locations per line
+            6.1 Average locations per statement
+
+RAM used:   13/368 (4%) at main() level
+            31/368 (8%) worst case
+
+Stack used: 7 worst case (7 in main + 0 for interrupts)
+Stack size: 8
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   97    52  38  fusion.c
+  671     0   0  ..\..\..\..\Program Files (x86)\PICC\Devices\16F877A.h
+  456    84  62  ..\..\..\..\Program Files (x86)\PICC\Drivers\lcd.c
+----- -----
+ 1224   136 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     21   3    1             @delay_ms1
+ Inline         3   596  5.9  lcd_read_byte
+0      6   1    0    59  4.2  lcd_read_nibble
+0     12   1    1   179  3.3  lcd_send_nibble
+0     64   8    3   460  4.7  lcd_send_byte
+0     62   7    6   814  7.2  lcd_init
+0     18   2    4   208  6.3  lcd_gotoxy
+0     44   5    1   354  4.7  lcd_putc
+0     71   8    0   143  1.7  actualizar_lcd
+0      9   1    0   125  3.0  @const664
+0     87  10    5   143  1.7  @PSTRINGCN7_647
+0     99  12    9             @PRINTF_LU_647
+0      9   1    0   123  2.5  @const669
+0     60   7    1   236  3.5  activar_pluma_entrada
+0      9   1    0   415  2.7  @const671
+0     86  10    4   472  3.2  @PSTRINGC7_647
+0     57   7    1   238  3.9  activar_pluma_salida
+0      9   1    0             @const674
+0     91  11    1   415  2.7  MAIN
+0      9   1    0             @const678
+0      9   1    0             @const679
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               16
+    Statements              136
+    Comments                238
+    Volume (V)              8603
+    Difficulty (D)          59.5
+    Effort to implement (E) 511965
+    Time to implement (T)   7 hours, 54 minutes
+    Est Delivered Bugs (B)  2
+    Cyclomatic Complexity   18
+    Maintainability (MI)    88
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00003     4  0  
+00004-007FF   832  1212  
+00800-00FFF     0  2048  
+01000-017FF     0  2048  
+01800-01FFF     0  2048  
+
+
+

@@ -1,0 +1,37 @@
+#include <16F877A.h>
+#fuses XT, NOWDT
+#USE DELAY(CLOCK=12M)
+#USE RS232(BAUD=9600, XMIT=PIN_C6, RCV=PIN_C7)  
+
+void main() {
+    char c;
+    while (True) {
+        if (kbhit()) {  
+            c = getc();  
+
+            if (c == '1') {
+                output_high(D0);
+                output_high(D1);
+            } if (c == '2') {
+                output_low(D0);
+                output_low(D1);
+            } 
+               if (c == '3') {
+                output_high(D0);
+                
+            } if (c == '4') {
+                output_low(D0);
+                
+            } 
+            
+              if (c == '3') {
+                output_high(D1);
+                
+            } if (c == '4') {
+                output_low(D1);
+                
+            } 
+            
+        }
+    }
+}
